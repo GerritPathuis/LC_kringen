@@ -53,16 +53,6 @@ Public Class Form1
             .Items.Add("uF")
             .Items.Add("nF")
             .Items.Add("pF")
-            .SelectedIndex = 3
-        End With
-        With ComboBox2
-            .Items.Clear()
-            .Items.Add("F")
-            .Items.Add("mF")
-            .Items.Add("uF")
-            .Items.Add("nF")
-            .Items.Add("pF")
-            .SelectedIndex = 3
         End With
 
         With ComboBox3
@@ -72,9 +62,23 @@ Public Class Form1
             .Items.Add("uH")
             .Items.Add("nH")
             .Items.Add("pH")
-            .SelectedIndex = 1
         End With
 
+        'Capacity source ComboBox1 -> ComboBox2, ComboBox4
+        Dim sourceItems_cap(ComboBox1.Items.Count - 1) As Object
+        ComboBox1.Items.CopyTo(sourceItems_cap, 0)
+        ComboBox2.Items.AddRange(sourceItems_cap)
+        ComboBox4.Items.AddRange(sourceItems_cap)
+        ComboBox1.SelectedIndex = 3 'nF
+        ComboBox2.SelectedIndex = 3 'nF
+        ComboBox4.SelectedIndex = 3 'nF
+
+        'Inductance source ComboBox2-> ComboBox3, ComboBox5
+        Dim sourceItems_ind(ComboBox3.Items.Count - 1) As Object
+        ComboBox3.Items.CopyTo(sourceItems_ind, 0)
+        ComboBox5.Items.AddRange(sourceItems_ind)
+        ComboBox3.SelectedIndex = 2 'mH
+        ComboBox5.SelectedIndex = 2 'mH
     End Sub
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click, TabPage1.Enter, NumericUpDown1.ValueChanged, NumericUpDown4.ValueChanged, NumericUpDown3.ValueChanged, NumericUpDown2.ValueChanged
         Dim I As Double = NumericUpDown2.Value      '[A]    
@@ -117,14 +121,14 @@ Public Class Form1
         TextBox8.Text = Area.ToString("F2")     '[mm2] cross section area of the wire
     End Sub
 
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click, NumericUpDown5.ValueChanged, NumericUpDown6.ValueChanged, NumericUpDown8.ValueChanged, NumericUpDown12.ValueChanged, NumericUpDown16.ValueChanged, NumericUpDown15.ValueChanged, ComboBox2.SelectedIndexChanged, ComboBox3.SelectedIndexChanged
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click, NumericUpDown5.ValueChanged, NumericUpDown6.ValueChanged, NumericUpDown8.ValueChanged, NumericUpDown12.ValueChanged, NumericUpDown16.ValueChanged, NumericUpDown15.ValueChanged, ComboBox3.SelectedIndexChanged
         Dim sb As New StringBuilder
         Dim C As Double          '[F]
         Dim L As Double          '[H]
 
         '==== C unit conversion ====   
-        If ComboBox2.SelectedItem IsNot Nothing Then
-            C = ConvertCapacitance(NumericUpDown8.Value, ComboBox2.SelectedItem.ToString)
+        If ComboBox4.SelectedItem IsNot Nothing Then
+            C = ConvertCapacitance(NumericUpDown8.Value, ComboBox4.SelectedItem.ToString)
         Else
             Return
         End If
@@ -364,26 +368,56 @@ Public Class Form1
     End Function
 
     Private Sub Button13_Click(sender As Object, e As EventArgs) Handles Button13.Click, NumericUpDown27.ValueChanged, NumericUpDown34.ValueChanged, NumericUpDown7.ValueChanged, NumericUpDown36.ValueChanged, ComboBox1.SelectedIndexChanged
-        Dim R1 = NumericUpDown34.Value    '[Ohm]
-        Dim C1 As Double
+        Dim C0 As Double
+        Dim Rm = NumericUpDown34.Value    '[Ohm]
+        Dim Cm As Double
+        Dim Lm As Double
 
-        '==== C1 unit conversion ====   
+        '==== C0 unit conversion ====   
         If ComboBox1.SelectedItem IsNot Nothing Then
-            C1 = ConvertCapacitance(NumericUpDown36.Value, ComboBox1.SelectedItem.ToString)
+            C0 = ConvertCapacitance(NumericUpDown33.Value, ComboBox1.SelectedItem.ToString)
         Else
             Return
         End If
+
+        '==== C1 unit conversion ====   
+        If ComboBox2.SelectedItem IsNot Nothing Then
+            Cm = ConvertCapacitance(NumericUpDown36.Value, ComboBox2.SelectedItem.ToString)
+        Else
+            Return
+        End If
+
+        '==== Lm unit conversion ====   
+        If ComboBox5.SelectedItem IsNot Nothing Then
+            Lm = ConvertInductance(NumericUpDown34.Value, ComboBox5.SelectedItem.ToString)
+        Else
+            Return
+        End If
+
+
 
         Dim freq = NumericUpDown7.Value * 10 ^ 3    '[Hz] frequency of the piezo
         Dim Vpp = NumericUpDown27.Value             '[V]
         Dim Vrms = Vpp / (2 * Math.Sqrt(2))         '[V] RMS current over the load
 
-        Dim Xc1 = 1 / (2 * Math.PI * freq * C1)     '[Ohm] capacitive reactance at 28kHz
-        Dim Xseries = Math.Sqrt(Xc1 ^ 2 + R1 ^ 2)   '[Ohm] series reactance at 28kHz
+        Dim Xc1 = 1 / (2 * Math.PI * freq * Cm)     '[Ohm] capacitive reactance at 28kHz
+        Dim Xseries = Math.Sqrt(Xc1 ^ 2 + Rm ^ 2)   '[Ohm] series reactance at 28kHz
 
         Dim P = Vrms ^ 2 / Xseries                  '[W] power through the load
 
         TextBox38.Text = Xseries.ToString("F1")     '[ohm] series
         TextBox51.Text = P.ToString("F1")           '[W] series
+    End Sub
+
+    Private Sub Button14_Click(sender As Object, e As EventArgs) Handles Button14.Click
+        ' Standard values for 28kHz Piezo, 50W
+        NumericUpDown33.Value = 5.0     '5.0nF, C0
+        NumericUpDown36.Value = 1.42    '1.42nF, C1
+        NumericUpDown34.Value = 22.0    '4.9nF, L1
+        NumericUpDown35.Value = 15.0    '15 ohm, R1
+
+        ComboBox1.SelectedIndex = 3 'nF
+        ComboBox2.SelectedIndex = 3 'nF
+        ComboBox5.SelectedIndex = 2 'mH
     End Sub
 End Class

@@ -77,8 +77,8 @@ Partial Class Form1
         Button6 = New Button()
         TextBox13 = New TextBox()
         GroupBox5 = New GroupBox()
+        ComboBox4 = New ComboBox()
         ComboBox3 = New ComboBox()
-        ComboBox2 = New ComboBox()
         TextBox17 = New TextBox()
         Label28 = New Label()
         TextBox14 = New TextBox()
@@ -225,6 +225,13 @@ Partial Class Form1
         Button13 = New Button()
         Label9 = New Label()
         GroupBox21 = New GroupBox()
+        ComboBox2 = New ComboBox()
+        Button14 = New Button()
+        NumericUpDown35 = New NumericUpDown()
+        Label52 = New Label()
+        ComboBox5 = New ComboBox()
+        NumericUpDown33 = New NumericUpDown()
+        Label50 = New Label()
         ComboBox1 = New ComboBox()
         NumericUpDown36 = New NumericUpDown()
         Label51 = New Label()
@@ -238,6 +245,7 @@ Partial Class Form1
         NumericUpDown27 = New NumericUpDown()
         Label59 = New Label()
         Label72 = New Label()
+        Label77 = New Label()
         CType(PictureBox1, ComponentModel.ISupportInitialize).BeginInit()
         CType(NumericUpDown2, ComponentModel.ISupportInitialize).BeginInit()
         TabControl1.SuspendLayout()
@@ -309,6 +317,8 @@ Partial Class Form1
         GroupBox12.SuspendLayout()
         CType(PictureBox10, ComponentModel.ISupportInitialize).BeginInit()
         GroupBox21.SuspendLayout()
+        CType(NumericUpDown35, ComponentModel.ISupportInitialize).BeginInit()
+        CType(NumericUpDown33, ComponentModel.ISupportInitialize).BeginInit()
         CType(NumericUpDown36, ComponentModel.ISupportInitialize).BeginInit()
         CType(NumericUpDown34, ComponentModel.ISupportInitialize).BeginInit()
         CType(NumericUpDown7, ComponentModel.ISupportInitialize).BeginInit()
@@ -901,8 +911,8 @@ Partial Class Form1
         ' 
         ' GroupBox5
         ' 
+        GroupBox5.Controls.Add(ComboBox4)
         GroupBox5.Controls.Add(ComboBox3)
-        GroupBox5.Controls.Add(ComboBox2)
         GroupBox5.Controls.Add(TextBox17)
         GroupBox5.Controls.Add(Label28)
         GroupBox5.Controls.Add(TextBox14)
@@ -930,6 +940,14 @@ Partial Class Form1
         GroupBox5.TabStop = False
         GroupBox5.Text = "LC Series Resonance (LC tank)"
         ' 
+        ' ComboBox4
+        ' 
+        ComboBox4.FormattingEnabled = True
+        ComboBox4.Location = New Point(237, 36)
+        ComboBox4.Name = "ComboBox4"
+        ComboBox4.Size = New Size(89, 39)
+        ComboBox4.TabIndex = 62
+        ' 
         ' ComboBox3
         ' 
         ComboBox3.FormattingEnabled = True
@@ -937,14 +955,6 @@ Partial Class Form1
         ComboBox3.Name = "ComboBox3"
         ComboBox3.Size = New Size(89, 39)
         ComboBox3.TabIndex = 60
-        ' 
-        ' ComboBox2
-        ' 
-        ComboBox2.FormattingEnabled = True
-        ComboBox2.Location = New Point(237, 37)
-        ComboBox2.Name = "ComboBox2"
-        ComboBox2.Size = New Size(89, 39)
-        ComboBox2.TabIndex = 59
         ' 
         ' TextBox17
         ' 
@@ -2460,6 +2470,7 @@ Partial Class Form1
         ' 
         ' TabPage9
         ' 
+        TabPage9.Controls.Add(Label77)
         TabPage9.Controls.Add(GroupBox12)
         TabPage9.Controls.Add(TextBox53)
         TabPage9.Controls.Add(Button13)
@@ -2504,7 +2515,7 @@ Partial Class Form1
         ' 
         ' Button13
         ' 
-        Button13.Location = New Point(232, 579)
+        Button13.Location = New Point(702, 645)
         Button13.Name = "Button13"
         Button13.Size = New Size(212, 65)
         Button13.TabIndex = 41
@@ -2523,6 +2534,13 @@ Partial Class Form1
         ' 
         ' GroupBox21
         ' 
+        GroupBox21.Controls.Add(ComboBox2)
+        GroupBox21.Controls.Add(Button14)
+        GroupBox21.Controls.Add(NumericUpDown35)
+        GroupBox21.Controls.Add(Label52)
+        GroupBox21.Controls.Add(ComboBox5)
+        GroupBox21.Controls.Add(NumericUpDown33)
+        GroupBox21.Controls.Add(Label50)
         GroupBox21.Controls.Add(ComboBox1)
         GroupBox21.Controls.Add(NumericUpDown36)
         GroupBox21.Controls.Add(Label51)
@@ -2538,15 +2556,88 @@ Partial Class Form1
         GroupBox21.Controls.Add(Label72)
         GroupBox21.Location = New Point(57, 80)
         GroupBox21.Name = "GroupBox21"
-        GroupBox21.Size = New Size(511, 433)
+        GroupBox21.Size = New Size(511, 563)
         GroupBox21.TabIndex = 39
         GroupBox21.TabStop = False
         GroupBox21.Text = "Power consumption PIEZO"
         ' 
+        ' ComboBox2
+        ' 
+        ComboBox2.FormattingEnabled = True
+        ComboBox2.Location = New Point(256, 78)
+        ComboBox2.Name = "ComboBox2"
+        ComboBox2.Size = New Size(89, 39)
+        ComboBox2.TabIndex = 65
+        ' 
+        ' Button14
+        ' 
+        Button14.Location = New Point(36, 212)
+        Button14.Name = "Button14"
+        Button14.Size = New Size(203, 38)
+        Button14.TabIndex = 45
+        Button14.Text = "Standard"
+        Button14.UseVisualStyleBackColor = True
+        ' 
+        ' NumericUpDown35
+        ' 
+        NumericUpDown35.BackColor = Color.Yellow
+        NumericUpDown35.DecimalPlaces = 1
+        NumericUpDown35.Font = New Font("Microsoft Sans Serif", 9.857143F)
+        NumericUpDown35.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
+        NumericUpDown35.Location = New Point(351, 157)
+        NumericUpDown35.Minimum = New Decimal(New Integer() {1, 0, 0, 65536})
+        NumericUpDown35.Name = "NumericUpDown35"
+        NumericUpDown35.Size = New Size(131, 34)
+        NumericUpDown35.TabIndex = 64
+        NumericUpDown35.TextAlign = HorizontalAlignment.Center
+        NumericUpDown35.Value = New Decimal(New Integer() {30, 0, 0, 0})
+        ' 
+        ' Label52
+        ' 
+        Label52.AutoSize = True
+        Label52.Font = New Font("Microsoft Sans Serif", 9.857143F)
+        Label52.Location = New Point(18, 163)
+        Label52.Name = "Label52"
+        Label52.Size = New Size(248, 29)
+        Label52.TabIndex = 63
+        Label52.Text = "Rm, Piezo resis [ohm]"
+        ' 
+        ' ComboBox5
+        ' 
+        ComboBox5.FormattingEnabled = True
+        ComboBox5.Location = New Point(256, 112)
+        ComboBox5.Name = "ComboBox5"
+        ComboBox5.Size = New Size(89, 39)
+        ComboBox5.TabIndex = 62
+        ' 
+        ' NumericUpDown33
+        ' 
+        NumericUpDown33.BackColor = Color.Yellow
+        NumericUpDown33.DecimalPlaces = 1
+        NumericUpDown33.Font = New Font("Microsoft Sans Serif", 9.857143F)
+        NumericUpDown33.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
+        NumericUpDown33.Location = New Point(351, 37)
+        NumericUpDown33.Minimum = New Decimal(New Integer() {1, 0, 0, 65536})
+        NumericUpDown33.Name = "NumericUpDown33"
+        NumericUpDown33.Size = New Size(131, 34)
+        NumericUpDown33.TabIndex = 60
+        NumericUpDown33.TextAlign = HorizontalAlignment.Center
+        NumericUpDown33.Value = New Decimal(New Integer() {45, 0, 0, 65536})
+        ' 
+        ' Label50
+        ' 
+        Label50.AutoSize = True
+        Label50.Font = New Font("Microsoft Sans Serif", 9.857143F)
+        Label50.Location = New Point(18, 43)
+        Label50.Name = "Label50"
+        Label50.Size = New Size(114, 29)
+        Label50.TabIndex = 59
+        Label50.Text = "C0, Static"
+        ' 
         ' ComboBox1
         ' 
         ComboBox1.FormattingEnabled = True
-        ComboBox1.Location = New Point(256, 56)
+        ComboBox1.Location = New Point(256, 38)
         ComboBox1.Name = "ComboBox1"
         ComboBox1.Size = New Size(89, 39)
         ComboBox1.TabIndex = 58
@@ -2557,7 +2648,7 @@ Partial Class Form1
         NumericUpDown36.DecimalPlaces = 1
         NumericUpDown36.Font = New Font("Microsoft Sans Serif", 9.857143F)
         NumericUpDown36.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
-        NumericUpDown36.Location = New Point(351, 61)
+        NumericUpDown36.Location = New Point(351, 77)
         NumericUpDown36.Minimum = New Decimal(New Integer() {1, 0, 0, 65536})
         NumericUpDown36.Name = "NumericUpDown36"
         NumericUpDown36.Size = New Size(131, 34)
@@ -2569,11 +2660,11 @@ Partial Class Form1
         ' 
         Label51.AutoSize = True
         Label51.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label51.Location = New Point(18, 67)
+        Label51.Location = New Point(18, 83)
         Label51.Name = "Label51"
-        Label51.Size = New Size(166, 29)
+        Label51.Size = New Size(173, 29)
         Label51.TabIndex = 54
-        Label51.Text = "C1, Piezo Cap"
+        Label51.Text = "Cm, Piezo Cap"
         ' 
         ' NumericUpDown34
         ' 
@@ -2581,7 +2672,7 @@ Partial Class Form1
         NumericUpDown34.DecimalPlaces = 1
         NumericUpDown34.Font = New Font("Microsoft Sans Serif", 9.857143F)
         NumericUpDown34.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
-        NumericUpDown34.Location = New Point(351, 101)
+        NumericUpDown34.Location = New Point(351, 117)
         NumericUpDown34.Minimum = New Decimal(New Integer() {1, 0, 0, 65536})
         NumericUpDown34.Name = "NumericUpDown34"
         NumericUpDown34.Size = New Size(131, 34)
@@ -2593,11 +2684,11 @@ Partial Class Form1
         ' 
         Label48.AutoSize = True
         Label48.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label48.Location = New Point(18, 107)
+        Label48.Location = New Point(18, 123)
         Label48.Name = "Label48"
-        Label48.Size = New Size(183, 29)
+        Label48.Size = New Size(164, 29)
         Label48.TabIndex = 48
-        Label48.Text = "R1, Piezo [ohm]"
+        Label48.Text = "Lm, Piezo ind."
         ' 
         ' NumericUpDown7
         ' 
@@ -2605,7 +2696,7 @@ Partial Class Form1
         NumericUpDown7.DecimalPlaces = 1
         NumericUpDown7.Font = New Font("Microsoft Sans Serif", 9.857143F)
         NumericUpDown7.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
-        NumericUpDown7.Location = New Point(351, 250)
+        NumericUpDown7.Location = New Point(351, 350)
         NumericUpDown7.Maximum = New Decimal(New Integer() {50, 0, 0, 0})
         NumericUpDown7.Minimum = New Decimal(New Integer() {10, 0, 0, 0})
         NumericUpDown7.Name = "NumericUpDown7"
@@ -2618,7 +2709,7 @@ Partial Class Form1
         ' 
         Label49.AutoSize = True
         Label49.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label49.Location = New Point(14, 252)
+        Label49.Location = New Point(14, 352)
         Label49.Name = "Label49"
         Label49.Size = New Size(175, 29)
         Label49.TabIndex = 50
@@ -2628,7 +2719,7 @@ Partial Class Form1
         ' 
         Label74.AutoSize = True
         Label74.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label74.Location = New Point(18, 340)
+        Label74.Location = New Point(18, 440)
         Label74.Name = "Label74"
         Label74.Size = New Size(293, 29)
         Label74.TabIndex = 45
@@ -2637,7 +2728,7 @@ Partial Class Form1
         ' TextBox51
         ' 
         TextBox51.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        TextBox51.Location = New Point(351, 340)
+        TextBox51.Location = New Point(351, 440)
         TextBox51.Name = "TextBox51"
         TextBox51.Size = New Size(131, 34)
         TextBox51.TabIndex = 44
@@ -2647,7 +2738,7 @@ Partial Class Form1
         ' TextBox38
         ' 
         TextBox38.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        TextBox38.Location = New Point(351, 295)
+        TextBox38.Location = New Point(351, 395)
         TextBox38.Name = "TextBox38"
         TextBox38.Size = New Size(131, 34)
         TextBox38.TabIndex = 42
@@ -2659,7 +2750,7 @@ Partial Class Form1
         NumericUpDown27.BackColor = Color.Yellow
         NumericUpDown27.Font = New Font("Microsoft Sans Serif", 9.857143F)
         NumericUpDown27.Increment = New Decimal(New Integer() {10, 0, 0, 0})
-        NumericUpDown27.Location = New Point(351, 204)
+        NumericUpDown27.Location = New Point(351, 304)
         NumericUpDown27.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
         NumericUpDown27.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         NumericUpDown27.Name = "NumericUpDown27"
@@ -2672,7 +2763,7 @@ Partial Class Form1
         ' 
         Label59.AutoSize = True
         Label59.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label59.Location = New Point(14, 208)
+        Label59.Location = New Point(14, 308)
         Label59.Name = "Label59"
         Label59.Size = New Size(213, 29)
         Label59.TabIndex = 28
@@ -2682,11 +2773,20 @@ Partial Class Form1
         ' 
         Label72.AutoSize = True
         Label72.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label72.Location = New Point(14, 297)
+        Label72.Location = New Point(14, 397)
         Label72.Name = "Label72"
         Label72.Size = New Size(225, 29)
         Label72.TabIndex = 26
         Label72.Text = "Z impedance [Ohm]"
+        ' 
+        ' Label77
+        ' 
+        Label77.AutoSize = True
+        Label77.Location = New Point(651, 567)
+        Label77.Name = "Label77"
+        Label77.Size = New Size(125, 32)
+        Label77.TabIndex = 45
+        Label77.Text = "NIET AF!!!!"
         ' 
         ' Form1
         ' 
@@ -2795,6 +2895,8 @@ Partial Class Form1
         CType(PictureBox10, ComponentModel.ISupportInitialize).EndInit()
         GroupBox21.ResumeLayout(False)
         GroupBox21.PerformLayout()
+        CType(NumericUpDown35, ComponentModel.ISupportInitialize).EndInit()
+        CType(NumericUpDown33, ComponentModel.ISupportInitialize).EndInit()
         CType(NumericUpDown36, ComponentModel.ISupportInitialize).EndInit()
         CType(NumericUpDown34, ComponentModel.ISupportInitialize).EndInit()
         CType(NumericUpDown7, ComponentModel.ISupportInitialize).EndInit()
@@ -3022,7 +3124,14 @@ Partial Class Form1
     Friend WithEvents Label73 As Label
     Friend WithEvents TextBox54 As TextBox
     Friend WithEvents ComboBox1 As ComboBox
-    Friend WithEvents ComboBox2 As ComboBox
     Friend WithEvents ComboBox3 As ComboBox
+    Friend WithEvents NumericUpDown35 As NumericUpDown
+    Friend WithEvents ComboBox5 As ComboBox
+    Friend WithEvents NumericUpDown33 As NumericUpDown
+    Friend WithEvents Label50 As Label
+    Friend WithEvents Button14 As Button
+    Friend WithEvents ComboBox4 As ComboBox
+    Friend WithEvents ComboBox2 As ComboBox
+    Friend WithEvents Label77 As Label
 
 End Class
