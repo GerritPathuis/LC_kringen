@@ -410,12 +410,14 @@ Public Class Form1
         Dim Z_total = 1 / (1 / Leg1 + 1 / Zc0)      '[Ohm] total reactance at 28kHz
         Dim Ppiezo = Vrms ^ 2 / Z_total             '[W] power through the load
         '------- nat frequency transducers ----
-        Dim fr_trans = 1 / (1000 * 2 * Math.PI * Math.Sqrt(Lm * Cm))   '[kHz] natural frequency of the transducer
+        Dim fr_series = 1 / (1000 * 2 * Math.PI * Math.Sqrt(Lm * Cm))   '[kHz] natural frequency of the transducer
+        Dim fr_paral = fr_series * Math.Sqrt(1 + Cm / C0)   '[kHz] natural frequency of the transducer with parallel leg
 
         TextBox38.Text = Z_total.ToString("F0")     '[ohm] Transducer impedance at 28kHz
         TextBox51.Text = Ppiezo.ToString("F1")      '[W] series
         TextBox55.Text = Leg1.ToString("F0")        '[ohm] LCR leg
-        TextBox56.Text = fr_trans.ToString("F1")    '[Hz] LCR leg
+        TextBox56.Text = fr_series.ToString("F1")   '[Hz] series LCR leg
+        TextBox57.Text = fr_paral.ToString("F1")   '[Hz] Parallel leg
     End Sub
 
     Private Sub Button14_Click(sender As Object, e As EventArgs) Handles Button14.Click

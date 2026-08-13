@@ -225,6 +225,8 @@ Partial Class Form1
         TextBox53 = New TextBox()
         Button13 = New Button()
         GroupBox21 = New GroupBox()
+        TextBox57 = New TextBox()
+        Label83 = New Label()
         TextBox56 = New TextBox()
         Label82 = New Label()
         TextBox55 = New TextBox()
@@ -2539,6 +2541,8 @@ Partial Class Form1
         ' 
         ' GroupBox21
         ' 
+        GroupBox21.Controls.Add(TextBox57)
+        GroupBox21.Controls.Add(Label83)
         GroupBox21.Controls.Add(TextBox56)
         GroupBox21.Controls.Add(Label82)
         GroupBox21.Controls.Add(TextBox55)
@@ -2574,12 +2578,32 @@ Partial Class Form1
         GroupBox21.TabStop = False
         GroupBox21.Text = "PIEZO transducer"
         ' 
+        ' TextBox57
+        ' 
+        TextBox57.Font = New Font("Microsoft Sans Serif", 9.857143F)
+        TextBox57.Location = New Point(403, 371)
+        TextBox57.Name = "TextBox57"
+        TextBox57.Size = New Size(106, 34)
+        TextBox57.TabIndex = 74
+        TextBox57.Text = " "
+        TextBox57.TextAlign = HorizontalAlignment.Center
+        ' 
+        ' Label83
+        ' 
+        Label83.AutoSize = True
+        Label83.Font = New Font("Microsoft Sans Serif", 9.857143F)
+        Label83.Location = New Point(20, 365)
+        Label83.Name = "Label83"
+        Label83.Size = New Size(307, 29)
+        Label83.TabIndex = 73
+        Label83.Text = "Nat frequency parallel [kHz]"
+        ' 
         ' TextBox56
         ' 
-        TextBox56.Font = New Font("Microsoft Sans Serif", 9.857143F)
+        TextBox56.Font = New Font("Microsoft Sans Serif", 11.1428576F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         TextBox56.Location = New Point(403, 331)
         TextBox56.Name = "TextBox56"
-        TextBox56.Size = New Size(106, 34)
+        TextBox56.Size = New Size(106, 37)
         TextBox56.TabIndex = 72
         TextBox56.Text = " "
         TextBox56.TextAlign = HorizontalAlignment.Center
@@ -2590,9 +2614,9 @@ Partial Class Form1
         Label82.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label82.Location = New Point(20, 325)
         Label82.Name = "Label82"
-        Label82.Size = New Size(350, 29)
+        Label82.Size = New Size(293, 29)
         Label82.TabIndex = 71
-        Label82.Text = "Nat frequency Transducer [kHz]"
+        Label82.Text = "Nat frequency series [kHz]"
         ' 
         ' TextBox55
         ' 
@@ -2655,9 +2679,9 @@ Partial Class Form1
         ' Button14
         ' 
         Button14.BackColor = Color.Yellow
-        Button14.Location = New Point(44, 383)
+        Button14.Location = New Point(27, 428)
         Button14.Name = "Button14"
-        Button14.Size = New Size(342, 38)
+        Button14.Size = New Size(482, 54)
         Button14.TabIndex = 45
         Button14.Text = "set to Standard PIEZO 28 kHz"
         Button14.UseVisualStyleBackColor = False
@@ -2803,7 +2827,7 @@ Partial Class Form1
         ' 
         Label74.AutoSize = True
         Label74.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label74.Location = New Point(17, 487)
+        Label74.Location = New Point(27, 606)
         Label74.Name = "Label74"
         Label74.Size = New Size(293, 29)
         Label74.TabIndex = 45
@@ -2812,7 +2836,7 @@ Partial Class Form1
         ' TextBox51
         ' 
         TextBox51.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        TextBox51.Location = New Point(403, 489)
+        TextBox51.Location = New Point(413, 608)
         TextBox51.Name = "TextBox51"
         TextBox51.Size = New Size(106, 34)
         TextBox51.TabIndex = 44
@@ -2834,7 +2858,7 @@ Partial Class Form1
         NumericUpDown27.BackColor = Color.Yellow
         NumericUpDown27.Font = New Font("Microsoft Sans Serif", 9.857143F)
         NumericUpDown27.Increment = New Decimal(New Integer() {10, 0, 0, 0})
-        NumericUpDown27.Location = New Point(403, 449)
+        NumericUpDown27.Location = New Point(413, 568)
         NumericUpDown27.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
         NumericUpDown27.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         NumericUpDown27.Name = "NumericUpDown27"
@@ -2847,7 +2871,7 @@ Partial Class Form1
         ' 
         Label59.AutoSize = True
         Label59.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label59.Location = New Point(17, 442)
+        Label59.Location = New Point(27, 561)
         Label59.Name = "Label59"
         Label59.Size = New Size(241, 29)
         Label59.TabIndex = 28
@@ -3214,5 +3238,7 @@ Partial Class Form1
     Friend WithEvents Label9 As Label
     Friend WithEvents TextBox56 As TextBox
     Friend WithEvents Label82 As Label
+    Friend WithEvents TextBox57 As TextBox
+    Friend WithEvents Label83 As Label
 
 End Class
