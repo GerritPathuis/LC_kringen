@@ -367,7 +367,7 @@ Public Class Form1
         End Select
     End Function
 
-    Private Sub Button13_Click(sender As Object, e As EventArgs) Handles Button13.Click, NumericUpDown27.ValueChanged, NumericUpDown34.ValueChanged, NumericUpDown7.ValueChanged, NumericUpDown36.ValueChanged, ComboBox1.SelectedIndexChanged, NumericUpDown35.ValueChanged, NumericUpDown33.ValueChanged, TabPage9.Enter
+    Private Sub Button13_Click(sender As Object, e As EventArgs) Handles Button13.Click, NumericUpDown27.ValueChanged, NumericUpDown34.ValueChanged, NumericUpDown7.ValueChanged, NumericUpDown36.ValueChanged, ComboBox1.SelectedIndexChanged, NumericUpDown35.ValueChanged, NumericUpDown33.ValueChanged, TabPage9.Enter, ComboBox2.SelectedIndexChanged, ComboBox5.SelectedIndexChanged
         Dim C0 As Double
         Dim Cm As Double
         Dim Lm As Double
@@ -398,9 +398,9 @@ Public Class Form1
         Dim Zc0 = 1 / (2 * Math.PI * freq * C0)    '[Ohm] reactance of C0 at 28kHz
         Dim Zc1 = 1 / (2 * Math.PI * freq * Cm)    '[Ohm] reactance of C1 at 28kHz
         Dim ZL = 2 * Math.PI * freq * Lm           '[Ohm] reactance of Lm at 28kHz
-        Label79.Text = Zc0.ToString("F1") + " ohm"
-        Label80.Text = Zc1.ToString("F1") + " ohm"
-        Label81.Text = ZL.ToString("F1") + " ohm"
+        Label79.Text = Zc0.ToString("F0") & " ohm"
+        Label80.Text = Zc1.ToString("F0") & " ohm"
+        Label81.Text = ZL.ToString("F0") & " ohm"
 
         Dim Vpp = NumericUpDown27.Value             '[V]
         Dim Vrms = Vpp / (2 * Math.Sqrt(2))         '[V] RMS current over the load
@@ -408,14 +408,14 @@ Public Class Form1
         Dim Leg1 = Rm + Zc1 + ZL                    '[Ohm] series reactance at 28kHz
         '------- two parallel legs ----
         Dim Z_total = 1 / (1 / Leg1 + 1 / Zc0)      '[Ohm] total reactance at 28kHz
-        Dim P = Vrms ^ 2 / Z_total                  '[W] power through the load
+        Dim Ppiezo = Vrms ^ 2 / Z_total             '[W] power through the load
         '------- nat frequency transducers ----
-        Dim fr_trans As Double = 1 / (2 * Math.PI * Math.Sqrt(Lm * Cm))   '[Hz] natural frequency of the transducer
+        Dim fr_trans = 1 / (1000 * 2 * Math.PI * Math.Sqrt(Lm * Cm))   '[kHz] natural frequency of the transducer
 
         TextBox38.Text = Z_total.ToString("F0")     '[ohm] Transducer impedance at 28kHz
-        TextBox51.Text = P.ToString("F1")           '[W] series
+        TextBox51.Text = Ppiezo.ToString("F1")      '[W] series
         TextBox55.Text = Leg1.ToString("F0")        '[ohm] LCR leg
-        TextBox56.Text = fr_trans.ToString("F0")    '[Hz] LCR leg
+        TextBox56.Text = fr_trans.ToString("F1")    '[Hz] LCR leg
     End Sub
 
     Private Sub Button14_Click(sender As Object, e As EventArgs) Handles Button14.Click
