@@ -77,8 +77,8 @@ Public Class Form1
         Dim sourceItems_ind(ComboBox3.Items.Count - 1) As Object
         ComboBox3.Items.CopyTo(sourceItems_ind, 0)
         ComboBox5.Items.AddRange(sourceItems_ind)
-        ComboBox3.SelectedIndex = 2 'mH
-        ComboBox5.SelectedIndex = 2 'mH
+        ComboBox3.SelectedIndex = 1 'mH
+        ComboBox5.SelectedIndex = 1 'mH
     End Sub
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click, TabPage1.Enter, NumericUpDown1.ValueChanged, NumericUpDown4.ValueChanged, NumericUpDown3.ValueChanged, NumericUpDown2.ValueChanged
         Dim I As Double = NumericUpDown2.Value      '[A]    
@@ -368,6 +368,9 @@ Public Class Form1
     End Function
 
     Private Sub Button13_Click(sender As Object, e As EventArgs) Handles Button13.Click, NumericUpDown27.ValueChanged, NumericUpDown34.ValueChanged, NumericUpDown7.ValueChanged, NumericUpDown36.ValueChanged, ComboBox1.SelectedIndexChanged, NumericUpDown35.ValueChanged, NumericUpDown33.ValueChanged, TabPage9.Enter, ComboBox2.SelectedIndexChanged, ComboBox5.SelectedIndexChanged
+        CalcTransducer()
+    End Sub
+    Private Sub CalcTransducer()
         Dim C0 As Double
         Dim Cm As Double
         Dim Lm As Double
@@ -399,7 +402,7 @@ Public Class Form1
         Dim Zc1 = 1 / (2 * Math.PI * freq * Cm)    '[Ohm] reactance of C1 at 28kHz
         Dim ZL = 2 * Math.PI * freq * Lm           '[Ohm] reactance of Lm at 28kHz
         Label79.Text = Zc0.ToString("F0") & " ohm"
-        Label80.Text = Zc1.ToString("F0") & " ohm"
+        Label80.Text = Cm.ToString("e5") ' Zc1.ToString("F0") & " ohm"
         Label81.Text = ZL.ToString("F0") & " ohm"
 
         Dim Vpp = NumericUpDown27.Value             '[V]
@@ -410,25 +413,26 @@ Public Class Form1
         Dim Z_total = 1 / (1 / Leg1 + 1 / Zc0)      '[Ohm] total reactance at 28kHz
         Dim Ppiezo = Vrms ^ 2 / Z_total             '[W] power through the load
         '------- nat frequency transducers ----
-        Dim fr_series = 1 / (1000 * 2 * Math.PI * Math.Sqrt(Lm * Cm))   '[kHz] natural frequency of the transducer
+
+        Dim fr_series = 1 / (2 * Math.PI * Math.Sqrt(Lm * Cm))   '[kHz] natural frequency of the transducer
         Dim fr_paral = fr_series * Math.Sqrt(1 + Cm / C0)   '[kHz] natural frequency of the transducer with parallel leg
 
         TextBox38.Text = Z_total.ToString("F0")     '[ohm] Transducer impedance at 28kHz
         TextBox51.Text = Ppiezo.ToString("F1")      '[W] series
         TextBox55.Text = Leg1.ToString("F0")        '[ohm] LCR leg
-        TextBox56.Text = fr_series.ToString("F1")   '[Hz] series LCR leg
-        TextBox57.Text = fr_paral.ToString("F1")   '[Hz] Parallel leg
+        TextBox56.Text = (fr_series / 1000).ToString("F")   '[kHz] series LCR leg
+        TextBox57.Text = (fr_paral / 1000).ToString("F1")   '[kHz] Parallel leg
     End Sub
-
     Private Sub Button14_Click(sender As Object, e As EventArgs) Handles Button14.Click
         ' Standard values for 28kHz Piezo, 50W
-        NumericUpDown33.Value = 5.0     '5.0nF, C0
-        NumericUpDown36.Value = 1.42    '1.42nF, C1
-        NumericUpDown34.Value = 22.0    '4.9nF, L1
-        NumericUpDown35.Value = 15.0    '15 ohm, R1
+        NumericUpDown33.Value = 4.87    '4.87nF, C0
+        NumericUpDown36.Value = 715     '715pF, C1
+        NumericUpDown34.Value = 44.8    '44.8nF, L1
+        NumericUpDown35.Value = 17.9    '17.9 ohm, R1
 
         ComboBox1.SelectedIndex = 3 'nF
-        ComboBox2.SelectedIndex = 3 'nF
-        ComboBox5.SelectedIndex = 2 'mH
+        ComboBox2.SelectedIndex = 4 'pF
+        ComboBox5.SelectedIndex = 1 'mH
+        CalcTransducer()
     End Sub
 End Class
