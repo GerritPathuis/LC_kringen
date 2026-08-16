@@ -402,7 +402,7 @@ Public Class Form1
         Dim Zc1 = 1 / (2 * Math.PI * freq * Cm)    '[Ohm] reactance of C1 at 28kHz
         Dim ZL = 2 * Math.PI * freq * Lm           '[Ohm] reactance of Lm at 28kHz
         Label79.Text = Zc0.ToString("F0") & " ohm"
-        Label80.Text = Cm.ToString("e5") ' Zc1.ToString("F0") & " ohm"
+        Label80.Text = Zc1.ToString("F0") & " ohm"
         Label81.Text = ZL.ToString("F0") & " ohm"
 
         Dim Vpp = NumericUpDown27.Value             '[V]
