@@ -82,11 +82,36 @@ Public Class Form1
         ComboBox5.SelectedIndex = 1 'mH
 
         '==== label corrections (designer labels are inconsistent with the code) ====
-        NumericUpDown8.DecimalPlaces = 3
+        '==== Tab 2 limits: wide enough for every unit (F...pF, H...pH) ====
+        With NumericUpDown8                 'C
+            .DecimalPlaces = 4
+            .Maximum = 1000000D
+            .Minimum = 0.0001D
+        End With
+        With NumericUpDown5                 'L
+            .DecimalPlaces = 3
+            .Maximum = 1000000D
+            .Minimum = 0.0001D
+        End With
+        With NumericUpDown6                 'R
+            .DecimalPlaces = 3
+            .Maximum = 1000000D
+            .Minimum = 0.0001D
+        End With
+        '==== PIEZO tab limits (same unit problem) ====
+        For Each nud As NumericUpDown In {NumericUpDown33, NumericUpDown36, NumericUpDown34}   'C0, Cm, Lm
+            nud.DecimalPlaces = 3
+            nud.Maximum = 1000000D
+            nud.Minimum = 0.0001D
+        Next
+        With NumericUpDown35                'Rm
+            .DecimalPlaces = 2
+            .Minimum = 0.001D
+        End With
         Label11.Text = "Ringing Frequency [MHz]"
         Label4.Text = "tr; Voltage rise [ns]"
         Label49.Text = "Frequency Power Supply [kHz]"
-        Label74.Text = "Real power [W]"
+        Label74.Text = "Real power in transducer [W]"
         GroupBox11.Text = "Sec side (f kHz, C nF, L uH, R ohm)"
         Label17.Text = "C, Cap [uF]"
         Label73.Text = "C parallel [uF]"
@@ -96,6 +121,35 @@ Public Class Form1
         Label68.Text = "Capacitor [uF]"
         Label60.Text = "Capacitor [nF]"
         Label67.Text = "Capacitor [pF]"
+
+        '==== sweep controls (PIEZO tab) ====
+        With NumericUpDown41                'start [kHz]
+            .DecimalPlaces = 1
+            .Minimum = 0.1D
+            .Maximum = 1000D
+            .Value = 25D
+        End With
+        With NumericUpDown42                'stop [kHz]
+            .DecimalPlaces = 1
+            .Minimum = 0.1D
+            .Maximum = 1000D
+            .Value = 32D
+        End With
+        With NumericUpDown43                'points
+            .DecimalPlaces = 0
+            .Minimum = 10D
+            .Maximum = 5000D
+            .Value = 300D
+        End With
+
+        '==== note on tab 2: the four presets ====
+        sb.Clear()
+        sb.AppendLine("Presets, series RLC for 28 kHz:")
+        sb.AppendLine("Opt1: 330 nF + 96 uH, 1 ohm (28.28 kHz)")
+        sb.AppendLine("Opt2: 1.154 uF + 28 uH, 0.08 ohm (28.00 kHz), Coilcraft trafo primary 28 uH")
+        sb.AppendLine("Opt3: 7.9 nF + 4.032 mH, 178 ohm (28.20 kHz)")
+        sb.AppendLine("Opt4: 2.2 uF + 14.7 uH, 0.5 ohm (27.99 kHz)")
+        TextBox13.Text = sb.ToString
     End Sub
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click, TabPage1.Enter, NumericUpDown1.ValueChanged, NumericUpDown4.ValueChanged, NumericUpDown3.ValueChanged, NumericUpDown2.ValueChanged
         Dim I As Double = NumericUpDown2.Value      '[A]    
@@ -123,12 +177,13 @@ Public Class Form1
         Label15.Text = "1u= 1000n= 1000000p"
     End Sub
 
-    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click, NumericUpDown11.ValueChanged, NumericUpDown14.ValueChanged, NumericUpDown13.ValueChanged
+    Private Sub Button4_Click(sender As Object, e As EventArgs) Handles Button4.Click, NumericUpDown11.ValueChanged, NumericUpDown14.ValueChanged, NumericUpDown13.ValueChanged, NumericUpDown37.ValueChanged
         Dim I = NumericUpDown11.Value           '[A] current through the wire   
         Dim Diam = NumericUpDown14.Value        '[mm] wire diameter   
         Dim Length = NumericUpDown13.Value      '[m] wire length 
         Dim Area = Math.PI / 4 * Diam ^ 2       '[mm2] wire cross-sectional area
-        Dim ro = 0.01724                        '[ohm*mm2/m] copper @20C (rises ~30% at 80C; DC value, no skin effect)
+        Dim Temp = CDbl(NumericUpDown37.Value)  '[C] copper temperature
+        Dim ro = 0.01724 * (1 + 0.00393 * (Temp - 20))   '[ohm*mm2/m] copper, 0.01724 @20C, +0.393 %/K (DC value, no skin effect)
 
         Dim R = ro * Length / Area              '[ohm]
         Dim powLoss = I * I * R                 '[W] power loss in the wire
@@ -139,7 +194,6 @@ Public Class Form1
     End Sub
 
     Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click, NumericUpDown5.ValueChanged, NumericUpDown6.ValueChanged, NumericUpDown8.ValueChanged, NumericUpDown12.ValueChanged, NumericUpDown16.ValueChanged, NumericUpDown15.ValueChanged, ComboBox3.SelectedIndexChanged, ComboBox4.SelectedIndexChanged
-        Dim sb As New StringBuilder
         Dim C As Double          '[F]
         Dim L As Double          '[H]
 
@@ -203,9 +257,6 @@ Public Class Form1
             TextBox25.Text = R.ToString("F2")                       '[ohm] 
             TextBox26.Text = Qfac.ToString("F1")                    '[-]   
         End If
-        sb.AppendLine("Piezo Capacity 4.9nF @1kHz")
-        sb.AppendLine("Piezo series inductor 5.5uH")
-        TextBox13.Text = sb.ToString
     End Sub
 
     Private Sub Button5_Click(sender As Object, e As EventArgs) Handles Button5.Click, TabPage5.Enter, NumericUpDown32.ValueChanged, NumericUpDown31.ValueChanged
@@ -409,8 +460,8 @@ Public Class Form1
         End Select
     End Function
 
-    Private Sub Button13_Click(sender As Object, e As EventArgs) Handles Button13.Click, NumericUpDown27.ValueChanged, NumericUpDown34.ValueChanged, NumericUpDown7.ValueChanged, NumericUpDown36.ValueChanged, ComboBox1.SelectedIndexChanged, NumericUpDown35.ValueChanged, NumericUpDown33.ValueChanged, TabPage9.Enter, ComboBox2.SelectedIndexChanged, ComboBox5.SelectedIndexChanged
-        CalcTransducer
+    Private Sub Button13_Click(sender As Object, e As EventArgs) Handles Button13.Click, NumericUpDown38.ValueChanged, NumericUpDown39.ValueChanged, NumericUpDown40.ValueChanged, NumericUpDown27.ValueChanged, NumericUpDown34.ValueChanged, NumericUpDown7.ValueChanged, NumericUpDown36.ValueChanged, ComboBox1.SelectedIndexChanged, NumericUpDown35.ValueChanged, NumericUpDown33.ValueChanged, TabPage9.Enter, ComboBox2.SelectedIndexChanged, ComboBox5.SelectedIndexChanged
+        CalcTransducer()
     End Sub
     Private Sub CalcTransducer()
         Dim C0 As Double
@@ -449,25 +500,131 @@ Public Class Form1
         Label80.Text = Zc1.ToString("F0") & " ohm"
         Label81.Text = ZL.ToString("F0") & " ohm"
 
-        Dim Vpp = NumericUpDown27.Value             '[V]
-        Dim Vrms = Vpp / (2 * Math.Sqrt(2))         '[V] RMS voltage over the transducer
-        '-------- motional leg: Rm + j(XL - Xc1), complex ----
-        Dim Z1 As New Complex(Rm, ZL - Zc1)         '[Ohm]
-        '------- parallel with C0 (admittances add) ----
-        Dim Y As Complex = 1 / Z1 + New Complex(0, w * C0)   '[S]
-        Dim Z_total As Complex = 1 / Y              '[Ohm]
-        Dim Ppiezo = Vrms ^ 2 * Y.Real              '[W] real power (not Vrms^2/|Z|)
+        '-------- series drive circuit (NUD38 C [uF], NUD39 L [uH], NUD40 R [ohm]); C = 0 means no series capacitor ----
+        Dim Cd = CDbl(NumericUpDown38.Value) / 10 ^ 6   '[F]
+        Dim Ld = CDbl(NumericUpDown39.Value) / 10 ^ 6   '[H]
+        Dim Rd = CDbl(NumericUpDown40.Value)            '[ohm]
+
+        Dim Vpp = CDbl(NumericUpDown27.Value)       '[V] source voltage
+        Dim Vrms = Vpp / (2 * Math.Sqrt(2))         '[V] RMS source voltage
+
+        Dim res = PiezoAt(freq, C0, Cm, Lm, Rm, Cd, Ld, Rd, Vrms)
         '------- nat frequency transducers ----
 
         Dim fr_series = 1 / (2 * Math.PI * Math.Sqrt(Lm * Cm))   '[Hz] series resonance fs
         Dim fr_paral = fr_series * Math.Sqrt(1 + Cm / C0)   '[Hz] parallel resonance fp
 
-        TextBox38.Text = Z_total.Magnitude.ToString("F0")     '[ohm] |Z| transducer at drive frequency
-        TextBox51.Text = Ppiezo.ToString("F1")      '[W] real power
-        TextBox55.Text = Z1.Magnitude.ToString("F0")        '[ohm] |Z| of motional LCR leg
+        TextBox38.Text = res.Zpiezo.Magnitude.ToString("F0")     '[ohm] |Z| transducer at drive frequency
+        TextBox51.Text = res.Ppiezo.ToString("F1")      '[W] real power in the transducer
+        TextBox55.Text = res.Z1.Magnitude.ToString("F0")        '[ohm] |Z| of motional LCR leg
         TextBox56.Text = (fr_series / 1000).ToString("F")   '[kHz] series LCR leg
         TextBox57.Text = (fr_paral / 1000).ToString("F1")   '[kHz] Parallel leg
+
+        'Effect of the drive circuit (optional boxes, filled only if they exist on the form)
+        SetBox("TextBox60", res.Ztotal.Magnitude.ToString("F1"))   '[ohm] drive circuit + transducer
+        SetBox("TextBox61", res.Itot.Magnitude.ToString("F2"))     '[A rms] source current
+        SetBox("TextBox62", res.Vpiezo.Magnitude.ToString("F1"))   '[V rms] across the transducer
     End Sub
+
+    Private Sub SetBox(name As String, text As String)
+        Dim found = Me.Controls.Find(name, True)
+        If found.Length > 0 Then found(0).Text = text
+    End Sub
+    Private Sub Button15_Click(sender As Object, e As EventArgs) Handles Button15.Click
+        SweepPiezo()
+    End Sub
+
+    'Frequency sweep of the piezo (BVD model + series drive circuit), ScottPlot 5 on FormsPlot1
+    Private Sub SweepPiezo()
+        If ComboBox1.SelectedItem Is Nothing OrElse ComboBox2.SelectedItem Is Nothing OrElse ComboBox5.SelectedItem Is Nothing Then Return
+
+        Dim C0 = ConvertCapacitance(NumericUpDown33.Value, ComboBox1.SelectedItem.ToString)
+        Dim Cm = ConvertCapacitance(NumericUpDown36.Value, ComboBox2.SelectedItem.ToString)
+        Dim Lm = ConvertInductance(NumericUpDown34.Value, ComboBox5.SelectedItem.ToString)
+        Dim Rm = CDbl(NumericUpDown35.Value)
+        Dim Cd = CDbl(NumericUpDown38.Value) / 10 ^ 6   '[uF]->[F]
+        Dim Ld = CDbl(NumericUpDown39.Value) / 10 ^ 6   '[uH]->[H]
+        Dim Rd = CDbl(NumericUpDown40.Value)            '[ohm]
+        Dim Vrms = CDbl(NumericUpDown27.Value) / (2 * Math.Sqrt(2))   '[V]
+
+        Dim fStart = CDbl(NumericUpDown41.Value)        '[kHz]
+        Dim fStop = CDbl(NumericUpDown42.Value)         '[kHz]
+        Dim n = CInt(NumericUpDown43.Value)
+        If fStart <= 0 OrElse fStop <= fStart OrElse n < 2 Then Return
+        If C0 <= 0 OrElse Cm <= 0 OrElse Lm <= 0 Then Return
+
+        Dim fk(n - 1) As Double             '[kHz]
+        Dim zPiezo(n - 1) As Double         '[ohm] transducer
+        Dim zTotal(n - 1) As Double         '[ohm] drive circuit + transducer
+        Dim pPiezo(n - 1) As Double         '[W]
+        Dim iMax As Integer = 0
+
+        For i As Integer = 0 To n - 1
+            fk(i) = fStart + (fStop - fStart) * i / (n - 1)
+            Dim r = PiezoAt(fk(i) * 1000, C0, Cm, Lm, Rm, Cd, Ld, Rd, Vrms)
+            zPiezo(i) = r.Zpiezo.Magnitude
+            zTotal(i) = r.Ztotal.Magnitude
+            pPiezo(i) = r.Ppiezo
+            If pPiezo(i) > pPiezo(iMax) Then iMax = i
+        Next
+
+        TextBox58.Text = fk(iMax).ToString("F2")        '[kHz] frequency of maximum power
+        TextBox59.Text = pPiezo(iMax).ToString("F1")    '[W] maximum power
+
+        Dim plt = FormsPlot1.Plot
+        plt.Clear()
+
+        Dim s1 = plt.Add.Scatter(fk, zPiezo)
+        s1.LegendText = "|Z| transducer [ohm]"
+        s1.Color = ScottPlot.Colors.Blue
+        s1.MarkerSize = 0
+
+        Dim s2 = plt.Add.Scatter(fk, zTotal)
+        s2.LegendText = "|Z| total with drive circuit [ohm]"
+        s2.Color = ScottPlot.Colors.Green
+        s2.MarkerSize = 0
+
+        Dim s3 = plt.Add.Scatter(fk, pPiezo)            'power on the right axis
+        s3.LegendText = "Power in transducer [W]"
+        s3.Color = ScottPlot.Colors.Red
+        s3.MarkerSize = 0
+        s3.Axes.YAxis = plt.Axes.Right
+
+        plt.XLabel("Frequency [kHz]")
+        plt.Axes.Left.Label.Text = "|Z| [ohm]"
+        plt.Axes.Right.Label.Text = "Power [W]"
+        plt.ShowLegend()
+        plt.Axes.AutoScale()
+        FormsPlot1.Refresh()
+    End Sub
+
+    Private Structure PiezoResult
+        Public Z1 As Complex            '[ohm] motional leg Rm + j(XL - Xc)
+        Public Zpiezo As Complex        '[ohm] transducer (motional leg parallel C0)
+        Public Ztotal As Complex        '[ohm] series drive circuit + transducer
+        Public Itot As Complex          '[A rms] source current
+        Public Vpiezo As Complex        '[V rms] voltage across the transducer
+        Public Ppiezo As Double         '[W] real power in the transducer
+    End Structure
+
+    'BVD model + series drive circuit (Rd, Ld, Cd) at one frequency; also used for a frequency sweep
+    Private Function PiezoAt(freq As Double, C0 As Double, Cm As Double, Lm As Double, Rm As Double,
+                             Cd As Double, Ld As Double, Rd As Double, Vrms As Double) As PiezoResult
+        Dim r As New PiezoResult
+        Dim w = 2 * Math.PI * freq
+        r.Z1 = New Complex(Rm, w * Lm - 1 / (w * Cm))
+        Dim Y As Complex = 1 / r.Z1 + New Complex(0, w * C0)
+        r.Zpiezo = 1 / Y
+        Dim xd = w * Ld
+        If Cd > 0 Then xd -= 1 / (w * Cd)
+        Dim Zd As New Complex(Rd, xd)
+        r.Ztotal = Zd + r.Zpiezo
+        r.Itot = Vrms / r.Ztotal
+        r.Vpiezo = r.Itot * r.Zpiezo
+        r.Ppiezo = r.Itot.Magnitude ^ 2 * r.Zpiezo.Real
+        Return r
+    End Function
+
     Private Sub Button14_Click(sender As Object, e As EventArgs) Handles Button14.Click
         ' Standard values for 28kHz Piezo, 50W
         NumericUpDown33.Value = 4.87    '4.87nF, C0
