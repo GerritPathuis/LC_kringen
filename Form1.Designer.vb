@@ -286,6 +286,8 @@ Partial Class Form1
         Label89 = New Label()
         Label88 = New Label()
         BackgroundWorker1 = New ComponentModel.BackgroundWorker()
+        Label96 = New Label()
+        TextBox33 = New TextBox()
         CType(PictureBox1, ComponentModel.ISupportInitialize).BeginInit()
         CType(NumericUpDown2, ComponentModel.ISupportInitialize).BeginInit()
         TabControl1.SuspendLayout()
@@ -3116,6 +3118,8 @@ Partial Class Form1
         ' 
         ' SplitContainer2.Panel2
         ' 
+        SplitContainer2.Panel2.Controls.Add(Label96)
+        SplitContainer2.Panel2.Controls.Add(TextBox33)
         SplitContainer2.Panel2.Controls.Add(FormsPlot1)
         SplitContainer2.Panel2.Controls.Add(Label92)
         SplitContainer2.Panel2.Controls.Add(Label91)
@@ -3306,6 +3310,26 @@ Partial Class Form1
         Label88.Size = New Size(123, 29)
         Label88.TabIndex = 75
         Label88.Text = "Stop [kHz]"
+        ' 
+        ' Label96
+        ' 
+        Label96.AutoSize = True
+        Label96.Font = New Font("Microsoft Sans Serif", 9.857143F)
+        Label96.Location = New Point(341, 97)
+        Label96.Name = "Label96"
+        Label96.Size = New Size(50, 29)
+        Label96.TabIndex = 86
+        Label96.Text = "Zvs"
+        ' 
+        ' TextBox33
+        ' 
+        TextBox33.Font = New Font("Microsoft Sans Serif", 9.857143F)
+        TextBox33.Location = New Point(549, 93)
+        TextBox33.Name = "TextBox33"
+        TextBox33.Size = New Size(106, 34)
+        TextBox33.TabIndex = 85
+        TextBox33.Text = " "
+        TextBox33.TextAlign = HorizontalAlignment.Center
         ' 
         ' Form1
         ' 
@@ -3712,5 +3736,7 @@ Partial Class Form1
     Friend WithEvents TextBox62 As TextBox
     Friend WithEvents Label94 As Label
     Friend WithEvents TextBox61 As TextBox
+    Friend WithEvents Label96 As Label
+    Friend WithEvents TextBox33 As TextBox
 
 End Class
