@@ -106,7 +106,7 @@ Public Class Form1
         Dim C = I * tr / V
         Dim R = 1 / (2 * Math.PI * f * C)
 
-        TextBox1.Text = (C * 10 ^ 9).ToString("F0")        '[nF]
+        TextBox1.Text = (C * 10 ^ 9).ToString("F2")        '[nF]
         TextBox2.Text = R.ToString("F1")                   '[ohm]
         Label6.Text = "1u= 1000n= 1000000p"
     End Sub
@@ -221,18 +221,28 @@ Public Class Form1
         TextBox54.Text = Cparallel.ToString("F2")
     End Sub
 
+    Private Sub HighlightPreset(active As Button)
+        'Active preset button green, the others white
+        For Each b As Button In {Button6, Button7, Button8, Button9}
+            b.UseVisualStyleBackColor = False
+            b.BackColor = If(b Is active, Color.LightGreen, Color.White)
+        Next
+    End Sub
+
     Private Sub Button6_Click(sender As Object, e As EventArgs) Handles Button6.Click
         ' For 28 kHz Piezo
+        HighlightPreset(Button6)
         ComboBox4.SelectedIndex = 3       'nF
         ComboBox3.SelectedIndex = 2       'uH
         NumericUpDown8.Value = 330        'nF (0.33 uF)
         NumericUpDown5.Value = 96         'L[uH]->[H]
         NumericUpDown6.Value = 1.0        'R [ohm]
-        NumericUpDown12.Value = 28069     'f [Hz]
+        NumericUpDown12.Value = 28277     'f [Hz] (resonance of 330 nF / 96 uH)
     End Sub
 
     Private Sub Button7_Click(sender As Object, e As EventArgs) Handles Button7.Click
         ' For 28 kHz Piezo
+        HighlightPreset(Button7)
         ComboBox4.SelectedIndex = 2       'uF
         ComboBox3.SelectedIndex = 2       'uH
         NumericUpDown8.Value = 1.154      'uF
@@ -243,6 +253,7 @@ Public Class Form1
 
     Private Sub Button8_Click(sender As Object, e As EventArgs) Handles Button8.Click
         ' For 28 kHz Piezo
+        HighlightPreset(Button8)
         ComboBox4.SelectedIndex = 3       'nF
         ComboBox3.SelectedIndex = 2       'uH
         NumericUpDown8.Value = 7.9        'nF (0.0079 uF; below NumericUpDown8 minimum in uF)
@@ -253,6 +264,7 @@ Public Class Form1
 
     Private Sub Button9_Click(sender As Object, e As EventArgs) Handles Button9.Click
         ' For 28 kHz Piezo
+        HighlightPreset(Button9)
         ComboBox4.SelectedIndex = 2       'uF
         ComboBox3.SelectedIndex = 2       'uH
         NumericUpDown8.Value = 2.2        'uF
@@ -315,7 +327,7 @@ Public Class Form1
         Dim R1 = NumericUpDown26.Value              '[ohm]
         Dim R2 = NumericUpDown29.Value              '[ohm]
 
-        If f > 0 AndAlso R1 > 0 AndAlso R2 > 0 Then
+        If f > 0 AndAlso R1 > 0 AndAlso R2 > 0 AndAlso R1 <> R2 Then   'equal R: no matching network needed
             Dim R_low As Double = Math.Min(R1, R2)
             Dim R_high As Double = Math.Max(R1, R2)
 
@@ -393,12 +405,12 @@ Public Class Form1
             Case "pH"
                 Return value * 10 ^ -12
             Case Else
-                Throw New ArgumentException("Invalid capacitance unit.")
+                Throw New ArgumentException("Invalid inductance unit.")
         End Select
     End Function
 
     Private Sub Button13_Click(sender As Object, e As EventArgs) Handles Button13.Click, NumericUpDown27.ValueChanged, NumericUpDown34.ValueChanged, NumericUpDown7.ValueChanged, NumericUpDown36.ValueChanged, ComboBox1.SelectedIndexChanged, NumericUpDown35.ValueChanged, NumericUpDown33.ValueChanged, TabPage9.Enter, ComboBox2.SelectedIndexChanged, ComboBox5.SelectedIndexChanged
-        CalcTransducer()
+        CalcTransducer
     End Sub
     Private Sub CalcTransducer()
         Dim C0 As Double
