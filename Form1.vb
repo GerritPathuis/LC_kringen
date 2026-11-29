@@ -1,4 +1,5 @@
 ﻿Imports System.IO
+Imports System.Linq
 Imports System.Numerics
 Imports System.Text
 
@@ -524,6 +525,20 @@ Public Class Form1
         SetBox("TextBox60", res.Ztotal.Magnitude.ToString("F1"))   '[ohm] drive circuit + transducer
         SetBox("TextBox61", res.Itot.Magnitude.ToString("F2"))     '[A rms] source current
         SetBox("TextBox62", res.Vpiezo.Magnitude.ToString("F1"))   '[V rms] across the transducer
+
+        '==== ZVS indicator: phase of the total load seen by the source (+ = inductive = current lags voltage) ====
+        Dim phaseTot = res.Ztotal.Phase * 180 / Math.PI            '[degree]
+        TextBox33.Text = phaseTot.ToString("F1")
+        If phaseTot > 3 Then
+            Label96.Text = "Inductive: ZVS possible"
+            Label96.ForeColor = Color.Green
+        ElseIf phaseTot < -3 Then
+            Label96.Text = "Capacitive: no ZVS (hard switching)"
+            Label96.ForeColor = Color.Red
+        Else
+            Label96.Text = "Near resonance: ZVS marginal"
+            Label96.ForeColor = Color.DarkOrange
+        End If
     End Sub
 
     Private Sub SetBox(name As String, text As String)
@@ -590,12 +605,31 @@ Public Class Form1
         s3.MarkerSize = 0
         s3.Axes.YAxis = plt.Axes.Right
 
+        'Markers: series resonance fs, parallel resonance fp, operating frequency
+        Dim yMax = Math.Max(zPiezo.Max(), zTotal.Max())
+        Dim fsK = 1 / (2 * Math.PI * Math.Sqrt(Lm * Cm)) / 1000                '[kHz]
+        Dim fpK = fsK * Math.Sqrt(1 + Cm / C0)                                  '[kHz]
+        Dim fOp = CDbl(NumericUpDown7.Value)                                    '[kHz]
+        AddVLine(plt, fsK, yMax, fStart, fStop, "fs", ScottPlot.Colors.Orange)
+        AddVLine(plt, fpK, yMax, fStart, fStop, "fp", ScottPlot.Colors.Purple)
+        AddVLine(plt, fOp, yMax, fStart, fStop, "operating", ScottPlot.Colors.Black)
+
         plt.XLabel("Frequency [kHz]")
         plt.Axes.Left.Label.Text = "|Z| [ohm]"
         plt.Axes.Right.Label.Text = "Power [W]"
         plt.ShowLegend()
         plt.Axes.AutoScale()
         FormsPlot1.Refresh()
+    End Sub
+
+    'Vertical marker line as a 2-point scatter (left axis), only when x lies inside the sweep range
+    Private Sub AddVLine(plt As ScottPlot.Plot, x As Double, yMax As Double, xMin As Double, xMax As Double,
+                         legend As String, col As ScottPlot.Color)
+        If x < xMin OrElse x > xMax Then Return
+        Dim m = plt.Add.Scatter(New Double() {x, x}, New Double() {0, yMax})
+        m.LegendText = legend & " = " & x.ToString("F2") & " kHz"
+        m.Color = col
+        m.MarkerSize = 0
     End Sub
 
     Private Structure PiezoResult
