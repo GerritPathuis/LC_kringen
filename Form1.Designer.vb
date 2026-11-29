@@ -219,7 +219,7 @@ Partial Class Form1
         Label64 = New Label()
         Label65 = New Label()
         TabPage9 = New TabPage()
-        Label77 = New Label()
+        Label84 = New Label()
         GroupBox12 = New GroupBox()
         PictureBox10 = New PictureBox()
         TextBox53 = New TextBox()
@@ -412,7 +412,7 @@ Partial Class Form1
         ' 
         ' TextBox27
         ' 
-        TextBox27.Location = New Point(659, 65)
+        TextBox27.Location = New Point(643, 39)
         TextBox27.Multiline = True
         TextBox27.Name = "TextBox27"
         TextBox27.Size = New Size(230, 347)
@@ -443,7 +443,7 @@ Partial Class Form1
         GroupBox1.Controls.Add(Label1)
         GroupBox1.Location = New Point(27, 39)
         GroupBox1.Name = "GroupBox1"
-        GroupBox1.Size = New Size(593, 333)
+        GroupBox1.Size = New Size(593, 321)
         GroupBox1.TabIndex = 17
         GroupBox1.TabStop = False
         GroupBox1.Text = "Snubber"
@@ -540,11 +540,11 @@ Partial Class Form1
         Label4.Name = "Label4"
         Label4.Size = New Size(211, 32)
         Label4.TabIndex = 7
-        Label4.Text = "tr; Voltage rise [us]"
+        Label4.Text = "tr; Voltage rise [ns]"
         ' 
         ' Button1
         ' 
-        Button1.Location = New Point(602, 643)
+        Button1.Location = New Point(659, 529)
         Button1.Name = "Button1"
         Button1.Size = New Size(142, 41)
         Button1.TabIndex = 11
@@ -556,7 +556,7 @@ Partial Class Form1
         ' 
         Label6.AutoSize = True
         Label6.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label6.Location = New Point(63, 652)
+        Label6.Location = New Point(27, 585)
         Label6.Name = "Label6"
         Label6.Size = New Size(308, 32)
         Label6.TabIndex = 10
@@ -575,10 +575,10 @@ Partial Class Form1
         TabPage2.Controls.Add(GroupBox5)
         TabPage2.Controls.Add(Button2)
         TabPage2.Controls.Add(PictureBox2)
-        TabPage2.Location = New Point(4, 39)
+        TabPage2.Location = New Point(4, 40)
         TabPage2.Name = "TabPage2"
         TabPage2.Padding = New Padding(3)
-        TabPage2.Size = New Size(1687, 795)
+        TabPage2.Size = New Size(1687, 794)
         TabPage2.TabIndex = 1
         TabPage2.Text = "LC Tank"
         TabPage2.UseVisualStyleBackColor = True
@@ -1185,7 +1185,7 @@ Partial Class Form1
         PictureBox2.Image = CType(resources.GetObject("PictureBox2.Image"), Image)
         PictureBox2.Location = New Point(968, 3)
         PictureBox2.Name = "PictureBox2"
-        PictureBox2.Size = New Size(716, 789)
+        PictureBox2.Size = New Size(716, 788)
         PictureBox2.SizeMode = PictureBoxSizeMode.Zoom
         PictureBox2.TabIndex = 17
         PictureBox2.TabStop = False
@@ -2478,37 +2478,37 @@ Partial Class Form1
         ' 
         ' TabPage9
         ' 
-        TabPage9.Controls.Add(Label77)
+        TabPage9.Controls.Add(Label84)
         TabPage9.Controls.Add(GroupBox12)
         TabPage9.Controls.Add(TextBox53)
         TabPage9.Controls.Add(Button13)
         TabPage9.Controls.Add(GroupBox21)
-        TabPage9.Location = New Point(4, 40)
+        TabPage9.Location = New Point(4, 39)
         TabPage9.Name = "TabPage9"
         TabPage9.Padding = New Padding(3)
-        TabPage9.Size = New Size(1687, 794)
+        TabPage9.Size = New Size(1687, 795)
         TabPage9.TabIndex = 8
         TabPage9.Text = "PIEZO"
         TabPage9.UseVisualStyleBackColor = True
         ' 
-        ' Label77
+        ' Label84
         ' 
-        Label77.AutoSize = True
-        Label77.Location = New Point(805, 586)
-        Label77.Name = "Label77"
-        Label77.Size = New Size(125, 32)
-        Label77.TabIndex = 45
-        Label77.Text = "NIET AF!!!!"
+        Label84.AutoSize = True
+        Label84.Location = New Point(717, 512)
+        Label84.Name = "Label84"
+        Label84.Size = New Size(322, 32)
+        Label84.TabIndex = 46
+        Label84.Text = "Butterworth Van Dyke model"
         ' 
         ' GroupBox12
         ' 
         GroupBox12.Controls.Add(PictureBox10)
-        GroupBox12.Location = New Point(805, 49)
+        GroupBox12.Location = New Point(714, 19)
         GroupBox12.Name = "GroupBox12"
-        GroupBox12.Size = New Size(458, 467)
+        GroupBox12.Size = New Size(398, 481)
         GroupBox12.TabIndex = 44
         GroupBox12.TabStop = False
-        GroupBox12.Text = "Piezo transducer Butterworth Van Dyke model"
+        GroupBox12.Text = "Piezo transducer"
         ' 
         ' PictureBox10
         ' 
@@ -2516,7 +2516,7 @@ Partial Class Form1
         PictureBox10.Image = CType(resources.GetObject("PictureBox10.Image"), Image)
         PictureBox10.Location = New Point(3, 34)
         PictureBox10.Name = "PictureBox10"
-        PictureBox10.Size = New Size(452, 430)
+        PictureBox10.Size = New Size(392, 444)
         PictureBox10.SizeMode = PictureBoxSizeMode.Zoom
         PictureBox10.TabIndex = 43
         PictureBox10.TabStop = False
@@ -2524,10 +2524,10 @@ Partial Class Form1
         ' TextBox53
         ' 
         TextBox53.Dock = DockStyle.Right
-        TextBox53.Location = New Point(1375, 3)
+        TextBox53.Location = New Point(1129, 3)
         TextBox53.Multiline = True
         TextBox53.Name = "TextBox53"
-        TextBox53.Size = New Size(309, 788)
+        TextBox53.Size = New Size(555, 789)
         TextBox53.TabIndex = 42
         ' 
         ' Button13
@@ -2573,7 +2573,7 @@ Partial Class Form1
         GroupBox21.Dock = DockStyle.Left
         GroupBox21.Location = New Point(3, 3)
         GroupBox21.Name = "GroupBox21"
-        GroupBox21.Size = New Size(705, 788)
+        GroupBox21.Size = New Size(705, 789)
         GroupBox21.TabIndex = 39
         GroupBox21.TabStop = False
         GroupBox21.Text = "PIEZO transducer"
@@ -2899,7 +2899,7 @@ Partial Class Form1
         Controls.Add(TabControl1)
         Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Name = "Form1"
-        Text = "LC kringen (Tank circuit)"
+        Text = "LC kringen (Tank circuit) 29/11/2026"
         CType(PictureBox1, ComponentModel.ISupportInitialize).EndInit()
         CType(NumericUpDown2, ComponentModel.ISupportInitialize).EndInit()
         TabControl1.ResumeLayout(False)
@@ -3146,7 +3146,6 @@ Partial Class Form1
     Friend WithEvents TextBox35 As TextBox
     Friend WithEvents TextBox34 As TextBox
     Friend WithEvents Label49 As Label
-    Friend WithEvents TextBox33 As TextBox
     Friend WithEvents Label48 As Label
     Friend WithEvents TextBox32 As TextBox
     Friend WithEvents Label47 As Label
@@ -3234,7 +3233,6 @@ Partial Class Form1
     Friend WithEvents Button14 As Button
     Friend WithEvents ComboBox4 As ComboBox
     Friend WithEvents ComboBox2 As ComboBox
-    Friend WithEvents Label77 As Label
     Friend WithEvents Label81 As Label
     Friend WithEvents Label80 As Label
     Friend WithEvents Label79 As Label
@@ -3244,5 +3242,6 @@ Partial Class Form1
     Friend WithEvents Label82 As Label
     Friend WithEvents TextBox57 As TextBox
     Friend WithEvents Label83 As Label
+    Friend WithEvents Label84 As Label
 
 End Class

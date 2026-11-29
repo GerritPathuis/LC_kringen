@@ -1,11 +1,12 @@
 ﻿Imports System.IO
+Imports System.Numerics
 Imports System.Text
 
 
 Public Class Form1
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Dim sb As New StringBuilder
-        sb.AppendLine("Common @ 22mHz")
+        sb.AppendLine("Common @ 22MHz")
         sb.AppendLine("R= 3.3/4.7 Ohm")
         sb.AppendLine("C= 220/470 p")
         TextBox27.Text = sb.ToString
@@ -70,7 +71,7 @@ Public Class Form1
         ComboBox2.Items.AddRange(sourceItems_cap)
         ComboBox4.Items.AddRange(sourceItems_cap)
         ComboBox1.SelectedIndex = 3 'nF
-        ComboBox2.SelectedIndex = 3 'nF
+        ComboBox2.SelectedIndex = 4 'pF (Cm default 715)
         ComboBox4.SelectedIndex = 3 'nF
 
         'Inductance source ComboBox2-> ComboBox3, ComboBox5
@@ -79,12 +80,28 @@ Public Class Form1
         ComboBox5.Items.AddRange(sourceItems_ind)
         ComboBox3.SelectedIndex = 1 'mH
         ComboBox5.SelectedIndex = 1 'mH
+
+        '==== label corrections (designer labels are inconsistent with the code) ====
+        NumericUpDown8.DecimalPlaces = 3
+        Label11.Text = "Ringing Frequency [MHz]"
+        Label4.Text = "tr; Voltage rise [ns]"
+        Label49.Text = "Frequency Power Supply [kHz]"
+        Label74.Text = "Real power [W]"
+        GroupBox11.Text = "Sec side (f kHz, C nF, L uH, R ohm)"
+        Label17.Text = "C, Cap [uF]"
+        Label73.Text = "C parallel [uF]"
+        Label75.Text = "C series [uF]"
+        Label76.Text = "Capacitor [uF]"
+        Label78.Text = "Capacitor [uF]"
+        Label68.Text = "Capacitor [uF]"
+        Label60.Text = "Capacitor [nF]"
+        Label67.Text = "Capacitor [pF]"
     End Sub
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click, TabPage1.Enter, NumericUpDown1.ValueChanged, NumericUpDown4.ValueChanged, NumericUpDown3.ValueChanged, NumericUpDown2.ValueChanged
         Dim I As Double = NumericUpDown2.Value      '[A]    
         Dim V As Double = NumericUpDown3.Value      '[V]
-        Dim tr = NumericUpDown4.Value / 10 ^ 6      '[us]->[s]
-        Dim f = NumericUpDown1.Value * 10 ^ 2       '[Hz]
+        Dim tr = NumericUpDown4.Value / 10 ^ 9      '[ns]->[s]
+        Dim f = NumericUpDown1.Value * 10 ^ 6       '[MHz]->[Hz]
 
         Dim C = I * tr / V
         Dim R = 1 / (2 * Math.PI * f * C)
@@ -111,7 +128,7 @@ Public Class Form1
         Dim Diam = NumericUpDown14.Value        '[mm] wire diameter   
         Dim Length = NumericUpDown13.Value      '[m] wire length 
         Dim Area = Math.PI / 4 * Diam ^ 2       '[mm2] wire cross-sectional area
-        Dim ro = 0.01724                        '[ohm*m] for copper
+        Dim ro = 0.01724                        '[ohm*mm2/m] copper @20C (rises ~30% at 80C; DC value, no skin effect)
 
         Dim R = ro * Length / Area              '[ohm]
         Dim powLoss = I * I * R                 '[W] power loss in the wire
@@ -121,7 +138,7 @@ Public Class Form1
         TextBox8.Text = Area.ToString("F2")     '[mm2] cross section area of the wire
     End Sub
 
-    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click, NumericUpDown5.ValueChanged, NumericUpDown6.ValueChanged, NumericUpDown8.ValueChanged, NumericUpDown12.ValueChanged, NumericUpDown16.ValueChanged, NumericUpDown15.ValueChanged, ComboBox3.SelectedIndexChanged
+    Private Sub Button2_Click(sender As Object, e As EventArgs) Handles Button2.Click, NumericUpDown5.ValueChanged, NumericUpDown6.ValueChanged, NumericUpDown8.ValueChanged, NumericUpDown12.ValueChanged, NumericUpDown16.ValueChanged, NumericUpDown15.ValueChanged, ComboBox3.SelectedIndexChanged, ComboBox4.SelectedIndexChanged
         Dim sb As New StringBuilder
         Dim C As Double          '[F]
         Dim L As Double          '[H]
@@ -147,22 +164,22 @@ Public Class Form1
         Dim vac = NumericUpDown16.Value                 '[V]
         Dim Qfac As Double = 0                          '[-]
 
-        If L > 0 AndAlso C > 0 Then
+        If L > 0 AndAlso C > 0 AndAlso R > 0 Then
             Dim omega = 1 / Math.Sqrt(L * C)            '[rad/s]
             Dim f = omega / (2 * Math.PI)               '[Hz]
             Dim xl = omega * L                          '[ohm]
             Dim xc = 1 / (omega * C)                    '[ohm]
-            Dim z = Math.Sqrt(R ^ 2 + xl ^ 2 + xc ^ 2)  '[ohm]
-            Dim phase = Math.Atan((xl - xc) / R) ' * 180 / Math.PI '[degree]
+            Dim z = Math.Sqrt(R ^ 2 + (xl - xc) ^ 2)    '[ohm] (= R at resonance)
+            Dim phase = Math.Atan((xl - xc) / R) * 180 / Math.PI '[degree]
             Dim q As Double = 0
             If L > 0 Then q = 1 / (R * Math.Sqrt(C / L)) '[-]
             '====== Actual numbers ======
             Dim xcAct = 1 / (2 * Math.PI * fr * C)              '[ohm]
             Dim xlAct = 2 * Math.PI * fr * L                    '[ohm]
-            Dim zAct = Math.Sqrt(R ^ 2 + xlAct ^ 2 + xcAct ^ 2)   '[ohm]
+            Dim zAct = Math.Sqrt(R ^ 2 + (xlAct - xcAct) ^ 2)   '[ohm]
             Dim phaseAct = Math.Atan((xlAct - xcAct) / R) * 180 / Math.PI '[degree] 
             '====== Power, Current ======
-            Dim iResonant = 2 * Math.PI * Pow / (vac * Math.Sqrt(2))  '[A]
+            Dim iResonant = Pow / vac                      '[A] I = P/Vrms (vac is RMS, e.g. 220 Vac)
 
             TextBox17.Text = omega.ToString("F0")           '[rad/s]
             TextBox9.Text = f.ToString("F0")                '[Hz]
@@ -172,8 +189,8 @@ Public Class Form1
             TextBox14.Text = phase.ToString("F1")           '[degree]
             TextBox16.Text = q.ToString("F1")               '[-]
             '====== Actual numbers ======
-            TextBox22.Text = xc.ToString("F0")              '[ohm] actual at fact
-            TextBox21.Text = xl.ToString("F0")              '[ohm] actual at fact
+            TextBox22.Text = xcAct.ToString("F0")           '[ohm] Xc at actual frequency
+            TextBox21.Text = xlAct.ToString("F0")           '[ohm] XL at actual frequency
             TextBox20.Text = zAct.ToString("F1")            '[ohm] actual at fact
             TextBox18.Text = phaseAct.ToString("F1")        '[degree] actual at fact   
             '====== Actual numbers ======
@@ -206,7 +223,9 @@ Public Class Form1
 
     Private Sub Button6_Click(sender As Object, e As EventArgs) Handles Button6.Click
         ' For 28 kHz Piezo
-        NumericUpDown8.Value = 0.33       'Cx2[uF]->[F]
+        ComboBox4.SelectedIndex = 3       'nF
+        ComboBox3.SelectedIndex = 2       'uH
+        NumericUpDown8.Value = 330        'nF (0.33 uF)
         NumericUpDown5.Value = 96         'L[uH]->[H]
         NumericUpDown6.Value = 1.0        'R [ohm]
         NumericUpDown12.Value = 28069     'f [Hz]
@@ -214,7 +233,9 @@ Public Class Form1
 
     Private Sub Button7_Click(sender As Object, e As EventArgs) Handles Button7.Click
         ' For 28 kHz Piezo
-        NumericUpDown8.Value = 1.154      'C[uF]->[F]
+        ComboBox4.SelectedIndex = 2       'uF
+        ComboBox3.SelectedIndex = 2       'uH
+        NumericUpDown8.Value = 1.154      'uF
         NumericUpDown5.Value = 28.0       'L[uH]->[H] Coil craft Trafo primairy 28uH
         NumericUpDown6.Value = 0.08       'R [ohm]
         NumericUpDown12.Value = 28000     'f [Hz]
@@ -222,7 +243,9 @@ Public Class Form1
 
     Private Sub Button8_Click(sender As Object, e As EventArgs) Handles Button8.Click
         ' For 28 kHz Piezo
-        NumericUpDown8.Value = 0.0079     'C[uF]->[F]
+        ComboBox4.SelectedIndex = 3       'nF
+        ComboBox3.SelectedIndex = 2       'uH
+        NumericUpDown8.Value = 7.9        'nF (0.0079 uF; below NumericUpDown8 minimum in uF)
         NumericUpDown5.Value = 4032       'L[uH]->[H]
         NumericUpDown6.Value = 178        'R [ohm]
         NumericUpDown12.Value = 28200     'f [Hz]
@@ -230,7 +253,9 @@ Public Class Form1
 
     Private Sub Button9_Click(sender As Object, e As EventArgs) Handles Button9.Click
         ' For 28 kHz Piezo
-        NumericUpDown8.Value = 2.2        'Cx2[uF]->[F]
+        ComboBox4.SelectedIndex = 2       'uF
+        ComboBox3.SelectedIndex = 2       'uH
+        NumericUpDown8.Value = 2.2        'uF
         NumericUpDown5.Value = 14.7       'L[uH]->[H]
         NumericUpDown6.Value = 0.5        'R [ohm]
         NumericUpDown12.Value = 27955     'f [Hz]
@@ -249,6 +274,8 @@ Public Class Form1
 
         Dim w = 2 * Math.PI * f                          '[rad/s]
 
+        If w <= 0 OrElse L <= 0 OrElse C <= 0 OrElse R <= 0 Then Return
+
         Dim Xl = w * L
         Dim Xc = 1 / (w * C)
         Dim z_serie = Math.Sqrt(R ^ 2 + (Xl - Xc) ^ 2)      '[ohm]
@@ -258,12 +285,15 @@ Public Class Form1
         TextBox29.Text = z_parallel.ToString("F1")
     End Sub
     Private Sub SecondaryTrafoCoil()
-        Dim C = NumericUpDown21.Value / 10 ^ 9           '[nF]->[F]
-        Dim L = NumericUpDown24.Value / 10 ^ 6           '[uH]->[H]
-        Dim R = NumericUpDown23.Value                    '[ohm]
-        Dim f = NumericUpDown22.Value * 10 ^ 3           '[Hz]
+        'Sec side group has no labels; order top to bottom = f, C, L, R (same as primary)
+        Dim f = NumericUpDown21.Value * 10 ^ 3           '[kHz]->[Hz]
+        Dim C = NumericUpDown24.Value / 10 ^ 9           '[nF]->[F]
+        Dim L = NumericUpDown23.Value / 10 ^ 6           '[uH]->[H]
+        Dim R = NumericUpDown22.Value                    '[ohm]
 
         Dim w = 2 * Math.PI * f                          '[rad/s]
+
+        If w <= 0 OrElse L <= 0 OrElse C <= 0 OrElse R <= 0 Then Return
 
         Dim Xl = w * L
         Dim Xc = 1 / (w * C)
@@ -301,15 +331,15 @@ Public Class Form1
 
 
             Dim omg = 2 * Math.PI * f                   '[rad/s]
-            Dim Q = (R_high / R_low) - 1
+            Dim Q = Math.Sqrt(R_high / R_low - 1)       '[-]
             Dim Xs = Q * R_low
             Dim Xp = R_high / Q
 
             Dim Ls = Xs / omg * 10 ^ 6          '[uH] series
             Dim Lp = Xp / omg * 10 ^ 6          '[uH] parallel
 
-            Dim Cs = 1 / (omg * Xs) * 10 ^ 6    '[uC] series
-            Dim Cp = 1 / (omg * Xp) * 10 ^ 6    '[uC] parallel
+            Dim Cs = 1 / (omg * Xs) * 10 ^ 6    '[uF] series
+            Dim Cp = 1 / (omg * Xp) * 10 ^ 6    '[uF] parallel
 
 
             TextBox49.Text = R_high.ToString     '[ohm]
@@ -320,8 +350,8 @@ Public Class Form1
             TextBox40.Text = (Lp).ToString("F1") '[uH] parallel
             TextBox41.Text = (Cs).ToString("F3") '[uF] series
 
-            TextBox42.Text = (Cp).ToString("F3") '[uF] series
-            TextBox43.Text = (Ls).ToString("F1") '[uH] parallel
+            TextBox42.Text = (Cp).ToString("F3") '[uF] parallel
+            TextBox43.Text = (Ls).ToString("F1") '[uH] series
         End If
     End Sub
 
@@ -396,39 +426,42 @@ Public Class Form1
             Return
         End If
         '---------------------------------------
-        Dim Rm = NumericUpDown34.Value    '[Ohm]
+        Dim Rm = CDbl(NumericUpDown35.Value)    '[Ohm] motional resistance R1
         Dim freq = NumericUpDown7.Value * 10 ^ 3   '[Hz] frequency of the piezo
-        Dim Zc0 = 1 / (2 * Math.PI * freq * C0)    '[Ohm] reactance of C0 at 28kHz
-        Dim Zc1 = 1 / (2 * Math.PI * freq * Cm)    '[Ohm] reactance of C1 at 28kHz
-        Dim ZL = 2 * Math.PI * freq * Lm           '[Ohm] reactance of Lm at 28kHz
+        If freq <= 0 OrElse C0 <= 0 OrElse Cm <= 0 OrElse Lm <= 0 Then Return
+        Dim w = 2 * Math.PI * freq                 '[rad/s]
+        Dim Zc0 = 1 / (w * C0)                     '[Ohm] reactance of C0 at freq
+        Dim Zc1 = 1 / (w * Cm)                     '[Ohm] reactance of Cm at freq
+        Dim ZL = w * Lm                            '[Ohm] reactance of Lm at freq
         Label79.Text = Zc0.ToString("F0") & " ohm"
         Label80.Text = Zc1.ToString("F0") & " ohm"
         Label81.Text = ZL.ToString("F0") & " ohm"
 
         Dim Vpp = NumericUpDown27.Value             '[V]
-        Dim Vrms = Vpp / (2 * Math.Sqrt(2))         '[V] RMS current over the load
-        '-------- leg 1 series with the load ----
-        Dim Leg1 = Rm + Zc1 + ZL                    '[Ohm] series reactance at 28kHz
-        '------- two parallel legs ----
-        Dim Z_total = 1 / (1 / Leg1 + 1 / Zc0)      '[Ohm] total reactance at 28kHz
-        Dim Ppiezo = Vrms ^ 2 / Z_total             '[W] power through the load
+        Dim Vrms = Vpp / (2 * Math.Sqrt(2))         '[V] RMS voltage over the transducer
+        '-------- motional leg: Rm + j(XL - Xc1), complex ----
+        Dim Z1 As New Complex(Rm, ZL - Zc1)         '[Ohm]
+        '------- parallel with C0 (admittances add) ----
+        Dim Y As Complex = 1 / Z1 + New Complex(0, w * C0)   '[S]
+        Dim Z_total As Complex = 1 / Y              '[Ohm]
+        Dim Ppiezo = Vrms ^ 2 * Y.Real              '[W] real power (not Vrms^2/|Z|)
         '------- nat frequency transducers ----
 
-        Dim fr_series = 1 / (2 * Math.PI * Math.Sqrt(Lm * Cm))   '[kHz] natural frequency of the transducer
-        Dim fr_paral = fr_series * Math.Sqrt(1 + Cm / C0)   '[kHz] natural frequency of the transducer with parallel leg
+        Dim fr_series = 1 / (2 * Math.PI * Math.Sqrt(Lm * Cm))   '[Hz] series resonance fs
+        Dim fr_paral = fr_series * Math.Sqrt(1 + Cm / C0)   '[Hz] parallel resonance fp
 
-        TextBox38.Text = Z_total.ToString("F0")     '[ohm] Transducer impedance at 28kHz
-        TextBox51.Text = Ppiezo.ToString("F1")      '[W] series
-        TextBox55.Text = Leg1.ToString("F0")        '[ohm] LCR leg
+        TextBox38.Text = Z_total.Magnitude.ToString("F0")     '[ohm] |Z| transducer at drive frequency
+        TextBox51.Text = Ppiezo.ToString("F1")      '[W] real power
+        TextBox55.Text = Z1.Magnitude.ToString("F0")        '[ohm] |Z| of motional LCR leg
         TextBox56.Text = (fr_series / 1000).ToString("F")   '[kHz] series LCR leg
         TextBox57.Text = (fr_paral / 1000).ToString("F1")   '[kHz] Parallel leg
     End Sub
     Private Sub Button14_Click(sender As Object, e As EventArgs) Handles Button14.Click
         ' Standard values for 28kHz Piezo, 50W
         NumericUpDown33.Value = 4.87    '4.87nF, C0
-        NumericUpDown36.Value = 715     '715pF, C1
-        NumericUpDown34.Value = 44.8    '44.8nF, L1
-        NumericUpDown35.Value = 17.9    '17.9 ohm, R1
+        NumericUpDown36.Value = 715     '715pF, Cm
+        NumericUpDown34.Value = 44.8    '44.8mH, Lm
+        NumericUpDown35.Value = 17.9    '17.9 ohm, Rm
 
         ComboBox1.SelectedIndex = 3 'nF
         ComboBox2.SelectedIndex = 4 'pF
