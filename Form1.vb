@@ -671,4 +671,193 @@ Public Class Form1
         ComboBox5.SelectedIndex = 1 'mH
         CalcTransducer()
     End Sub
+
+    '==================== Project save / load (JSON) ====================
+    'Folder for the project files; file name = name_tag_user_yyMMdd_HHmm.json
+    Private Const ProjectFolder As String = "C:\Piezo_calc\Piezo_projects"
+
+    'Save: all NumericUpDown values and ComboBox units + project name (TextBox34) and tag (TextBox35)
+    Private Sub Button16_Click(sender As Object, e As EventArgs) Handles Button16.Click
+        Try
+            Dim inputs As New SortedDictionary(Of String, String)
+            CollectInputs(Me, inputs)
+
+            Dim projName = TextBox34.Text.Trim
+            Dim projTag = TextBox35.Text.Trim
+
+            Dim lines As New List(Of String)
+            lines.Add(JsonPair("FileType", "PiezoCalc"))
+            lines.Add(JsonPair("ProjectName", projName))
+            lines.Add(JsonPair("ProjectTag", projTag))
+            lines.Add(JsonPair("SavedBy", Environment.UserName))
+            lines.Add(JsonPair("SavedAt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")))
+            For Each kv In inputs
+                lines.Add(JsonPair(kv.Key, kv.Value))
+            Next
+            Dim json = "{" & vbCrLf & String.Join("," & vbCrLf, lines) & vbCrLf & "}"
+
+            Dim parts As New List(Of String)
+            If projName <> "" Then parts.Add(projName)
+            If projTag <> "" Then parts.Add(projTag)
+            parts.Add(Environment.UserName)
+            parts.Add(DateTime.Now.ToString("yyMMdd_HHmm"))
+            Dim fileName = SafeFileName(String.Join("_", parts)) & ".json"
+
+            Directory.CreateDirectory(ProjectFolder)
+            Dim fullPath = Path.Combine(ProjectFolder, fileName)
+            File.WriteAllText(fullPath, json, New UTF8Encoding(False))
+            MessageBox.Show("Saved: " & fullPath, "Piezo project", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        Catch ex As Exception
+            MessageBox.Show("Save failed: " & ex.Message, "Piezo project", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    'Retrieve: pick a project file, restore units first, then values, then recalculate everything
+    Private Sub Button17_Click(sender As Object, e As EventArgs) Handles Button17.Click
+        Try
+            Using dlg As New OpenFileDialog
+                dlg.InitialDirectory = If(Directory.Exists(ProjectFolder), ProjectFolder, "")
+                dlg.Filter = "Piezo project (*.json)|*.json"
+                If dlg.ShowDialog() <> DialogResult.OK Then Return
+
+                Dim d = ParseFlatJson(File.ReadAllText(dlg.FileName, Encoding.UTF8))
+                If Not d.ContainsKey("FileType") OrElse d("FileType") <> "PiezoCalc" Then
+                    MessageBox.Show("This is not a piezo project file.", "Piezo project", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+                    Return
+                End If
+
+                ApplyInputs(Me, d, True)        'ComboBox units first
+                ApplyInputs(Me, d, False)       'then the NumericUpDown values
+                If d.ContainsKey("ProjectName") Then TextBox34.Text = d("ProjectName")
+                If d.ContainsKey("ProjectTag") Then TextBox35.Text = d("ProjectTag")
+
+                'recalculate every tab (direct calls: PerformClick does nothing on tabs that are not shown)
+                Button1_Click(Nothing, EventArgs.Empty)
+                Button2_Click(Nothing, EventArgs.Empty)
+                Button3_Click(Nothing, EventArgs.Empty)
+                Button4_Click(Nothing, EventArgs.Empty)
+                Button5_Click(Nothing, EventArgs.Empty)
+                Button10_Click(Nothing, EventArgs.Empty)
+                Button11_Click(Nothing, EventArgs.Empty)
+                Button12_Click(Nothing, EventArgs.Empty)
+                Button13_Click(Nothing, EventArgs.Empty)
+                Button15_Click(Nothing, EventArgs.Empty)
+            End Using
+        Catch ex As Exception
+            MessageBox.Show("Load failed: " & ex.Message, "Piezo project", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        End Try
+    End Sub
+
+    Private Sub CollectInputs(parent As Control, d As SortedDictionary(Of String, String))
+        For Each c As Control In parent.Controls
+            If TypeOf c Is NumericUpDown Then
+                d(c.Name) = DirectCast(c, NumericUpDown).Value.ToString(System.Globalization.CultureInfo.InvariantCulture)
+            ElseIf TypeOf c Is ComboBox Then
+                Dim cb = DirectCast(c, ComboBox)
+                If cb.SelectedItem IsNot Nothing Then d(c.Name) = cb.SelectedItem.ToString
+            End If
+            If c.HasChildren Then CollectInputs(c, d)
+        Next
+    End Sub
+
+    Private Sub ApplyInputs(parent As Control, d As Dictionary(Of String, String), combosPass As Boolean)
+        For Each c As Control In parent.Controls
+            Dim v As String = Nothing
+            If d.TryGetValue(c.Name, v) Then
+                If combosPass AndAlso TypeOf c Is ComboBox Then
+                    Dim cb = DirectCast(c, ComboBox)
+                    Dim idx = cb.Items.IndexOf(v)
+                    If idx >= 0 Then cb.SelectedIndex = idx
+                ElseIf (Not combosPass) AndAlso TypeOf c Is NumericUpDown Then
+                    Dim nud = DirectCast(c, NumericUpDown)
+                    Dim x As Decimal
+                    If Decimal.TryParse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, x) Then
+                        nud.Value = Math.Max(nud.Minimum, Math.Min(nud.Maximum, x))
+                    End If
+                End If
+            End If
+            If c.HasChildren Then ApplyInputs(c, d, combosPass)
+        Next
+    End Sub
+
+    Private Shared Function SafeFileName(s As String) As String
+        For Each ch In Path.GetInvalidFileNameChars()
+            s = s.Replace(ch, "_"c)
+        Next
+        Return s.Trim()
+    End Function
+
+    '---- tiny dependency-free JSON helpers (flat object, string values only) ----
+    Private Shared Function JsonPair(key As String, value As String) As String
+        Return "  """ & JsonEscape(key) & """: """ & JsonEscape(value) & """"
+    End Function
+
+    Private Shared Function JsonEscape(s As String) As String
+        Dim sb As New StringBuilder
+        For Each ch In s
+            Select Case ch
+                Case """"c
+                    sb.Append("\""")
+                Case "\"c
+                    sb.Append("\\")
+                Case ControlChars.Lf
+                    sb.Append("\n")
+                Case ControlChars.Cr
+                    sb.Append("\r")
+                Case ControlChars.Tab
+                    sb.Append("\t")
+                Case Else
+                    If AscW(ch) < 32 Then
+                        sb.Append("\u" & AscW(ch).ToString("x4"))
+                    Else
+                        sb.Append(ch)
+                    End If
+            End Select
+        Next
+        Return sb.ToString
+    End Function
+
+    Private Shared Function ParseFlatJson(text As String) As Dictionary(Of String, String)
+        'collects all quoted strings in order: key, value, key, value ...
+        Dim tokens As New List(Of String)
+        Dim i As Integer = 0
+        Dim n = text.Length
+        While i < n
+            If text(i) = """"c Then
+                i += 1
+                Dim sb As New StringBuilder
+                While i < n AndAlso text(i) <> """"c
+                    If text(i) = "\"c AndAlso i + 1 < n Then
+                        i += 1
+                        Select Case text(i)
+                            Case "n"c
+                                sb.Append(ControlChars.Lf)
+                            Case "r"c
+                                sb.Append(ControlChars.Cr)
+                            Case "t"c
+                                sb.Append(ControlChars.Tab)
+                            Case "u"c
+                                If i + 4 < n Then
+                                    sb.Append(ChrW(Convert.ToInt32(text.Substring(i + 1, 4), 16)))
+                                    i += 4
+                                End If
+                            Case Else
+                                sb.Append(text(i))
+                        End Select
+                    Else
+                        sb.Append(text(i))
+                    End If
+                    i += 1
+                End While
+                tokens.Add(sb.ToString)
+            End If
+            i += 1
+        End While
+
+        Dim d As New Dictionary(Of String, String)
+        For k As Integer = 0 To tokens.Count - 2 Step 2
+            d(tokens(k)) = tokens(k + 1)
+        Next
+        Return d
+    End Function
 End Class
