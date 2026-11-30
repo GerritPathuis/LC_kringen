@@ -125,13 +125,13 @@ Public Class Form1
             .DecimalPlaces = 1
             .Minimum = 0.1D
             .Maximum = 1000D
-            .Value = 32D
+            .Value = 45D
         End With
         With NumericUpDown43                'points
             .DecimalPlaces = 0
             .Minimum = 10D
             .Maximum = 5000D
-            .Value = 300D
+            .Value = 200D
         End With
 
         '==== note on tab 2: the four presets ====
@@ -888,5 +888,6 @@ Public Class Form1
                 sb.Append(text(i))
         End Select
     End Sub
+
 
 End Class
