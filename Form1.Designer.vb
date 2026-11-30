@@ -152,6 +152,12 @@ Partial Class Form1
         TextBox15 = New TextBox()
         PictureBox5 = New PictureBox()
         TabPage6 = New TabPage()
+        TextBoxZ2ParallelRef = New TextBox()
+        TextBoxZ2SerieRef = New TextBox()
+        TextBoxTurnsRatio = New TextBox()
+        Label103 = New Label()
+        Label102 = New Label()
+        Label101 = New Label()
         Label100 = New Label()
         Label53 = New Label()
         GroupBox11 = New GroupBox()
@@ -299,12 +305,6 @@ Partial Class Form1
         Label84 = New Label()
         TextBox34 = New TextBox()
         BackgroundWorker1 = New ComponentModel.BackgroundWorker()
-        Label101 = New Label()
-        Label102 = New Label()
-        Label103 = New Label()
-        TextBoxTurnsRatio = New TextBox()
-        TextBoxZ2SerieRef = New TextBox()
-        TextBoxZ2ParallelRef = New TextBox()
         CType(PictureBox1, ComponentModel.ISupportInitialize).BeginInit()
         CType(NumericUpDown2, ComponentModel.ISupportInitialize).BeginInit()
         TabControl1.SuspendLayout()
@@ -419,7 +419,7 @@ Partial Class Form1
         ' Label1
         ' 
         Label1.AutoSize = True
-        Label1.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label1.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label1.Location = New Point(32, 213)
         Label1.Name = "Label1"
         Label1.Size = New Size(256, 37)
@@ -441,7 +441,7 @@ Partial Class Form1
         ' Label2
         ' 
         Label2.AutoSize = True
-        Label2.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label2.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label2.Location = New Point(32, 80)
         Label2.Name = "Label2"
         Label2.Size = New Size(227, 37)
@@ -544,7 +544,7 @@ Partial Class Form1
         ' Label10
         ' 
         Label10.AutoSize = True
-        Label10.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label10.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label10.Location = New Point(32, 257)
         Label10.Name = "Label10"
         Label10.Size = New Size(263, 37)
@@ -554,7 +554,7 @@ Partial Class Form1
         ' Label11
         ' 
         Label11.AutoSize = True
-        Label11.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, 0)
+        Label11.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label11.Location = New Point(32, 35)
         Label11.Name = "Label11"
         Label11.Size = New Size(342, 37)
@@ -572,7 +572,7 @@ Partial Class Form1
         ' Label3
         ' 
         Label3.AutoSize = True
-        Label3.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label3.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label3.Location = New Point(32, 124)
         Label3.Name = "Label3"
         Label3.Size = New Size(179, 37)
@@ -608,7 +608,7 @@ Partial Class Form1
         ' Label4
         ' 
         Label4.AutoSize = True
-        Label4.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label4.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label4.Location = New Point(32, 168)
         Label4.Name = "Label4"
         Label4.Size = New Size(236, 37)
@@ -628,7 +628,7 @@ Partial Class Form1
         ' Label6
         ' 
         Label6.AutoSize = True
-        Label6.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label6.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label6.Location = New Point(27, 585)
         Label6.Name = "Label6"
         Label6.Size = New Size(343, 37)
@@ -675,7 +675,7 @@ Partial Class Form1
         ' 
         ' TextBox26
         ' 
-        TextBox26.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, 0)
+        TextBox26.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         TextBox26.Location = New Point(198, 172)
         TextBox26.Name = "TextBox26"
         TextBox26.Size = New Size(142, 42)
@@ -685,7 +685,7 @@ Partial Class Form1
         ' Label40
         ' 
         Label40.AutoSize = True
-        Label40.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label40.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label40.Location = New Point(14, 176)
         Label40.Name = "Label40"
         Label40.Size = New Size(146, 37)
@@ -704,7 +704,7 @@ Partial Class Form1
         ' Label39
         ' 
         Label39.AutoSize = True
-        Label39.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label39.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label39.Location = New Point(14, 131)
         Label39.Name = "Label39"
         Label39.Size = New Size(167, 37)
@@ -723,7 +723,7 @@ Partial Class Form1
         ' Label38
         ' 
         Label38.AutoSize = True
-        Label38.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label38.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label38.Location = New Point(14, 86)
         Label38.Name = "Label38"
         Label38.Size = New Size(165, 37)
@@ -742,7 +742,7 @@ Partial Class Form1
         ' Label17
         ' 
         Label17.AutoSize = True
-        Label17.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label17.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label17.Location = New Point(14, 41)
         Label17.Name = "Label17"
         Label17.Size = New Size(149, 37)
@@ -779,7 +779,7 @@ Partial Class Form1
         ' Label36
         ' 
         Label36.AutoSize = True
-        Label36.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label36.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label36.Location = New Point(19, 84)
         Label36.Name = "Label36"
         Label36.Size = New Size(154, 37)
@@ -810,7 +810,7 @@ Partial Class Form1
         ' Label31
         ' 
         Label31.AutoSize = True
-        Label31.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label31.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label31.Location = New Point(19, 129)
         Label31.Name = "Label31"
         Label31.Size = New Size(166, 37)
@@ -820,7 +820,7 @@ Partial Class Form1
         ' Label35
         ' 
         Label35.AutoSize = True
-        Label35.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label35.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label35.Location = New Point(19, 39)
         Label35.Name = "Label35"
         Label35.Size = New Size(138, 37)
@@ -858,7 +858,7 @@ Partial Class Form1
         ' Label30
         ' 
         Label30.AutoSize = True
-        Label30.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label30.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label30.Location = New Point(18, 210)
         Label30.Name = "Label30"
         Label30.Size = New Size(192, 37)
@@ -877,7 +877,7 @@ Partial Class Form1
         ' Label32
         ' 
         Label32.AutoSize = True
-        Label32.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label32.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label32.Location = New Point(18, 166)
         Label32.Name = "Label32"
         Label32.Size = New Size(109, 37)
@@ -896,7 +896,7 @@ Partial Class Form1
         ' Label33
         ' 
         Label33.AutoSize = True
-        Label33.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label33.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label33.Location = New Point(18, 122)
         Label33.Name = "Label33"
         Label33.Size = New Size(123, 37)
@@ -915,7 +915,7 @@ Partial Class Form1
         ' Label34
         ' 
         Label34.AutoSize = True
-        Label34.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label34.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label34.Location = New Point(18, 78)
         Label34.Name = "Label34"
         Label34.Size = New Size(122, 37)
@@ -938,7 +938,7 @@ Partial Class Form1
         ' Label29
         ' 
         Label29.AutoSize = True
-        Label29.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label29.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label29.Location = New Point(19, 39)
         Label29.Name = "Label29"
         Label29.Size = New Size(129, 37)
@@ -1049,7 +1049,7 @@ Partial Class Form1
         ' Label28
         ' 
         Label28.AutoSize = True
-        Label28.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label28.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label28.Location = New Point(18, 174)
         Label28.Name = "Label28"
         Label28.Size = New Size(188, 37)
@@ -1067,7 +1067,7 @@ Partial Class Form1
         ' 
         ' TextBox16
         ' 
-        TextBox16.Font = New Font("Segoe UI Black", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, 0)
+        TextBox16.Font = New Font("Segoe UI Black", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         TextBox16.Location = New Point(348, 257)
         TextBox16.Name = "TextBox16"
         TextBox16.Size = New Size(142, 42)
@@ -1077,7 +1077,7 @@ Partial Class Form1
         ' Label25
         ' 
         Label25.AutoSize = True
-        Label25.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label25.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label25.Location = New Point(18, 432)
         Label25.Name = "Label25"
         Label25.Size = New Size(192, 37)
@@ -1087,7 +1087,7 @@ Partial Class Form1
         ' Label27
         ' 
         Label27.AutoSize = True
-        Label27.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label27.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label27.Location = New Point(18, 256)
         Label27.Name = "Label27"
         Label27.Size = New Size(211, 37)
@@ -1106,7 +1106,7 @@ Partial Class Form1
         ' Label24
         ' 
         Label24.AutoSize = True
-        Label24.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label24.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label24.Location = New Point(18, 388)
         Label24.Name = "Label24"
         Label24.Size = New Size(109, 37)
@@ -1130,7 +1130,7 @@ Partial Class Form1
         ' Label26
         ' 
         Label26.AutoSize = True
-        Label26.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label26.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label26.Location = New Point(18, 43)
         Label26.Name = "Label26"
         Label26.Size = New Size(170, 37)
@@ -1149,7 +1149,7 @@ Partial Class Form1
         ' Label23
         ' 
         Label23.AutoSize = True
-        Label23.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label23.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label23.Location = New Point(18, 344)
         Label23.Name = "Label23"
         Label23.Size = New Size(123, 37)
@@ -1158,7 +1158,7 @@ Partial Class Form1
         ' 
         ' TextBox9
         ' 
-        TextBox9.Font = New Font("Segoe UI Black", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, 0)
+        TextBox9.Font = New Font("Segoe UI Black", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         TextBox9.Location = New Point(348, 213)
         TextBox9.Name = "TextBox9"
         TextBox9.Size = New Size(142, 42)
@@ -1177,7 +1177,7 @@ Partial Class Form1
         ' Label16
         ' 
         Label16.AutoSize = True
-        Label16.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label16.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label16.Location = New Point(18, 300)
         Label16.Name = "Label16"
         Label16.Size = New Size(122, 37)
@@ -1187,7 +1187,7 @@ Partial Class Form1
         ' Label8
         ' 
         Label8.AutoSize = True
-        Label8.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, 0)
+        Label8.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label8.Location = New Point(18, 212)
         Label8.Name = "Label8"
         Label8.Size = New Size(301, 37)
@@ -1211,7 +1211,7 @@ Partial Class Form1
         ' Label7
         ' 
         Label7.AutoSize = True
-        Label7.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label7.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label7.Location = New Point(18, 131)
         Label7.Name = "Label7"
         Label7.Size = New Size(314, 37)
@@ -1235,7 +1235,7 @@ Partial Class Form1
         ' Label5
         ' 
         Label5.AutoSize = True
-        Label5.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label5.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label5.Location = New Point(18, 87)
         Label5.Name = "Label5"
         Label5.Size = New Size(172, 37)
@@ -1312,7 +1312,7 @@ Partial Class Form1
         ' Label47
         ' 
         Label47.AutoSize = True
-        Label47.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, 0)
+        Label47.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label47.Location = New Point(6, 136)
         Label47.Name = "Label47"
         Label47.Size = New Size(312, 37)
@@ -1373,7 +1373,7 @@ Partial Class Form1
         ' 
         NumericUpDown9.BackColor = Color.Yellow
         NumericUpDown9.DecimalPlaces = 1
-        NumericUpDown9.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        NumericUpDown9.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         NumericUpDown9.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
         NumericUpDown9.Location = New Point(350, 102)
         NumericUpDown9.Maximum = New Decimal(New Integer() {10000, 0, 0, 0})
@@ -1387,7 +1387,7 @@ Partial Class Form1
         ' Label14
         ' 
         Label14.AutoSize = True
-        Label14.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label14.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label14.Location = New Point(13, 59)
         Label14.Name = "Label14"
         Label14.Size = New Size(206, 37)
@@ -1397,7 +1397,7 @@ Partial Class Form1
         ' Label12
         ' 
         Label12.AutoSize = True
-        Label12.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label12.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label12.Location = New Point(13, 105)
         Label12.Name = "Label12"
         Label12.Size = New Size(193, 37)
@@ -1418,7 +1418,7 @@ Partial Class Form1
         ' Label13
         ' 
         Label13.AutoSize = True
-        Label13.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, 0)
+        Label13.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label13.Location = New Point(13, 156)
         Label13.Name = "Label13"
         Label13.Size = New Size(304, 37)
@@ -1486,7 +1486,7 @@ Partial Class Form1
         ' Label77
         ' 
         Label77.AutoSize = True
-        Label77.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label77.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label77.Location = New Point(12, 184)
         Label77.Name = "Label77"
         Label77.Size = New Size(209, 37)
@@ -1519,7 +1519,7 @@ Partial Class Form1
         ' Label22
         ' 
         Label22.AutoSize = True
-        Label22.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label22.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label22.Location = New Point(13, 101)
         Label22.Name = "Label22"
         Label22.Size = New Size(155, 37)
@@ -1529,7 +1529,7 @@ Partial Class Form1
         ' Label20
         ' 
         Label20.AutoSize = True
-        Label20.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label20.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label20.Location = New Point(13, 140)
         Label20.Name = "Label20"
         Label20.Size = New Size(145, 37)
@@ -1562,7 +1562,7 @@ Partial Class Form1
         ' Label19
         ' 
         Label19.AutoSize = True
-        Label19.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label19.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label19.Location = New Point(13, 59)
         Label19.Name = "Label19"
         Label19.Size = New Size(195, 37)
@@ -1572,7 +1572,7 @@ Partial Class Form1
         ' Label21
         ' 
         Label21.AutoSize = True
-        Label21.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label21.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label21.Location = New Point(13, 253)
         Label21.Name = "Label21"
         Label21.Size = New Size(216, 37)
@@ -1619,7 +1619,7 @@ Partial Class Form1
         ' Label37
         ' 
         Label37.AutoSize = True
-        Label37.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label37.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label37.Location = New Point(13, 39)
         Label37.Name = "Label37"
         Label37.Size = New Size(135, 37)
@@ -1652,7 +1652,7 @@ Partial Class Form1
         ' Label18
         ' 
         Label18.AutoSize = True
-        Label18.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label18.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label18.Location = New Point(13, 89)
         Label18.Name = "Label18"
         Label18.Size = New Size(190, 37)
@@ -1694,7 +1694,7 @@ Partial Class Form1
         ' Label73
         ' 
         Label73.AutoSize = True
-        Label73.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label73.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label73.Location = New Point(15, 189)
         Label73.Name = "Label73"
         Label73.Size = New Size(184, 37)
@@ -1726,7 +1726,7 @@ Partial Class Form1
         ' Label76
         ' 
         Label76.AutoSize = True
-        Label76.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label76.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label76.Location = New Point(17, 85)
         Label76.Name = "Label76"
         Label76.Size = New Size(186, 37)
@@ -1736,7 +1736,7 @@ Partial Class Form1
         ' Label75
         ' 
         Label75.AutoSize = True
-        Label75.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label75.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label75.Location = New Point(17, 145)
         Label75.Name = "Label75"
         Label75.Size = New Size(162, 37)
@@ -1768,7 +1768,7 @@ Partial Class Form1
         ' Label78
         ' 
         Label78.AutoSize = True
-        Label78.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label78.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label78.Location = New Point(19, 41)
         Label78.Name = "Label78"
         Label78.Size = New Size(186, 37)
@@ -1844,10 +1844,65 @@ Partial Class Form1
         TabPage6.Text = "Impedance Matching"
         TabPage6.UseVisualStyleBackColor = True
         ' 
+        ' TextBoxZ2ParallelRef
+        ' 
+        TextBoxZ2ParallelRef.Location = New Point(1191, 250)
+        TextBoxZ2ParallelRef.Name = "TextBoxZ2ParallelRef"
+        TextBoxZ2ParallelRef.Size = New Size(204, 42)
+        TextBoxZ2ParallelRef.TabIndex = 40
+        TextBoxZ2ParallelRef.TextAlign = HorizontalAlignment.Center
+        ' 
+        ' TextBoxZ2SerieRef
+        ' 
+        TextBoxZ2SerieRef.Location = New Point(1191, 197)
+        TextBoxZ2SerieRef.Name = "TextBoxZ2SerieRef"
+        TextBoxZ2SerieRef.Size = New Size(204, 42)
+        TextBoxZ2SerieRef.TabIndex = 39
+        TextBoxZ2SerieRef.TextAlign = HorizontalAlignment.Center
+        ' 
+        ' TextBoxTurnsRatio
+        ' 
+        TextBoxTurnsRatio.Location = New Point(1191, 144)
+        TextBoxTurnsRatio.Name = "TextBoxTurnsRatio"
+        TextBoxTurnsRatio.Size = New Size(204, 42)
+        TextBoxTurnsRatio.TabIndex = 38
+        TextBoxTurnsRatio.TextAlign = HorizontalAlignment.Center
+        ' 
+        ' Label103
+        ' 
+        Label103.AutoSize = True
+        Label103.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label103.Location = New Point(844, 250)
+        Label103.Name = "Label103"
+        Label103.Size = New Size(318, 37)
+        Label103.TabIndex = 37
+        Label103.Text = "Side 2 rel to side 1, parrel"
+        ' 
+        ' Label102
+        ' 
+        Label102.AutoSize = True
+        Label102.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label102.Location = New Point(844, 197)
+        Label102.Name = "Label102"
+        Label102.Size = New Size(315, 37)
+        Label102.TabIndex = 36
+        Label102.Text = "Side 2 rel to side 1, series"
+        Label102.TextAlign = ContentAlignment.TopCenter
+        ' 
+        ' Label101
+        ' 
+        Label101.AutoSize = True
+        Label101.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label101.Location = New Point(844, 144)
+        Label101.Name = "Label101"
+        Label101.Size = New Size(132, 37)
+        Label101.TabIndex = 35
+        Label101.Text = "Turn ratio"
+        ' 
         ' Label100
         ' 
         Label100.AutoSize = True
-        Label100.Font = New Font("Segoe UI Black", 13.875F, FontStyle.Bold, GraphicsUnit.Point, 0)
+        Label100.Font = New Font("Segoe UI Black", 13.875F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label100.Location = New Point(21, 19)
         Label100.Name = "Label100"
         Label100.Size = New Size(402, 50)
@@ -1857,7 +1912,7 @@ Partial Class Form1
         ' Label53
         ' 
         Label53.AutoSize = True
-        Label53.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label53.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label53.Location = New Point(23, 726)
         Label53.Name = "Label53"
         Label53.Size = New Size(343, 37)
@@ -1874,7 +1929,7 @@ Partial Class Form1
         GroupBox11.Controls.Add(NumericUpDown24)
         GroupBox11.Location = New Point(532, 75)
         GroupBox11.Name = "GroupBox11"
-        GroupBox11.Size = New Size(160, 455)
+        GroupBox11.Size = New Size(160, 401)
         GroupBox11.TabIndex = 32
         GroupBox11.TabStop = False
         GroupBox11.Text = "Sec side"
@@ -1892,17 +1947,18 @@ Partial Class Form1
         NumericUpDown21.BackColor = Color.Yellow
         NumericUpDown21.Font = New Font("Segoe UI", 9.857143F)
         NumericUpDown21.Location = New Point(6, 109)
+        NumericUpDown21.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
         NumericUpDown21.Name = "NumericUpDown21"
         NumericUpDown21.Size = New Size(131, 42)
         NumericUpDown21.TabIndex = 29
         NumericUpDown21.TextAlign = HorizontalAlignment.Center
-        NumericUpDown21.Value = New Decimal(New Integer() {28, 0, 0, 0})
+        NumericUpDown21.Value = New Decimal(New Integer() {10, 0, 0, 0})
         ' 
         ' NumericUpDown22
         ' 
         NumericUpDown22.BackColor = Color.Yellow
         NumericUpDown22.DecimalPlaces = 1
-        NumericUpDown22.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        NumericUpDown22.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         NumericUpDown22.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
         NumericUpDown22.Location = New Point(6, 244)
         NumericUpDown22.Maximum = New Decimal(New Integer() {10000, 0, 0, 0})
@@ -1910,7 +1966,7 @@ Partial Class Form1
         NumericUpDown22.Size = New Size(131, 42)
         NumericUpDown22.TabIndex = 27
         NumericUpDown22.TextAlign = HorizontalAlignment.Center
-        NumericUpDown22.Value = New Decimal(New Integer() {1, 0, 0, 0})
+        NumericUpDown22.Value = New Decimal(New Integer() {18, 0, 0, 0})
         ' 
         ' TextBox31
         ' 
@@ -1923,18 +1979,20 @@ Partial Class Form1
         ' NumericUpDown23
         ' 
         NumericUpDown23.BackColor = Color.Yellow
-        NumericUpDown23.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        NumericUpDown23.DecimalPlaces = 1
+        NumericUpDown23.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         NumericUpDown23.Location = New Point(6, 199)
         NumericUpDown23.Maximum = New Decimal(New Integer() {10000, 0, 0, 0})
         NumericUpDown23.Name = "NumericUpDown23"
         NumericUpDown23.Size = New Size(131, 42)
         NumericUpDown23.TabIndex = 24
         NumericUpDown23.TextAlign = HorizontalAlignment.Center
-        NumericUpDown23.Value = New Decimal(New Integer() {1008, 0, 0, 0})
+        NumericUpDown23.Value = New Decimal(New Integer() {1, 0, 0, 0})
         ' 
         ' NumericUpDown24
         ' 
         NumericUpDown24.BackColor = Color.Yellow
+        NumericUpDown24.DecimalPlaces = 1
         NumericUpDown24.Font = New Font("Segoe UI", 9.857143F)
         NumericUpDown24.Location = New Point(6, 154)
         NumericUpDown24.Minimum = New Decimal(New Integer() {1, 0, 0, 524288})
@@ -1942,7 +2000,7 @@ Partial Class Form1
         NumericUpDown24.Size = New Size(131, 42)
         NumericUpDown24.TabIndex = 22
         NumericUpDown24.TextAlign = HorizontalAlignment.Center
-        NumericUpDown24.Value = New Decimal(New Integer() {4, 0, 0, 0})
+        NumericUpDown24.Value = New Decimal(New Integer() {1, 0, 0, 262144})
         ' 
         ' Button10
         ' 
@@ -1971,7 +2029,7 @@ Partial Class Form1
         GroupBox10.Controls.Add(NumericUpDown18)
         GroupBox10.Location = New Point(8, 75)
         GroupBox10.Name = "GroupBox10"
-        GroupBox10.Size = New Size(506, 455)
+        GroupBox10.Size = New Size(506, 401)
         GroupBox10.TabIndex = 26
         GroupBox10.TabStop = False
         GroupBox10.Text = "Transformer Primary side"
@@ -1986,12 +2044,12 @@ Partial Class Form1
         NumericUpDown44.Size = New Size(131, 42)
         NumericUpDown44.TabIndex = 33
         NumericUpDown44.TextAlign = HorizontalAlignment.Center
-        NumericUpDown44.Value = New Decimal(New Integer() {100, 0, 0, 0})
+        NumericUpDown44.Value = New Decimal(New Integer() {28, 0, 0, 0})
         ' 
         ' Label99
         ' 
         Label99.AutoSize = True
-        Label99.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, 0)
+        Label99.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label99.Location = New Point(15, 111)
         Label99.Name = "Label99"
         Label99.Size = New Size(178, 37)
@@ -2009,7 +2067,7 @@ Partial Class Form1
         ' Label46
         ' 
         Label46.AutoSize = True
-        Label46.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label46.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label46.Location = New Point(13, 344)
         Label46.Name = "Label46"
         Label46.Size = New Size(318, 37)
@@ -2019,7 +2077,7 @@ Partial Class Form1
         ' Label45
         ' 
         Label45.AutoSize = True
-        Label45.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, 0)
+        Label45.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label45.Location = New Point(15, 64)
         Label45.Name = "Label45"
         Label45.Size = New Size(225, 37)
@@ -2035,13 +2093,13 @@ Partial Class Form1
         NumericUpDown20.Size = New Size(131, 42)
         NumericUpDown20.TabIndex = 29
         NumericUpDown20.TextAlign = HorizontalAlignment.Center
-        NumericUpDown20.Value = New Decimal(New Integer() {28, 0, 0, 0})
+        NumericUpDown20.Value = New Decimal(New Integer() {10, 0, 0, 0})
         ' 
         ' NumericUpDown19
         ' 
         NumericUpDown19.BackColor = Color.Yellow
         NumericUpDown19.DecimalPlaces = 1
-        NumericUpDown19.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        NumericUpDown19.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         NumericUpDown19.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
         NumericUpDown19.Location = New Point(350, 247)
         NumericUpDown19.Maximum = New Decimal(New Integer() {10000, 0, 0, 0})
@@ -2049,12 +2107,12 @@ Partial Class Form1
         NumericUpDown19.Size = New Size(131, 42)
         NumericUpDown19.TabIndex = 27
         NumericUpDown19.TextAlign = HorizontalAlignment.Center
-        NumericUpDown19.Value = New Decimal(New Integer() {1, 0, 0, 0})
+        NumericUpDown19.Value = New Decimal(New Integer() {2, 0, 0, 0})
         ' 
         ' Label44
         ' 
         Label44.AutoSize = True
-        Label44.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label44.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label44.Location = New Point(13, 251)
         Label44.Name = "Label44"
         Label44.Size = New Size(219, 37)
@@ -2072,19 +2130,20 @@ Partial Class Form1
         ' NumericUpDown17
         ' 
         NumericUpDown17.BackColor = Color.Yellow
-        NumericUpDown17.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        NumericUpDown17.DecimalPlaces = 1
+        NumericUpDown17.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         NumericUpDown17.Location = New Point(350, 202)
         NumericUpDown17.Maximum = New Decimal(New Integer() {10000, 0, 0, 0})
         NumericUpDown17.Name = "NumericUpDown17"
         NumericUpDown17.Size = New Size(131, 42)
         NumericUpDown17.TabIndex = 24
         NumericUpDown17.TextAlign = HorizontalAlignment.Center
-        NumericUpDown17.Value = New Decimal(New Integer() {28, 0, 0, 0})
+        NumericUpDown17.Value = New Decimal(New Integer() {1, 0, 0, 0})
         ' 
         ' Label41
         ' 
         Label41.AutoSize = True
-        Label41.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label41.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label41.Location = New Point(11, 158)
         Label41.Name = "Label41"
         Label41.Size = New Size(206, 37)
@@ -2094,7 +2153,7 @@ Partial Class Form1
         ' Label42
         ' 
         Label42.AutoSize = True
-        Label42.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label42.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label42.Location = New Point(11, 204)
         Label42.Name = "Label42"
         Label42.Size = New Size(193, 37)
@@ -2104,7 +2163,7 @@ Partial Class Form1
         ' Label43
         ' 
         Label43.AutoSize = True
-        Label43.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label43.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label43.Location = New Point(11, 300)
         Label43.Name = "Label43"
         Label43.Size = New Size(301, 37)
@@ -2114,14 +2173,14 @@ Partial Class Form1
         ' NumericUpDown18
         ' 
         NumericUpDown18.BackColor = Color.Yellow
+        NumericUpDown18.DecimalPlaces = 1
         NumericUpDown18.Font = New Font("Segoe UI", 9.857143F)
         NumericUpDown18.Location = New Point(350, 157)
-        NumericUpDown18.Minimum = New Decimal(New Integer() {1, 0, 0, 524288})
+        NumericUpDown18.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
         NumericUpDown18.Name = "NumericUpDown18"
         NumericUpDown18.Size = New Size(131, 42)
         NumericUpDown18.TabIndex = 22
         NumericUpDown18.TextAlign = HorizontalAlignment.Center
-        NumericUpDown18.Value = New Decimal(New Integer() {15, 0, 0, 65536})
         ' 
         ' TabPage7
         ' 
@@ -2170,7 +2229,7 @@ Partial Class Form1
         ' Label58
         ' 
         Label58.AutoSize = True
-        Label58.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label58.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label58.Location = New Point(35, 38)
         Label58.Name = "Label58"
         Label58.Size = New Size(276, 37)
@@ -2221,7 +2280,7 @@ Partial Class Form1
         ' Label54
         ' 
         Label54.AutoSize = True
-        Label54.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label54.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label54.Location = New Point(30, 75)
         Label54.Name = "Label54"
         Label54.Size = New Size(158, 37)
@@ -2231,7 +2290,7 @@ Partial Class Form1
         ' Label55
         ' 
         Label55.AutoSize = True
-        Label55.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label55.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label55.Location = New Point(30, 36)
         Label55.Name = "Label55"
         Label55.Size = New Size(182, 37)
@@ -2270,7 +2329,7 @@ Partial Class Form1
         ' Label56
         ' 
         Label56.AutoSize = True
-        Label56.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label56.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label56.Location = New Point(19, 89)
         Label56.Name = "Label56"
         Label56.Size = New Size(160, 37)
@@ -2280,7 +2339,7 @@ Partial Class Form1
         ' Label57
         ' 
         Label57.AutoSize = True
-        Label57.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label57.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label57.Location = New Point(19, 45)
         Label57.Name = "Label57"
         Label57.Size = New Size(180, 37)
@@ -2340,7 +2399,7 @@ Partial Class Form1
         ' Label70
         ' 
         Label70.AutoSize = True
-        Label70.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label70.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label70.Location = New Point(27, 180)
         Label70.Name = "Label70"
         Label70.Size = New Size(234, 37)
@@ -2364,7 +2423,7 @@ Partial Class Form1
         ' Label71
         ' 
         Label71.AutoSize = True
-        Label71.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label71.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label71.Location = New Point(27, 224)
         Label71.Name = "Label71"
         Label71.Size = New Size(230, 37)
@@ -2387,7 +2446,7 @@ Partial Class Form1
         ' Label63
         ' 
         Label63.AutoSize = True
-        Label63.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label63.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label63.Location = New Point(19, 129)
         Label63.Name = "Label63"
         Label63.Size = New Size(213, 37)
@@ -2397,7 +2456,7 @@ Partial Class Form1
         ' Label61
         ' 
         Label61.AutoSize = True
-        Label61.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, 0)
+        Label61.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label61.Location = New Point(15, 39)
         Label61.Name = "Label61"
         Label61.Size = New Size(225, 37)
@@ -2407,7 +2466,7 @@ Partial Class Form1
         ' Label62
         ' 
         Label62.AutoSize = True
-        Label62.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label62.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label62.Location = New Point(19, 84)
         Label62.Name = "Label62"
         Label62.Size = New Size(308, 37)
@@ -2493,7 +2552,7 @@ Partial Class Form1
         ' Label68
         ' 
         Label68.AutoSize = True
-        Label68.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label68.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label68.Location = New Point(35, 124)
         Label68.Name = "Label68"
         Label68.Size = New Size(186, 37)
@@ -2512,7 +2571,7 @@ Partial Class Form1
         ' Label60
         ' 
         Label60.AutoSize = True
-        Label60.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label60.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label60.Location = New Point(35, 82)
         Label60.Name = "Label60"
         Label60.Size = New Size(186, 37)
@@ -2531,7 +2590,7 @@ Partial Class Form1
         ' Label67
         ' 
         Label67.AutoSize = True
-        Label67.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label67.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label67.Location = New Point(35, 41)
         Label67.Name = "Label67"
         Label67.Size = New Size(187, 37)
@@ -2551,7 +2610,7 @@ Partial Class Form1
         ' Label66
         ' 
         Label66.AutoSize = True
-        Label66.Font = New Font("Segoe UI Black", 12.0F, FontStyle.Bold, GraphicsUnit.Point, 0)
+        Label66.Font = New Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label66.Location = New Point(48, 30)
         Label66.Name = "Label66"
         Label66.Size = New Size(503, 45)
@@ -2599,7 +2658,7 @@ Partial Class Form1
         ' Label64
         ' 
         Label64.AutoSize = True
-        Label64.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, 0)
+        Label64.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label64.Location = New Point(15, 39)
         Label64.Name = "Label64"
         Label64.Size = New Size(225, 37)
@@ -2609,7 +2668,7 @@ Partial Class Form1
         ' Label65
         ' 
         Label65.AutoSize = True
-        Label65.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Label65.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label65.Location = New Point(19, 84)
         Label65.Name = "Label65"
         Label65.Size = New Size(354, 37)
@@ -2892,7 +2951,7 @@ Partial Class Form1
         ' 
         ' TextBox56
         ' 
-        TextBox56.Font = New Font("Microsoft Sans Serif", 11.1428576F, FontStyle.Bold, GraphicsUnit.Point, 0)
+        TextBox56.Font = New Font("Microsoft Sans Serif", 11.1428576F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         TextBox56.Location = New Point(383, 114)
         TextBox56.Name = "TextBox56"
         TextBox56.Size = New Size(106, 41)
@@ -3478,68 +3537,13 @@ Partial Class Form1
         TextBox34.Text = " "
         TextBox34.TextAlign = HorizontalAlignment.Center
         ' 
-        ' Label101
-        ' 
-        Label101.AutoSize = True
-        Label101.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
-        Label101.Location = New Point(844, 144)
-        Label101.Name = "Label101"
-        Label101.Size = New Size(132, 37)
-        Label101.TabIndex = 35
-        Label101.Text = "Turn ratio"
-        ' 
-        ' Label102
-        ' 
-        Label102.AutoSize = True
-        Label102.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
-        Label102.Location = New Point(844, 192)
-        Label102.Name = "Label102"
-        Label102.Size = New Size(315, 37)
-        Label102.TabIndex = 36
-        Label102.Text = "Side 2 rel to side 1, series"
-        Label102.TextAlign = ContentAlignment.TopCenter
-        ' 
-        ' Label103
-        ' 
-        Label103.AutoSize = True
-        Label103.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
-        Label103.Location = New Point(844, 250)
-        Label103.Name = "Label103"
-        Label103.Size = New Size(318, 37)
-        Label103.TabIndex = 37
-        Label103.Text = "Side 2 rel to side 1, parrel"
-        ' 
-        ' TextBoxTurnsRatio
-        ' 
-        TextBoxTurnsRatio.Location = New Point(1191, 144)
-        TextBoxTurnsRatio.Name = "TextBoxTurnsRatio"
-        TextBoxTurnsRatio.Size = New Size(131, 42)
-        TextBoxTurnsRatio.TabIndex = 38
-        TextBoxTurnsRatio.TextAlign = HorizontalAlignment.Center
-        ' 
-        ' TextBoxZ2SerieRef
-        ' 
-        TextBoxZ2SerieRef.Location = New Point(1191, 192)
-        TextBoxZ2SerieRef.Name = "TextBoxZ2SerieRef"
-        TextBoxZ2SerieRef.Size = New Size(131, 42)
-        TextBoxZ2SerieRef.TabIndex = 39
-        TextBoxZ2SerieRef.TextAlign = HorizontalAlignment.Center
-        ' 
-        ' TextBoxZ2ParallelRef
-        ' 
-        TextBoxZ2ParallelRef.Location = New Point(1191, 250)
-        TextBoxZ2ParallelRef.Name = "TextBoxZ2ParallelRef"
-        TextBoxZ2ParallelRef.Size = New Size(131, 42)
-        TextBoxZ2ParallelRef.TabIndex = 40
-        TextBoxZ2ParallelRef.TextAlign = HorizontalAlignment.Center
-        ' 
         ' Form1
         ' 
-        AutoScaleDimensions = New SizeF(14.0F, 36.0F)
+        AutoScaleDimensions = New SizeF(14F, 36F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(1695, 1074)
         Controls.Add(TabControl1)
-        Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, 0)
+        Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Name = "Form1"
         Text = "LC kringen (Tank circuit) 29/11/2026"
         CType(PictureBox1, ComponentModel.ISupportInitialize).EndInit()
