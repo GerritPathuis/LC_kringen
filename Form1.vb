@@ -113,7 +113,6 @@ Public Class Form1
         Label4.Text = "tr; Voltage rise [ns]"
         Label49.Text = "Frequency Power Supply [kHz]"
         Label74.Text = "Real power in transducer [W]"
-        GroupBox11.Text = "Sec side (f kHz, C nF, L uH, R ohm)"
         Label17.Text = "C, Cap [uF]"
         Label73.Text = "C parallel [uF]"
         Label75.Text = "C series [uF]"
@@ -325,41 +324,66 @@ Public Class Form1
         NumericUpDown12.Value = 27955     'f [Hz]
     End Sub
 
-    Private Sub Button10_Click(sender As Object, e As EventArgs) Handles Button10.Click, NumericUpDown20.ValueChanged, NumericUpDown19.ValueChanged, NumericUpDown17.ValueChanged, NumericUpDown18.ValueChanged, NumericUpDown21.ValueChanged, NumericUpDown22.ValueChanged, NumericUpDown23.ValueChanged, NumericUpDown24.ValueChanged
+    Private Sub Button10_Click(sender As Object, e As EventArgs) Handles Button10.Click, NumericUpDown20.ValueChanged, NumericUpDown19.ValueChanged, NumericUpDown17.ValueChanged, NumericUpDown18.ValueChanged, NumericUpDown21.ValueChanged, NumericUpDown22.ValueChanged, NumericUpDown23.ValueChanged, NumericUpDown24.ValueChanged, NumericUpDown44.ValueChanged
         ImpedanceMatching()
+    End Sub
 
+    ' Magnitude of a series R-L-C branch [ohm]
+    Private Shared Function ZSeriesRLC(R As Double, L As Double, C As Double, w As Double) As Double
+        Dim x = w * L - 1 / (w * C)
+        Return Math.Sqrt(R * R + x * x)
+    End Function
+
+    ' Magnitude of a parallel R||L||C branch [ohm] (via admittance)
+    Private Shared Function ZParallelRLC(R As Double, L As Double, C As Double, w As Double) As Double
+        Dim b = w * C - 1 / (w * L)                    'susceptance [S]
+        Dim y = Math.Sqrt(1 / (R * R) + b * b)         '|Y| [S]
+        Return 1 / y
+    End Function
+
+    ' Write to an optional TextBox by name; does nothing if it is not on the form
+    Private Sub SetOptionalText(name As String, text As String)
+        Dim found = Me.Controls.Find(name, True)
+        If found.Length > 0 Then found(0).Text = text
     End Sub
 
     Private Sub ImpedanceMatching()
-        Dim c1 = NumericUpDown18.Value / 10 ^ 9           '[nF]->[F]
-        Dim c2 = NumericUpDown24.Value / 10 ^ 9           '[nF]->[F]
-        Dim L1 = NumericUpDown17.Value / 10 ^ 6           '[uH]->[H]
-        Dim L2 = NumericUpDown23.Value / 10 ^ 6           '[uH]->[H]
-        Dim R1 = NumericUpDown19.Value                    '[ohm]
-        Dim R2 = NumericUpDown22.Value                    '[ohm]
-        Dim f1 = NumericUpDown44.Value * 10 ^ 3           '[Hz]
-        Dim nTurns1 = NumericUpDown20.Value               '[-]
-        Dim nTurns2 = NumericUpDown21.Value               '[-]
+        Dim c1 = CDbl(NumericUpDown18.Value) / 10 ^ 9     '[nF]->[F]
+        Dim c2 = CDbl(NumericUpDown24.Value) / 10 ^ 9     '[nF]->[F]
+        Dim L1 = CDbl(NumericUpDown17.Value) / 10 ^ 6     '[uH]->[H]
+        Dim L2 = CDbl(NumericUpDown23.Value) / 10 ^ 6     '[uH]->[H]
+        Dim R1 = CDbl(NumericUpDown19.Value)              '[ohm]
+        Dim R2 = CDbl(NumericUpDown22.Value)              '[ohm]
+        Dim f1 = CDbl(NumericUpDown44.Value) * 10 ^ 3     '[Hz]
+        Dim nTurns1 = CDbl(NumericUpDown20.Value)         '[-] turns side 1
+        Dim nTurns2 = CDbl(NumericUpDown21.Value)         '[-] turns side 2
 
         Dim w = 2 * Math.PI * f1                          '[rad/s]
 
-        If w <= 0 OrElse L1 <= 0 OrElse c1 <= 0 OrElse R1 <= 0 Then Return
+        If w <= 0 Then Return
 
-        Dim Xl1 = w * L1
-        Dim Xc1 = 1 / (w * c1)
-        Dim z_serie1 = Math.Sqrt(R1 ^ 2 + (Xl1 - Xc1) ^ 2)      '[ohm]
-        Dim z_parallel1 = 1 / (Math.Sqrt(1 / R1 ^ 2 + (1 / Xl1 - 1 / Xc1) ^ 2))     '[ohm]
+        ' Side 1
+        If L1 > 0 AndAlso c1 > 0 AndAlso R1 > 0 Then
+            TextBox28.Text = ZSeriesRLC(R1, L1, c1, w).ToString("F1")      '[ohm]
+            TextBox29.Text = ZParallelRLC(R1, L1, c1, w).ToString("F1")    '[ohm]
+        End If
 
-        TextBox28.Text = z_serie1.ToString("F1")
-        TextBox29.Text = z_parallel1.ToString("F1")
+        ' Side 2
+        If L2 > 0 AndAlso c2 > 0 AndAlso R2 > 0 Then
+            Dim zs2 = ZSeriesRLC(R2, L2, c2, w)
+            Dim zp2 = ZParallelRLC(R2, L2, c2, w)
+            TextBox31.Text = zs2.ToString("F1")                            '[ohm]
+            TextBox30.Text = zp2.ToString("F1")                            '[ohm]
 
-
-        Dim Xl2 = w * L2
-        Dim Xc2 = 1 / (w * c2)
-        Dim z_serie2 = Math.Sqrt(R2 ^ 2 + (Xl2 - Xc2) ^ 2)      '[ohm]
-        Dim z_parallel2 = 1 / (Math.Sqrt(1 / R2 ^ 2 + (1 / Xl2 - 1 / Xc2) ^ 2))     '[ohm]
-        TextBox31.Text = z_serie2.ToString("F1")
-        TextBox30.Text = z_parallel2.ToString("F1")
+            ' Transformer: impedance of side 2 referred to side 1 = Z2 * (n1/n2)^2
+            If nTurns1 > 0 AndAlso nTurns2 > 0 Then
+                Dim ratio = nTurns1 / nTurns2                              'n1/n2 [-]
+                Dim k = ratio * ratio                                      'impedance ratio [-]
+                SetOptionalText("TextBoxTurnsRatio", ratio.ToString("F3"))
+                SetOptionalText("TextBoxZ2SerieRef", (zs2 * k).ToString("F1"))     '[ohm]
+                SetOptionalText("TextBoxZ2ParallelRef", (zp2 * k).ToString("F1"))  '[ohm]
+            End If
+        End If
     End Sub
     Private Sub Button11_Click(sender As Object, e As EventArgs) Handles Button11.Click, NumericUpDown29.ValueChanged, NumericUpDown26.ValueChanged, NumericUpDown25.ValueChanged
         NetworkMatching()
