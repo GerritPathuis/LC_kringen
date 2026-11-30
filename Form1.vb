@@ -326,45 +326,40 @@ Public Class Form1
     End Sub
 
     Private Sub Button10_Click(sender As Object, e As EventArgs) Handles Button10.Click, NumericUpDown20.ValueChanged, NumericUpDown19.ValueChanged, NumericUpDown17.ValueChanged, NumericUpDown18.ValueChanged, NumericUpDown21.ValueChanged, NumericUpDown22.ValueChanged, NumericUpDown23.ValueChanged, NumericUpDown24.ValueChanged
-        PrimaryTrafoCoil()
-        SecondaryTrafoCoil()
+        ImpedanceMatching()
+
     End Sub
 
-    Private Sub PrimaryTrafoCoil()
-        Dim C = NumericUpDown18.Value / 10 ^ 9           '[nF]->[F]
-        Dim L = NumericUpDown17.Value / 10 ^ 6           '[uH]->[H]
-        Dim R = NumericUpDown19.Value                    '[ohm]
-        Dim f = NumericUpDown20.Value * 10 ^ 3           '[Hz]
+    Private Sub ImpedanceMatching()
+        Dim c1 = NumericUpDown18.Value / 10 ^ 9           '[nF]->[F]
+        Dim c2 = NumericUpDown24.Value / 10 ^ 9           '[nF]->[F]
+        Dim L1 = NumericUpDown17.Value / 10 ^ 6           '[uH]->[H]
+        Dim L2 = NumericUpDown23.Value / 10 ^ 6           '[uH]->[H]
+        Dim R1 = NumericUpDown19.Value                    '[ohm]
+        Dim R2 = NumericUpDown22.Value                    '[ohm]
+        Dim f1 = NumericUpDown44.Value * 10 ^ 3           '[Hz]
+        Dim nTurns1 = NumericUpDown20.Value               '[-]
+        Dim nTurns2 = NumericUpDown21.Value               '[-]
 
-        Dim w = 2 * Math.PI * f                          '[rad/s]
+        Dim w = 2 * Math.PI * f1                          '[rad/s]
 
-        If w <= 0 OrElse L <= 0 OrElse C <= 0 OrElse R <= 0 Then Return
+        If w <= 0 OrElse L1 <= 0 OrElse c1 <= 0 OrElse R1 <= 0 Then Return
 
-        Dim Xl = w * L
-        Dim Xc = 1 / (w * C)
-        Dim z_serie = Math.Sqrt(R ^ 2 + (Xl - Xc) ^ 2)      '[ohm]
-        Dim z_parallel = 1 / (Math.Sqrt(1 / R ^ 2 + (1 / Xl - 1 / Xc) ^ 2))     '[ohm]
+        Dim Xl1 = w * L1
+        Dim Xc1 = 1 / (w * c1)
+        Dim z_serie1 = Math.Sqrt(R1 ^ 2 + (Xl1 - Xc1) ^ 2)      '[ohm]
+        Dim z_parallel1 = 1 / (Math.Sqrt(1 / R1 ^ 2 + (1 / Xl1 - 1 / Xc1) ^ 2))     '[ohm]
 
-        TextBox28.Text = z_serie.ToString("F1")
-        TextBox29.Text = z_parallel.ToString("F1")
-    End Sub
-    Private Sub SecondaryTrafoCoil()
-        'Sec side group has no labels; order top to bottom = f, C, L, R (same as primary)
-        Dim f = NumericUpDown21.Value * 10 ^ 3           '[kHz]->[Hz]
-        Dim C = NumericUpDown24.Value / 10 ^ 9           '[nF]->[F]
-        Dim L = NumericUpDown23.Value / 10 ^ 6           '[uH]->[H]
-        Dim R = NumericUpDown22.Value                    '[ohm]
+        TextBox28.Text = z_serie1.ToString("F1")
+        TextBox29.Text = z_parallel1.ToString("F1")
 
-        Dim w = 2 * Math.PI * f                          '[rad/s]
 
-        If w <= 0 OrElse L <= 0 OrElse C <= 0 OrElse R <= 0 Then Return
-
-        Dim Xl = w * L
-        Dim Xc = 1 / (w * C)
-        Dim z_serie = Math.Sqrt(R ^ 2 + (Xl - Xc) ^ 2)      '[ohm]
-        Dim z_parallel = 1 / (Math.Sqrt(1 / R ^ 2 + (1 / Xl - 1 / Xc) ^ 2))     '[ohm]
-        TextBox31.Text = z_serie.ToString("F1")
-        TextBox30.Text = z_parallel.ToString("F1")
+        Dim Xl2 = w * L2
+        Dim Xc2 = 1 / (w * c2)
+        Dim z_serie2 = Math.Sqrt(R2 ^ 2 + (Xl2 - Xc2) ^ 2)      '[ohm]
+        Dim z_parallel2 = 1 / (Math.Sqrt(1 / R2 ^ 2 + (1 / Xl2 - 1 / Xc2) ^ 2))     '[ohm]
+        TextBox31.Text = z_serie2.ToString("F1")
+        TextBox30.Text = z_parallel2.ToString("F1")
     End Sub
     Private Sub Button11_Click(sender As Object, e As EventArgs) Handles Button11.Click, NumericUpDown29.ValueChanged, NumericUpDown26.ValueChanged, NumericUpDown25.ValueChanged
         NetworkMatching()
@@ -860,4 +855,6 @@ Public Class Form1
         Next
         Return d
     End Function
+
+
 End Class
