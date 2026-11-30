@@ -365,7 +365,6 @@ Public Class Form1
         ' Side 1
         If L1 > 0 AndAlso c1 > 0 AndAlso R1 > 0 Then
             TextBox28.Text = ZSeriesRLC(R1, L1, c1, w).ToString("F1")      '[ohm]
-            TextBox29.Text = ZParallelRLC(R1, L1, c1, w).ToString("F1")    '[ohm]
         End If
 
         ' Side 2
@@ -373,7 +372,6 @@ Public Class Form1
             Dim zs2 = ZSeriesRLC(R2, L2, c2, w)
             Dim zp2 = ZParallelRLC(R2, L2, c2, w)
             TextBox31.Text = zs2.ToString("F1")                            '[ohm]
-            TextBox30.Text = zp2.ToString("F1")                            '[ohm]
 
             ' Transformer: impedance of side 2 referred to side 1 = Z2 * (n1/n2)^2
             If nTurns1 > 0 AndAlso nTurns2 > 0 Then

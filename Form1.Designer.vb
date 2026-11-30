@@ -152,27 +152,10 @@ Partial Class Form1
         TextBox15 = New TextBox()
         PictureBox5 = New PictureBox()
         TabPage6 = New TabPage()
-        TextBoxZ2ParallelRef = New TextBox()
-        TextBoxZ2SerieRef = New TextBox()
-        TextBoxTurnsRatio = New TextBox()
-        Label103 = New Label()
-        Label102 = New Label()
-        Label101 = New Label()
-        Label100 = New Label()
-        Label53 = New Label()
-        GroupBox11 = New GroupBox()
-        TextBox30 = New TextBox()
-        NumericUpDown21 = New NumericUpDown()
-        NumericUpDown22 = New NumericUpDown()
-        TextBox31 = New TextBox()
-        NumericUpDown23 = New NumericUpDown()
-        NumericUpDown24 = New NumericUpDown()
-        Button10 = New Button()
+        GroupBox26 = New GroupBox()
         GroupBox10 = New GroupBox()
         NumericUpDown44 = New NumericUpDown()
         Label99 = New Label()
-        TextBox29 = New TextBox()
-        Label46 = New Label()
         Label45 = New Label()
         NumericUpDown20 = New NumericUpDown()
         NumericUpDown19 = New NumericUpDown()
@@ -183,6 +166,18 @@ Partial Class Form1
         Label42 = New Label()
         Label43 = New Label()
         NumericUpDown18 = New NumericUpDown()
+        GroupBox11 = New GroupBox()
+        NumericUpDown21 = New NumericUpDown()
+        NumericUpDown22 = New NumericUpDown()
+        TextBox31 = New TextBox()
+        NumericUpDown23 = New NumericUpDown()
+        NumericUpDown24 = New NumericUpDown()
+        TextBoxTurnsRatio = New TextBox()
+        TextBoxZ2SerieRef = New TextBox()
+        Label102 = New Label()
+        Label101 = New Label()
+        Label53 = New Label()
+        Button10 = New Button()
         TabPage7 = New TabPage()
         TextBox44 = New TextBox()
         GroupBox16 = New GroupBox()
@@ -348,17 +343,18 @@ Partial Class Form1
         GroupBox7.SuspendLayout()
         CType(PictureBox5, ComponentModel.ISupportInitialize).BeginInit()
         TabPage6.SuspendLayout()
-        GroupBox11.SuspendLayout()
-        CType(NumericUpDown21, ComponentModel.ISupportInitialize).BeginInit()
-        CType(NumericUpDown22, ComponentModel.ISupportInitialize).BeginInit()
-        CType(NumericUpDown23, ComponentModel.ISupportInitialize).BeginInit()
-        CType(NumericUpDown24, ComponentModel.ISupportInitialize).BeginInit()
+        GroupBox26.SuspendLayout()
         GroupBox10.SuspendLayout()
         CType(NumericUpDown44, ComponentModel.ISupportInitialize).BeginInit()
         CType(NumericUpDown20, ComponentModel.ISupportInitialize).BeginInit()
         CType(NumericUpDown19, ComponentModel.ISupportInitialize).BeginInit()
         CType(NumericUpDown17, ComponentModel.ISupportInitialize).BeginInit()
         CType(NumericUpDown18, ComponentModel.ISupportInitialize).BeginInit()
+        GroupBox11.SuspendLayout()
+        CType(NumericUpDown21, ComponentModel.ISupportInitialize).BeginInit()
+        CType(NumericUpDown22, ComponentModel.ISupportInitialize).BeginInit()
+        CType(NumericUpDown23, ComponentModel.ISupportInitialize).BeginInit()
+        CType(NumericUpDown24, ComponentModel.ISupportInitialize).BeginInit()
         TabPage7.SuspendLayout()
         GroupBox16.SuspendLayout()
         CType(PictureBox6, ComponentModel.ISupportInitialize).BeginInit()
@@ -1825,17 +1821,9 @@ Partial Class Form1
         ' 
         ' TabPage6
         ' 
-        TabPage6.Controls.Add(TextBoxZ2ParallelRef)
-        TabPage6.Controls.Add(TextBoxZ2SerieRef)
-        TabPage6.Controls.Add(TextBoxTurnsRatio)
-        TabPage6.Controls.Add(Label103)
-        TabPage6.Controls.Add(Label102)
-        TabPage6.Controls.Add(Label101)
-        TabPage6.Controls.Add(Label100)
+        TabPage6.Controls.Add(GroupBox26)
         TabPage6.Controls.Add(Label53)
-        TabPage6.Controls.Add(GroupBox11)
         TabPage6.Controls.Add(Button10)
-        TabPage6.Controls.Add(GroupBox10)
         TabPage6.Location = New Point(8, 50)
         TabPage6.Name = "TabPage6"
         TabPage6.Padding = New Padding(3)
@@ -1844,179 +1832,26 @@ Partial Class Form1
         TabPage6.Text = "Impedance Matching"
         TabPage6.UseVisualStyleBackColor = True
         ' 
-        ' TextBoxZ2ParallelRef
+        ' GroupBox26
         ' 
-        TextBoxZ2ParallelRef.Location = New Point(1191, 250)
-        TextBoxZ2ParallelRef.Name = "TextBoxZ2ParallelRef"
-        TextBoxZ2ParallelRef.Size = New Size(204, 42)
-        TextBoxZ2ParallelRef.TabIndex = 40
-        TextBoxZ2ParallelRef.TextAlign = HorizontalAlignment.Center
-        ' 
-        ' TextBoxZ2SerieRef
-        ' 
-        TextBoxZ2SerieRef.Location = New Point(1191, 197)
-        TextBoxZ2SerieRef.Name = "TextBoxZ2SerieRef"
-        TextBoxZ2SerieRef.Size = New Size(204, 42)
-        TextBoxZ2SerieRef.TabIndex = 39
-        TextBoxZ2SerieRef.TextAlign = HorizontalAlignment.Center
-        ' 
-        ' TextBoxTurnsRatio
-        ' 
-        TextBoxTurnsRatio.Location = New Point(1191, 144)
-        TextBoxTurnsRatio.Name = "TextBoxTurnsRatio"
-        TextBoxTurnsRatio.Size = New Size(204, 42)
-        TextBoxTurnsRatio.TabIndex = 38
-        TextBoxTurnsRatio.TextAlign = HorizontalAlignment.Center
-        ' 
-        ' Label103
-        ' 
-        Label103.AutoSize = True
-        Label103.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label103.Location = New Point(844, 250)
-        Label103.Name = "Label103"
-        Label103.Size = New Size(318, 37)
-        Label103.TabIndex = 37
-        Label103.Text = "Side 2 rel to side 1, parrel"
-        ' 
-        ' Label102
-        ' 
-        Label102.AutoSize = True
-        Label102.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label102.Location = New Point(844, 197)
-        Label102.Name = "Label102"
-        Label102.Size = New Size(315, 37)
-        Label102.TabIndex = 36
-        Label102.Text = "Side 2 rel to side 1, series"
-        Label102.TextAlign = ContentAlignment.TopCenter
-        ' 
-        ' Label101
-        ' 
-        Label101.AutoSize = True
-        Label101.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label101.Location = New Point(844, 144)
-        Label101.Name = "Label101"
-        Label101.Size = New Size(132, 37)
-        Label101.TabIndex = 35
-        Label101.Text = "Turn ratio"
-        ' 
-        ' Label100
-        ' 
-        Label100.AutoSize = True
-        Label100.Font = New Font("Segoe UI Black", 13.875F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label100.Location = New Point(21, 19)
-        Label100.Name = "Label100"
-        Label100.Size = New Size(402, 50)
-        Label100.TabIndex = 34
-        Label100.Text = "Impedance matching"
-        ' 
-        ' Label53
-        ' 
-        Label53.AutoSize = True
-        Label53.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label53.Location = New Point(23, 726)
-        Label53.Name = "Label53"
-        Label53.Size = New Size(343, 37)
-        Label53.TabIndex = 33
-        Label53.Text = " 1 uH = 1000 nH= 10^6 pH"
-        ' 
-        ' GroupBox11
-        ' 
-        GroupBox11.Controls.Add(TextBox30)
-        GroupBox11.Controls.Add(NumericUpDown21)
-        GroupBox11.Controls.Add(NumericUpDown22)
-        GroupBox11.Controls.Add(TextBox31)
-        GroupBox11.Controls.Add(NumericUpDown23)
-        GroupBox11.Controls.Add(NumericUpDown24)
-        GroupBox11.Location = New Point(532, 75)
-        GroupBox11.Name = "GroupBox11"
-        GroupBox11.Size = New Size(160, 401)
-        GroupBox11.TabIndex = 32
-        GroupBox11.TabStop = False
-        GroupBox11.Text = "Sec side"
-        ' 
-        ' TextBox30
-        ' 
-        TextBox30.Location = New Point(6, 334)
-        TextBox30.Name = "TextBox30"
-        TextBox30.Size = New Size(131, 42)
-        TextBox30.TabIndex = 31
-        TextBox30.TextAlign = HorizontalAlignment.Center
-        ' 
-        ' NumericUpDown21
-        ' 
-        NumericUpDown21.BackColor = Color.Yellow
-        NumericUpDown21.Font = New Font("Segoe UI", 9.857143F)
-        NumericUpDown21.Location = New Point(6, 109)
-        NumericUpDown21.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
-        NumericUpDown21.Name = "NumericUpDown21"
-        NumericUpDown21.Size = New Size(131, 42)
-        NumericUpDown21.TabIndex = 29
-        NumericUpDown21.TextAlign = HorizontalAlignment.Center
-        NumericUpDown21.Value = New Decimal(New Integer() {10, 0, 0, 0})
-        ' 
-        ' NumericUpDown22
-        ' 
-        NumericUpDown22.BackColor = Color.Yellow
-        NumericUpDown22.DecimalPlaces = 1
-        NumericUpDown22.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        NumericUpDown22.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
-        NumericUpDown22.Location = New Point(6, 244)
-        NumericUpDown22.Maximum = New Decimal(New Integer() {10000, 0, 0, 0})
-        NumericUpDown22.Name = "NumericUpDown22"
-        NumericUpDown22.Size = New Size(131, 42)
-        NumericUpDown22.TabIndex = 27
-        NumericUpDown22.TextAlign = HorizontalAlignment.Center
-        NumericUpDown22.Value = New Decimal(New Integer() {18, 0, 0, 0})
-        ' 
-        ' TextBox31
-        ' 
-        TextBox31.Location = New Point(6, 289)
-        TextBox31.Name = "TextBox31"
-        TextBox31.Size = New Size(131, 42)
-        TextBox31.TabIndex = 25
-        TextBox31.TextAlign = HorizontalAlignment.Center
-        ' 
-        ' NumericUpDown23
-        ' 
-        NumericUpDown23.BackColor = Color.Yellow
-        NumericUpDown23.DecimalPlaces = 1
-        NumericUpDown23.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        NumericUpDown23.Location = New Point(6, 199)
-        NumericUpDown23.Maximum = New Decimal(New Integer() {10000, 0, 0, 0})
-        NumericUpDown23.Name = "NumericUpDown23"
-        NumericUpDown23.Size = New Size(131, 42)
-        NumericUpDown23.TabIndex = 24
-        NumericUpDown23.TextAlign = HorizontalAlignment.Center
-        NumericUpDown23.Value = New Decimal(New Integer() {1, 0, 0, 0})
-        ' 
-        ' NumericUpDown24
-        ' 
-        NumericUpDown24.BackColor = Color.Yellow
-        NumericUpDown24.DecimalPlaces = 1
-        NumericUpDown24.Font = New Font("Segoe UI", 9.857143F)
-        NumericUpDown24.Location = New Point(6, 154)
-        NumericUpDown24.Minimum = New Decimal(New Integer() {1, 0, 0, 524288})
-        NumericUpDown24.Name = "NumericUpDown24"
-        NumericUpDown24.Size = New Size(131, 42)
-        NumericUpDown24.TabIndex = 22
-        NumericUpDown24.TextAlign = HorizontalAlignment.Center
-        NumericUpDown24.Value = New Decimal(New Integer() {1, 0, 0, 262144})
-        ' 
-        ' Button10
-        ' 
-        Button10.Location = New Point(23, 626)
-        Button10.Name = "Button10"
-        Button10.Size = New Size(131, 40)
-        Button10.TabIndex = 28
-        Button10.Text = "Button10"
-        Button10.UseVisualStyleBackColor = True
+        GroupBox26.Controls.Add(GroupBox10)
+        GroupBox26.Controls.Add(Label102)
+        GroupBox26.Controls.Add(TextBoxZ2SerieRef)
+        GroupBox26.Controls.Add(Label101)
+        GroupBox26.Controls.Add(GroupBox11)
+        GroupBox26.Controls.Add(TextBoxTurnsRatio)
+        GroupBox26.Font = New Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        GroupBox26.Location = New Point(23, 36)
+        GroupBox26.Name = "GroupBox26"
+        GroupBox26.Size = New Size(750, 605)
+        GroupBox26.TabIndex = 40
+        GroupBox26.TabStop = False
+        GroupBox26.Text = "Impedance matching"
         ' 
         ' GroupBox10
         ' 
         GroupBox10.Controls.Add(NumericUpDown44)
         GroupBox10.Controls.Add(Label99)
-        GroupBox10.Controls.Add(TextBox29)
-        GroupBox10.Controls.Add(Label46)
         GroupBox10.Controls.Add(Label45)
         GroupBox10.Controls.Add(NumericUpDown20)
         GroupBox10.Controls.Add(NumericUpDown19)
@@ -2027,9 +1862,9 @@ Partial Class Form1
         GroupBox10.Controls.Add(Label42)
         GroupBox10.Controls.Add(Label43)
         GroupBox10.Controls.Add(NumericUpDown18)
-        GroupBox10.Location = New Point(8, 75)
+        GroupBox10.Location = New Point(20, 65)
         GroupBox10.Name = "GroupBox10"
-        GroupBox10.Size = New Size(506, 401)
+        GroupBox10.Size = New Size(506, 356)
         GroupBox10.TabIndex = 26
         GroupBox10.TabStop = False
         GroupBox10.Text = "Transformer Primary side"
@@ -2055,24 +1890,6 @@ Partial Class Form1
         Label99.Size = New Size(178, 37)
         Label99.TabIndex = 32
         Label99.Text = "Coil turns [-]"
-        ' 
-        ' TextBox29
-        ' 
-        TextBox29.Location = New Point(350, 337)
-        TextBox29.Name = "TextBox29"
-        TextBox29.Size = New Size(131, 42)
-        TextBox29.TabIndex = 31
-        TextBox29.TextAlign = HorizontalAlignment.Center
-        ' 
-        ' Label46
-        ' 
-        Label46.AutoSize = True
-        Label46.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label46.Location = New Point(13, 344)
-        Label46.Name = "Label46"
-        Label46.Size = New Size(318, 37)
-        Label46.TabIndex = 30
-        Label46.Text = "Parallel Impedance [ohm]"
         ' 
         ' Label45
         ' 
@@ -2123,7 +1940,7 @@ Partial Class Form1
         ' 
         TextBox28.Location = New Point(350, 292)
         TextBox28.Name = "TextBox28"
-        TextBox28.Size = New Size(131, 42)
+        TextBox28.Size = New Size(131, 50)
         TextBox28.TabIndex = 25
         TextBox28.TextAlign = HorizontalAlignment.Center
         ' 
@@ -2181,6 +1998,136 @@ Partial Class Form1
         NumericUpDown18.Size = New Size(131, 42)
         NumericUpDown18.TabIndex = 22
         NumericUpDown18.TextAlign = HorizontalAlignment.Center
+        ' 
+        ' GroupBox11
+        ' 
+        GroupBox11.Controls.Add(NumericUpDown21)
+        GroupBox11.Controls.Add(NumericUpDown22)
+        GroupBox11.Controls.Add(TextBox31)
+        GroupBox11.Controls.Add(NumericUpDown23)
+        GroupBox11.Controls.Add(NumericUpDown24)
+        GroupBox11.Location = New Point(554, 65)
+        GroupBox11.Name = "GroupBox11"
+        GroupBox11.Size = New Size(160, 356)
+        GroupBox11.TabIndex = 32
+        GroupBox11.TabStop = False
+        GroupBox11.Text = "Sec side"
+        ' 
+        ' NumericUpDown21
+        ' 
+        NumericUpDown21.BackColor = Color.Yellow
+        NumericUpDown21.Font = New Font("Segoe UI", 9.857143F)
+        NumericUpDown21.Location = New Point(6, 109)
+        NumericUpDown21.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
+        NumericUpDown21.Name = "NumericUpDown21"
+        NumericUpDown21.Size = New Size(131, 42)
+        NumericUpDown21.TabIndex = 29
+        NumericUpDown21.TextAlign = HorizontalAlignment.Center
+        NumericUpDown21.Value = New Decimal(New Integer() {10, 0, 0, 0})
+        ' 
+        ' NumericUpDown22
+        ' 
+        NumericUpDown22.BackColor = Color.Yellow
+        NumericUpDown22.DecimalPlaces = 1
+        NumericUpDown22.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        NumericUpDown22.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
+        NumericUpDown22.Location = New Point(6, 244)
+        NumericUpDown22.Maximum = New Decimal(New Integer() {10000, 0, 0, 0})
+        NumericUpDown22.Name = "NumericUpDown22"
+        NumericUpDown22.Size = New Size(131, 42)
+        NumericUpDown22.TabIndex = 27
+        NumericUpDown22.TextAlign = HorizontalAlignment.Center
+        NumericUpDown22.Value = New Decimal(New Integer() {18, 0, 0, 0})
+        ' 
+        ' TextBox31
+        ' 
+        TextBox31.Location = New Point(6, 289)
+        TextBox31.Name = "TextBox31"
+        TextBox31.Size = New Size(131, 50)
+        TextBox31.TabIndex = 25
+        TextBox31.TextAlign = HorizontalAlignment.Center
+        ' 
+        ' NumericUpDown23
+        ' 
+        NumericUpDown23.BackColor = Color.Yellow
+        NumericUpDown23.DecimalPlaces = 1
+        NumericUpDown23.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        NumericUpDown23.Location = New Point(6, 199)
+        NumericUpDown23.Maximum = New Decimal(New Integer() {10000, 0, 0, 0})
+        NumericUpDown23.Name = "NumericUpDown23"
+        NumericUpDown23.Size = New Size(131, 42)
+        NumericUpDown23.TabIndex = 24
+        NumericUpDown23.TextAlign = HorizontalAlignment.Center
+        NumericUpDown23.Value = New Decimal(New Integer() {1, 0, 0, 0})
+        ' 
+        ' NumericUpDown24
+        ' 
+        NumericUpDown24.BackColor = Color.Yellow
+        NumericUpDown24.DecimalPlaces = 1
+        NumericUpDown24.Font = New Font("Segoe UI", 9.857143F)
+        NumericUpDown24.Location = New Point(6, 154)
+        NumericUpDown24.Minimum = New Decimal(New Integer() {1, 0, 0, 524288})
+        NumericUpDown24.Name = "NumericUpDown24"
+        NumericUpDown24.Size = New Size(131, 42)
+        NumericUpDown24.TabIndex = 22
+        NumericUpDown24.TextAlign = HorizontalAlignment.Center
+        NumericUpDown24.Value = New Decimal(New Integer() {1, 0, 0, 262144})
+        ' 
+        ' TextBoxTurnsRatio
+        ' 
+        TextBoxTurnsRatio.Location = New Point(510, 447)
+        TextBoxTurnsRatio.Name = "TextBoxTurnsRatio"
+        TextBoxTurnsRatio.Size = New Size(204, 50)
+        TextBoxTurnsRatio.TabIndex = 38
+        TextBoxTurnsRatio.TextAlign = HorizontalAlignment.Center
+        ' 
+        ' TextBoxZ2SerieRef
+        ' 
+        TextBoxZ2SerieRef.Location = New Point(510, 514)
+        TextBoxZ2SerieRef.Name = "TextBoxZ2SerieRef"
+        TextBoxZ2SerieRef.Size = New Size(204, 50)
+        TextBoxZ2SerieRef.TabIndex = 39
+        TextBoxZ2SerieRef.TextAlign = HorizontalAlignment.Center
+        ' 
+        ' Label102
+        ' 
+        Label102.AutoSize = True
+        Label102.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label102.Location = New Point(35, 514)
+        Label102.Name = "Label102"
+        Label102.Size = New Size(315, 37)
+        Label102.TabIndex = 36
+        Label102.Text = "Side 2 rel to side 1, series"
+        Label102.TextAlign = ContentAlignment.TopCenter
+        ' 
+        ' Label101
+        ' 
+        Label101.AutoSize = True
+        Label101.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label101.Location = New Point(35, 457)
+        Label101.Name = "Label101"
+        Label101.Size = New Size(132, 37)
+        Label101.TabIndex = 35
+        Label101.Text = "Turn ratio"
+        ' 
+        ' Label53
+        ' 
+        Label53.AutoSize = True
+        Label53.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label53.Location = New Point(23, 726)
+        Label53.Name = "Label53"
+        Label53.Size = New Size(343, 37)
+        Label53.TabIndex = 33
+        Label53.Text = " 1 uH = 1000 nH= 10^6 pH"
+        ' 
+        ' Button10
+        ' 
+        Button10.Location = New Point(1177, 602)
+        Button10.Name = "Button10"
+        Button10.Size = New Size(177, 67)
+        Button10.TabIndex = 28
+        Button10.Text = "Button10"
+        Button10.UseVisualStyleBackColor = True
         ' 
         ' TabPage7
         ' 
@@ -3604,12 +3551,8 @@ Partial Class Form1
         CType(PictureBox5, ComponentModel.ISupportInitialize).EndInit()
         TabPage6.ResumeLayout(False)
         TabPage6.PerformLayout()
-        GroupBox11.ResumeLayout(False)
-        GroupBox11.PerformLayout()
-        CType(NumericUpDown21, ComponentModel.ISupportInitialize).EndInit()
-        CType(NumericUpDown22, ComponentModel.ISupportInitialize).EndInit()
-        CType(NumericUpDown23, ComponentModel.ISupportInitialize).EndInit()
-        CType(NumericUpDown24, ComponentModel.ISupportInitialize).EndInit()
+        GroupBox26.ResumeLayout(False)
+        GroupBox26.PerformLayout()
         GroupBox10.ResumeLayout(False)
         GroupBox10.PerformLayout()
         CType(NumericUpDown44, ComponentModel.ISupportInitialize).EndInit()
@@ -3617,6 +3560,12 @@ Partial Class Form1
         CType(NumericUpDown19, ComponentModel.ISupportInitialize).EndInit()
         CType(NumericUpDown17, ComponentModel.ISupportInitialize).EndInit()
         CType(NumericUpDown18, ComponentModel.ISupportInitialize).EndInit()
+        GroupBox11.ResumeLayout(False)
+        GroupBox11.PerformLayout()
+        CType(NumericUpDown21, ComponentModel.ISupportInitialize).EndInit()
+        CType(NumericUpDown22, ComponentModel.ISupportInitialize).EndInit()
+        CType(NumericUpDown23, ComponentModel.ISupportInitialize).EndInit()
+        CType(NumericUpDown24, ComponentModel.ISupportInitialize).EndInit()
         TabPage7.ResumeLayout(False)
         TabPage7.PerformLayout()
         GroupBox16.ResumeLayout(False)
@@ -3802,10 +3751,7 @@ Partial Class Form1
     Friend WithEvents NumericUpDown18 As NumericUpDown
     Friend WithEvents Label45 As Label
     Friend WithEvents NumericUpDown20 As NumericUpDown
-    Friend WithEvents TextBox29 As TextBox
-    Friend WithEvents Label46 As Label
     Friend WithEvents GroupBox11 As GroupBox
-    Friend WithEvents TextBox30 As TextBox
     Friend WithEvents NumericUpDown21 As NumericUpDown
     Friend WithEvents NumericUpDown22 As NumericUpDown
     Friend WithEvents TextBox31 As TextBox
@@ -3954,14 +3900,12 @@ Partial Class Form1
     Friend WithEvents Label98 As Label
     Friend WithEvents Button17 As Button
     Friend WithEvents Button16 As Button
-    Friend WithEvents Label100 As Label
     Friend WithEvents Label99 As Label
     Friend WithEvents NumericUpDown44 As NumericUpDown
-    Friend WithEvents TextBoxZ2ParallelRef As TextBox
     Friend WithEvents TextBoxZ2SerieRef As TextBox
     Friend WithEvents TextBoxTurnsRatio As TextBox
-    Friend WithEvents Label103 As Label
     Friend WithEvents Label102 As Label
     Friend WithEvents Label101 As Label
+    Friend WithEvents GroupBox26 As GroupBox
 
 End Class
