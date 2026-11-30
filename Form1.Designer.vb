@@ -300,6 +300,7 @@ Partial Class Form1
         Label84 = New Label()
         TextBox34 = New TextBox()
         BackgroundWorker1 = New ComponentModel.BackgroundWorker()
+        TextBox29 = New TextBox()
         CType(PictureBox1, ComponentModel.ISupportInitialize).BeginInit()
         CType(NumericUpDown2, ComponentModel.ISupportInitialize).BeginInit()
         TabControl1.SuspendLayout()
@@ -1821,6 +1822,7 @@ Partial Class Form1
         ' 
         ' TabPage6
         ' 
+        TabPage6.Controls.Add(TextBox29)
         TabPage6.Controls.Add(GroupBox26)
         TabPage6.Controls.Add(Label53)
         TabPage6.Controls.Add(Button10)
@@ -1992,18 +1994,20 @@ Partial Class Form1
         NumericUpDown18.BackColor = Color.Yellow
         NumericUpDown18.DecimalPlaces = 1
         NumericUpDown18.Font = New Font("Segoe UI", 9.857143F)
+        NumericUpDown18.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
         NumericUpDown18.Location = New Point(350, 157)
         NumericUpDown18.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
         NumericUpDown18.Name = "NumericUpDown18"
         NumericUpDown18.Size = New Size(131, 38)
         NumericUpDown18.TabIndex = 22
         NumericUpDown18.TextAlign = HorizontalAlignment.Center
+        NumericUpDown18.Value = New Decimal(New Integer() {1, 0, 0, 65536})
         ' 
         ' Label102
         ' 
         Label102.AutoSize = True
         Label102.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label102.Location = New Point(35, 514)
+        Label102.Location = New Point(35, 505)
         Label102.Name = "Label102"
         Label102.Size = New Size(285, 32)
         Label102.TabIndex = 36
@@ -2012,7 +2016,7 @@ Partial Class Form1
         ' 
         ' TextBoxZ2SerieRef
         ' 
-        TextBoxZ2SerieRef.Location = New Point(510, 514)
+        TextBoxZ2SerieRef.Location = New Point(510, 505)
         TextBoxZ2SerieRef.Name = "TextBoxZ2SerieRef"
         TextBoxZ2SerieRef.Size = New Size(204, 45)
         TextBoxZ2SerieRef.TabIndex = 39
@@ -2094,13 +2098,14 @@ Partial Class Form1
         NumericUpDown24.BackColor = Color.Yellow
         NumericUpDown24.DecimalPlaces = 1
         NumericUpDown24.Font = New Font("Segoe UI", 9.857143F)
+        NumericUpDown24.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
         NumericUpDown24.Location = New Point(6, 154)
         NumericUpDown24.Minimum = New Decimal(New Integer() {1, 0, 0, 524288})
         NumericUpDown24.Name = "NumericUpDown24"
         NumericUpDown24.Size = New Size(131, 38)
         NumericUpDown24.TabIndex = 22
         NumericUpDown24.TextAlign = HorizontalAlignment.Center
-        NumericUpDown24.Value = New Decimal(New Integer() {1, 0, 0, 262144})
+        NumericUpDown24.Value = New Decimal(New Integer() {1, 0, 0, 65536})
         ' 
         ' TextBoxTurnsRatio
         ' 
@@ -2122,7 +2127,7 @@ Partial Class Form1
         ' 
         ' Button10
         ' 
-        Button10.Location = New Point(1177, 602)
+        Button10.Location = New Point(515, 682)
         Button10.Name = "Button10"
         Button10.Size = New Size(177, 67)
         Button10.TabIndex = 28
@@ -3484,6 +3489,14 @@ Partial Class Form1
         TextBox34.Text = " "
         TextBox34.TextAlign = HorizontalAlignment.Center
         ' 
+        ' TextBox29
+        ' 
+        TextBox29.Location = New Point(848, 48)
+        TextBox29.Multiline = True
+        TextBox29.Name = "TextBox29"
+        TextBox29.Size = New Size(625, 498)
+        TextBox29.TabIndex = 41
+        ' 
         ' Form1
         ' 
         AutoScaleDimensions = New SizeF(13F, 31F)
@@ -3907,5 +3920,6 @@ Partial Class Form1
     Friend WithEvents Label102 As Label
     Friend WithEvents Label101 As Label
     Friend WithEvents GroupBox26 As GroupBox
+    Friend WithEvents TextBox29 As TextBox
 
 End Class

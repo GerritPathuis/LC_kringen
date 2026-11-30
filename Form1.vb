@@ -50,20 +50,12 @@ Public Class Form1
 
         With ComboBox1
             .Items.Clear()
-            .Items.Add("F")
-            .Items.Add("mF")
-            .Items.Add("uF")
-            .Items.Add("nF")
-            .Items.Add("pF")
+            .Items.AddRange({"F", "mF", "uF", "nF", "pF"})
         End With
 
         With ComboBox3
             .Items.Clear()
-            .Items.Add("H")
-            .Items.Add("mH")
-            .Items.Add("uH")
-            .Items.Add("nH")
-            .Items.Add("pH")
+            .Items.AddRange({"H", "mH", "uH", "nH", "pH"})
         End With
 
         'Capacity source ComboBox1 -> ComboBox2, ComboBox4
@@ -150,6 +142,28 @@ Public Class Form1
         sb.AppendLine("Opt3: 7.9 nF + 4.032 mH, 178 ohm (28.20 kHz)")
         sb.AppendLine("Opt4: 2.2 uF + 14.7 uH, 0.5 ohm (27.99 kHz)")
         TextBox13.Text = sb.ToString
+
+        '==== note on the transformer matching tab ====
+        sb.Clear()
+        sb.AppendLine("Transformer matching, ideal transformer")
+        sb.AppendLine("Side 1 = primary, side 2 = secondary, f = operating frequency")
+        sb.AppendLine("")
+        sb.AppendLine("1. Series RLC impedance of each side at f:")
+        sb.AppendLine("   w = 2.pi.f")
+        sb.AppendLine("   X = w.L - 1/(w.C)")
+        sb.AppendLine("   |Z| = sqrt(R^2 + X^2)")
+        sb.AppendLine("   Gives Z1 (side 1) and Z2 (side 2)")
+        sb.AppendLine("")
+        sb.AppendLine("2. Turns ratio:")
+        sb.AppendLine("   n = n1/n2")
+        sb.AppendLine("")
+        sb.AppendLine("3. Impedance scales with the turns ratio squared:")
+        sb.AppendLine("   Z2 referred to side 1 = Z2 . (n1/n2)^2")
+        sb.AppendLine("")
+        sb.AppendLine("Matched when Z1 = Z2 . (n1/n2)^2, so n1/n2 = sqrt(Z1/Z2)")
+        sb.AppendLine("Only the magnitudes are used, the phase is ignored")
+        sb.AppendLine("Leakage inductance, magnetizing current and winding losses are not included")
+        TextBox29.Text = sb.ToString
     End Sub
     Private Sub Button1_Click(sender As Object, e As EventArgs) Handles Button1.Click, TabPage1.Enter, NumericUpDown1.ValueChanged, NumericUpDown4.ValueChanged, NumericUpDown3.ValueChanged, NumericUpDown2.ValueChanged
         Dim I As Double = NumericUpDown2.Value      '[A]    
@@ -469,55 +483,24 @@ Public Class Form1
         CalcTransducer()
     End Sub
     Private Sub CalcTransducer()
-        Dim C0 As Double
-        Dim Cm As Double
-        Dim Lm As Double
+        Dim p As PiezoParams
+        If Not TryGetPiezoParams(p) Then Return
 
-        '==== C0 unit conversion ====   
-        If ComboBox1.SelectedItem IsNot Nothing Then
-            C0 = ConvertCapacitance(NumericUpDown33.Value, ComboBox1.SelectedItem.ToString)
-        Else
-            Return
-        End If
-
-        '==== C1 unit conversion ====   
-        If ComboBox2.SelectedItem IsNot Nothing Then
-            Cm = ConvertCapacitance(NumericUpDown36.Value, ComboBox2.SelectedItem.ToString)
-        Else
-            Return
-        End If
-
-        '==== Lm unit conversion ====   
-        If ComboBox5.SelectedItem IsNot Nothing Then
-            Lm = ConvertInductance(NumericUpDown34.Value, ComboBox5.SelectedItem.ToString)
-        Else
-            Return
-        End If
-        '---------------------------------------
-        Dim Rm = CDbl(NumericUpDown35.Value)    '[Ohm] motional resistance R1
         Dim freq = NumericUpDown7.Value * 10 ^ 3   '[Hz] frequency of the piezo
-        If freq <= 0 OrElse C0 <= 0 OrElse Cm <= 0 OrElse Lm <= 0 Then Return
+        If freq <= 0 Then Return
         Dim w = 2 * Math.PI * freq                 '[rad/s]
-        Dim Zc0 = 1 / (w * C0)                     '[Ohm] reactance of C0 at freq
-        Dim Zc1 = 1 / (w * Cm)                     '[Ohm] reactance of Cm at freq
-        Dim ZL = w * Lm                            '[Ohm] reactance of Lm at freq
+        Dim Zc0 = 1 / (w * p.C0)                   '[Ohm] reactance of C0 at freq
+        Dim Zc1 = 1 / (w * p.Cm)                   '[Ohm] reactance of Cm at freq
+        Dim ZL = w * p.Lm                          '[Ohm] reactance of Lm at freq
         Label79.Text = Zc0.ToString("F0") & " ohm"
         Label80.Text = Zc1.ToString("F0") & " ohm"
         Label81.Text = ZL.ToString("F0") & " ohm"
 
-        '-------- series drive circuit (NUD38 C [uF], NUD39 L [uH], NUD40 R [ohm]); C = 0 means no series capacitor ----
-        Dim Cd = CDbl(NumericUpDown38.Value) / 10 ^ 6   '[F]
-        Dim Ld = CDbl(NumericUpDown39.Value) / 10 ^ 6   '[H]
-        Dim Rd = CDbl(NumericUpDown40.Value)            '[ohm]
-
-        Dim Vpp = CDbl(NumericUpDown27.Value)       '[V] source voltage
-        Dim Vrms = Vpp / (2 * Math.Sqrt(2))         '[V] RMS source voltage
-
-        Dim res = PiezoAt(freq, C0, Cm, Lm, Rm, Cd, Ld, Rd, Vrms)
+        Dim res = PiezoAt(freq, p)
         '------- nat frequency transducers ----
 
-        Dim fr_series = 1 / (2 * Math.PI * Math.Sqrt(Lm * Cm))   '[Hz] series resonance fs
-        Dim fr_paral = fr_series * Math.Sqrt(1 + Cm / C0)   '[Hz] parallel resonance fp
+        Dim fr_series = 1 / (2 * Math.PI * Math.Sqrt(p.Lm * p.Cm))   '[Hz] series resonance fs
+        Dim fr_paral = fr_series * Math.Sqrt(1 + p.Cm / p.C0)        '[Hz] parallel resonance fp
 
         TextBox38.Text = res.Zpiezo.Magnitude.ToString("F0")     '[ohm] |Z| transducer at drive frequency
         TextBox51.Text = res.Ppiezo.ToString("F1")      '[W] real power in the transducer
@@ -530,9 +513,13 @@ Public Class Form1
         TextBox61.Text = res.Itot.Magnitude.ToString("F2")     '[A rms] source current
         TextBox62.Text = res.Vpiezo.Magnitude.ToString("F1")   '[V rms] across the transducer
 
-        '==== ZVS indicator: phase of the total load seen by the source (+ = inductive = current lags voltage) ====
         Dim phaseTot = res.Ztotal.Phase * 180 / Math.PI            '[degree]
         TextBox33.Text = phaseTot.ToString("F1")
+        ShowZvsIndicator(phaseTot)
+    End Sub
+
+    '==== ZVS indicator: phase of the total load seen by the source (+ = inductive = current lags voltage) ====
+    Private Sub ShowZvsIndicator(phaseTot As Double)
         If phaseTot > 3 Then
             Label96.Text = "Inductive: ZVS possible"
             Label96.ForeColor = Color.Green
@@ -544,28 +531,38 @@ Public Class Form1
             Label96.ForeColor = Color.DarkOrange
         End If
     End Sub
+
+    'Reads the BVD transducer and the series drive circuit from the form (SI units).
+    'False when a unit box is empty or C0, Cm or Lm is not positive.
+    Private Function TryGetPiezoParams(ByRef p As PiezoParams) As Boolean
+        If ComboBox1.SelectedItem Is Nothing OrElse ComboBox2.SelectedItem Is Nothing OrElse ComboBox5.SelectedItem Is Nothing Then Return False
+
+        p.C0 = ConvertCapacitance(NumericUpDown33.Value, ComboBox1.SelectedItem.ToString)
+        p.Cm = ConvertCapacitance(NumericUpDown36.Value, ComboBox2.SelectedItem.ToString)
+        p.Lm = ConvertInductance(NumericUpDown34.Value, ComboBox5.SelectedItem.ToString)
+        p.Rm = CDbl(NumericUpDown35.Value)                          '[ohm] motional resistance R1
+        '-------- series drive circuit (NUD38 C [uF], NUD39 L [uH], NUD40 R [ohm]); C = 0 means no series capacitor ----
+        p.Cd = CDbl(NumericUpDown38.Value) / 10 ^ 6                 '[uF]->[F]
+        p.Ld = CDbl(NumericUpDown39.Value) / 10 ^ 6                 '[uH]->[H]
+        p.Rd = CDbl(NumericUpDown40.Value)                          '[ohm]
+        p.Vrms = CDbl(NumericUpDown27.Value) / (2 * Math.Sqrt(2))   '[V] RMS source voltage from Vpp
+
+        Return p.C0 > 0 AndAlso p.Cm > 0 AndAlso p.Lm > 0
+    End Function
+
     Private Sub Button15_Click(sender As Object, e As EventArgs) Handles Button15.Click
         SweepPiezo()
     End Sub
 
     'Frequency sweep of the piezo (BVD model + series drive circuit), ScottPlot 5 on FormsPlot1
     Private Sub SweepPiezo()
-        If ComboBox1.SelectedItem Is Nothing OrElse ComboBox2.SelectedItem Is Nothing OrElse ComboBox5.SelectedItem Is Nothing Then Return
-
-        Dim C0 = ConvertCapacitance(NumericUpDown33.Value, ComboBox1.SelectedItem.ToString)
-        Dim Cm = ConvertCapacitance(NumericUpDown36.Value, ComboBox2.SelectedItem.ToString)
-        Dim Lm = ConvertInductance(NumericUpDown34.Value, ComboBox5.SelectedItem.ToString)
-        Dim Rm = CDbl(NumericUpDown35.Value)
-        Dim Cd = CDbl(NumericUpDown38.Value) / 10 ^ 6   '[uF]->[F]
-        Dim Ld = CDbl(NumericUpDown39.Value) / 10 ^ 6   '[uH]->[H]
-        Dim Rd = CDbl(NumericUpDown40.Value)            '[ohm]
-        Dim Vrms = CDbl(NumericUpDown27.Value) / (2 * Math.Sqrt(2))   '[V]
+        Dim p As PiezoParams
+        If Not TryGetPiezoParams(p) Then Return
 
         Dim fStart = CDbl(NumericUpDown41.Value)        '[kHz]
         Dim fStop = CDbl(NumericUpDown42.Value)         '[kHz]
         Dim n = CInt(NumericUpDown43.Value)
         If fStart <= 0 OrElse fStop <= fStart OrElse n < 2 Then Return
-        If C0 <= 0 OrElse Cm <= 0 OrElse Lm <= 0 Then Return
 
         Dim fk(n - 1) As Double             '[kHz]
         Dim zPiezo(n - 1) As Double         '[ohm] transducer
@@ -575,7 +572,7 @@ Public Class Form1
 
         For i As Integer = 0 To n - 1
             fk(i) = fStart + (fStop - fStart) * i / (n - 1)
-            Dim r = PiezoAt(fk(i) * 1000, C0, Cm, Lm, Rm, Cd, Ld, Rd, Vrms)
+            Dim r = PiezoAt(fk(i) * 1000, p)
             zPiezo(i) = r.Zpiezo.Magnitude
             zTotal(i) = r.Ztotal.Magnitude
             pPiezo(i) = r.Ppiezo
@@ -606,8 +603,8 @@ Public Class Form1
 
         'Markers: series resonance fs, parallel resonance fp, operating frequency
         Dim yMax = Math.Max(zPiezo.Max(), zTotal.Max())
-        Dim fsK = 1 / (2 * Math.PI * Math.Sqrt(Lm * Cm)) / 1000                '[kHz]
-        Dim fpK = fsK * Math.Sqrt(1 + Cm / C0)                                  '[kHz]
+        Dim fsK = 1 / (2 * Math.PI * Math.Sqrt(p.Lm * p.Cm)) / 1000            '[kHz]
+        Dim fpK = fsK * Math.Sqrt(1 + p.Cm / p.C0)                              '[kHz]
         Dim fOp = CDbl(NumericUpDown7.Value)                                    '[kHz]
         AddVLine(plt, fsK, yMax, fStart, fStop, "fs", ScottPlot.Colors.Orange)
         AddVLine(plt, fpK, yMax, fStart, fStop, "fp", ScottPlot.Colors.Purple)
@@ -625,7 +622,7 @@ Public Class Form1
     Private Sub AddVLine(plt As ScottPlot.Plot, x As Double, yMax As Double, xMin As Double, xMax As Double,
                          legend As String, col As ScottPlot.Color)
         If x < xMin OrElse x > xMax Then Return
-        Dim m = plt.Add.Scatter(New Double() {x, x}, New Double() {0, yMax})
+        Dim m = plt.Add.Scatter({x, x}, {0.0, yMax})
         m.LegendText = legend & " = " & x.ToString("F2") & " kHz"
         m.Color = col
         m.MarkerSize = 0
@@ -640,19 +637,30 @@ Public Class Form1
         Public Ppiezo As Double         '[W] real power in the transducer
     End Structure
 
+    'Inputs of the BVD model and its series drive circuit, all in SI units
+    Private Structure PiezoParams
+        Public C0 As Double             '[F] clamped capacitance
+        Public Cm As Double             '[F] motional capacitance
+        Public Lm As Double             '[H] motional inductance
+        Public Rm As Double             '[ohm] motional resistance
+        Public Cd As Double             '[F] series drive capacitor (0 = none)
+        Public Ld As Double             '[H] series drive inductor
+        Public Rd As Double             '[ohm] series drive resistance
+        Public Vrms As Double           '[V rms] source voltage
+    End Structure
+
     'BVD model + series drive circuit (Rd, Ld, Cd) at one frequency; also used for a frequency sweep
-    Private Function PiezoAt(freq As Double, C0 As Double, Cm As Double, Lm As Double, Rm As Double,
-                             Cd As Double, Ld As Double, Rd As Double, Vrms As Double) As PiezoResult
+    Private Function PiezoAt(freq As Double, p As PiezoParams) As PiezoResult
         Dim r As New PiezoResult
         Dim w = 2 * Math.PI * freq
-        r.Z1 = New Complex(Rm, w * Lm - 1 / (w * Cm))
-        Dim Y As Complex = 1 / r.Z1 + New Complex(0, w * C0)
+        r.Z1 = New Complex(p.Rm, w * p.Lm - 1 / (w * p.Cm))
+        Dim Y As Complex = 1 / r.Z1 + New Complex(0, w * p.C0)
         r.Zpiezo = 1 / Y
-        Dim xd = w * Ld
-        If Cd > 0 Then xd -= 1 / (w * Cd)
-        Dim Zd As New Complex(Rd, xd)
+        Dim xd = w * p.Ld
+        If p.Cd > 0 Then xd -= 1 / (w * p.Cd)
+        Dim Zd As New Complex(p.Rd, xd)
         r.Ztotal = Zd + r.Zpiezo
-        r.Itot = Vrms / r.Ztotal
+        r.Itot = p.Vrms / r.Ztotal
         r.Vpiezo = r.Itot * r.Zpiezo
         r.Ppiezo = r.Itot.Magnitude ^ 2 * r.Zpiezo.Real
         Return r
@@ -684,12 +692,13 @@ Public Class Form1
             Dim projName = TextBox34.Text.Trim
             Dim projTag = TextBox35.Text.Trim
 
-            Dim lines As New List(Of String)
-            lines.Add(JsonPair("FileType", "PiezoCalc"))
-            lines.Add(JsonPair("ProjectName", projName))
-            lines.Add(JsonPair("ProjectTag", projTag))
-            lines.Add(JsonPair("SavedBy", Environment.UserName))
-            lines.Add(JsonPair("SavedAt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss")))
+            Dim lines As New List(Of String) From {
+                JsonPair("FileType", "PiezoCalc"),
+                JsonPair("ProjectName", projName),
+                JsonPair("ProjectTag", projTag),
+                JsonPair("SavedBy", Environment.UserName),
+                JsonPair("SavedAt", DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"))
+            }
             For Each kv In inputs
                 lines.Add(JsonPair(kv.Key, kv.Value))
             Next
@@ -720,15 +729,17 @@ Public Class Form1
                 If dlg.ShowDialog() <> DialogResult.OK Then Return
 
                 Dim d = ParseFlatJson(File.ReadAllText(dlg.FileName, Encoding.UTF8))
-                If Not d.ContainsKey("FileType") OrElse d("FileType") <> "PiezoCalc" Then
+                Dim fileType As String = Nothing
+                If Not d.TryGetValue("FileType", fileType) OrElse fileType <> "PiezoCalc" Then
                     MessageBox.Show("This is not a piezo project file.", "Piezo project", MessageBoxButtons.OK, MessageBoxIcon.Warning)
                     Return
                 End If
 
                 ApplyInputs(Me, d, True)        'ComboBox units first
                 ApplyInputs(Me, d, False)       'then the NumericUpDown values
-                If d.ContainsKey("ProjectName") Then TextBox34.Text = d("ProjectName")
-                If d.ContainsKey("ProjectTag") Then TextBox35.Text = d("ProjectTag")
+                Dim projText As String = Nothing
+                If d.TryGetValue("ProjectName", projText) Then TextBox34.Text = projText
+                If d.TryGetValue("ProjectTag", projText) Then TextBox35.Text = projText
 
                 'recalculate every tab (direct calls: PerformClick does nothing on tabs that are not shown)
                 Button1_Click(Nothing, EventArgs.Empty)
@@ -762,21 +773,30 @@ Public Class Form1
     Private Sub ApplyInputs(parent As Control, d As Dictionary(Of String, String), combosPass As Boolean)
         For Each c As Control In parent.Controls
             Dim v As String = Nothing
-            If d.TryGetValue(c.Name, v) Then
-                If combosPass AndAlso TypeOf c Is ComboBox Then
-                    Dim cb = DirectCast(c, ComboBox)
-                    Dim idx = cb.Items.IndexOf(v)
-                    If idx >= 0 Then cb.SelectedIndex = idx
-                ElseIf (Not combosPass) AndAlso TypeOf c Is NumericUpDown Then
-                    Dim nud = DirectCast(c, NumericUpDown)
-                    Dim x As Decimal
-                    If Decimal.TryParse(v, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, x) Then
-                        nud.Value = Math.Max(nud.Minimum, Math.Min(nud.Maximum, x))
-                    End If
-                End If
-            End If
+            If d.TryGetValue(c.Name, v) Then ApplyInputValue(c, v, combosPass)
             If c.HasChildren Then ApplyInputs(c, d, combosPass)
         Next
+    End Sub
+
+    'combosPass = True restores ComboBox units, False restores NumericUpDown values
+    Private Shared Sub ApplyInputValue(c As Control, v As String, combosPass As Boolean)
+        If combosPass Then
+            If TypeOf c Is ComboBox Then SelectComboItem(DirectCast(c, ComboBox), v)
+        ElseIf TypeOf c Is NumericUpDown Then
+            SetNumericValue(DirectCast(c, NumericUpDown), v)
+        End If
+    End Sub
+
+    Private Shared Sub SelectComboItem(cb As ComboBox, text As String)
+        Dim idx = cb.Items.IndexOf(text)
+        If idx >= 0 Then cb.SelectedIndex = idx
+    End Sub
+
+    Private Shared Sub SetNumericValue(nud As NumericUpDown, text As String)
+        Dim x As Decimal
+        If Decimal.TryParse(text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, x) Then
+            nud.Value = Math.Max(nud.Minimum, Math.Min(nud.Maximum, x))
+        End If
     End Sub
 
     Private Shared Function SafeFileName(s As String) As String
@@ -820,35 +840,10 @@ Public Class Form1
         'collects all quoted strings in order: key, value, key, value ...
         Dim tokens As New List(Of String)
         Dim i As Integer = 0
-        Dim n = text.Length
-        While i < n
+        While i < text.Length
             If text(i) = """"c Then
                 i += 1
-                Dim sb As New StringBuilder
-                While i < n AndAlso text(i) <> """"c
-                    If text(i) = "\"c AndAlso i + 1 < n Then
-                        i += 1
-                        Select Case text(i)
-                            Case "n"c
-                                sb.Append(ControlChars.Lf)
-                            Case "r"c
-                                sb.Append(ControlChars.Cr)
-                            Case "t"c
-                                sb.Append(ControlChars.Tab)
-                            Case "u"c
-                                If i + 4 < n Then
-                                    sb.Append(ChrW(Convert.ToInt32(text.Substring(i + 1, 4), 16)))
-                                    i += 4
-                                End If
-                            Case Else
-                                sb.Append(text(i))
-                        End Select
-                    Else
-                        sb.Append(text(i))
-                    End If
-                    i += 1
-                End While
-                tokens.Add(sb.ToString)
+                tokens.Add(ReadJsonString(text, i))
             End If
             i += 1
         End While
@@ -860,5 +855,38 @@ Public Class Form1
         Return d
     End Function
 
+    'Reads one string body; i starts just after the opening quote and ends on the closing quote
+    Private Shared Function ReadJsonString(text As String, ByRef i As Integer) As String
+        Dim sb As New StringBuilder
+        While i < text.Length AndAlso text(i) <> """"c
+            If text(i) = "\"c AndAlso i + 1 < text.Length Then
+                i += 1
+                AppendEscaped(text, i, sb)
+            Else
+                sb.Append(text(i))
+            End If
+            i += 1
+        End While
+        Return sb.ToString
+    End Function
+
+    'Decodes the escape character at text(i) (the character after the backslash); i ends on its last character
+    Private Shared Sub AppendEscaped(text As String, ByRef i As Integer, sb As StringBuilder)
+        Select Case text(i)
+            Case "n"c
+                sb.Append(ControlChars.Lf)
+            Case "r"c
+                sb.Append(ControlChars.Cr)
+            Case "t"c
+                sb.Append(ControlChars.Tab)
+            Case "u"c
+                If i + 4 < text.Length Then
+                    sb.Append(ChrW(Convert.ToInt32(text.Substring(i + 1, 4), 16)))
+                    i += 4
+                End If
+            Case Else
+                sb.Append(text(i))
+        End Select
+    End Sub
 
 End Class
