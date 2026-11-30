@@ -3258,10 +3258,10 @@ Partial Class Form1
         ' TabPage11
         ' 
         TabPage11.Controls.Add(SplitContainer3)
-        TabPage11.Location = New Point(4, 40)
+        TabPage11.Location = New Point(4, 39)
         TabPage11.Name = "TabPage11"
         TabPage11.Padding = New Padding(3)
-        TabPage11.Size = New Size(1687, 1030)
+        TabPage11.Size = New Size(1687, 1031)
         TabPage11.TabIndex = 10
         TabPage11.Text = "PIEZO chart"
         TabPage11.UseVisualStyleBackColor = True
@@ -3280,7 +3280,7 @@ Partial Class Form1
         ' 
         SplitContainer3.Panel2.Controls.Add(GroupBox27)
         SplitContainer3.Panel2.Controls.Add(Button15)
-        SplitContainer3.Size = New Size(1681, 1024)
+        SplitContainer3.Size = New Size(1681, 1025)
         SplitContainer3.SplitterDistance = 1292
         SplitContainer3.TabIndex = 0
         ' 
@@ -3289,7 +3289,7 @@ Partial Class Form1
         FormsPlot1.Dock = DockStyle.Fill
         FormsPlot1.Location = New Point(0, 0)
         FormsPlot1.Name = "FormsPlot1"
-        FormsPlot1.Size = New Size(1292, 1024)
+        FormsPlot1.Size = New Size(1292, 1025)
         FormsPlot1.TabIndex = 85
         ' 
         ' GroupBox27
@@ -3550,6 +3550,7 @@ Partial Class Form1
         ClientSize = New Size(1695, 1074)
         Controls.Add(TabControl1)
         Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Icon = CType(resources.GetObject("$this.Icon"), Icon)
         Name = "Form1"
         Text = "LC kringen (Tank circuit) 29/11/2026"
         CType(PictureBox1, ComponentModel.ISupportInitialize).EndInit()
