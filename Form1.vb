@@ -216,7 +216,7 @@ Public Class Form1
         Dim fr = NumericUpDown12.Value                  '[Hz]
         Dim Pow = NumericUpDown15.Value                 '[W]
         Dim vac = NumericUpDown16.Value                 '[V]
-        Dim Qfac As Double = 0                          '[-]
+        Dim Qfac As Double                              '[-]
 
         If L > 0 AndAlso C > 0 AndAlso R > 0 Then
             Dim omega = 1 / Math.Sqrt(L * C)            '[rad/s]
@@ -330,15 +330,10 @@ Public Class Form1
 
     ' Magnitude of a series R-L-C branch [ohm]
     Private Shared Function ZSeriesRLC(R As Double, L As Double, C As Double, w As Double) As Double
+        If w <= 0 Then Return Double.NaN
+        If C <= 0 Then Return Double.NaN
         Dim x = w * L - 1 / (w * C)
         Return Math.Sqrt(R * R + x * x)
-    End Function
-
-    ' Magnitude of a parallel R||L||C branch [ohm] (via admittance)
-    Private Shared Function ZParallelRLC(R As Double, L As Double, C As Double, w As Double) As Double
-        Dim b = w * C - 1 / (w * L)                    'susceptance [S]
-        Dim y = Math.Sqrt(1 / (R * R) + b * b)         '|Y| [S]
-        Return 1 / y
     End Function
 
     ' Write to an optional TextBox by name; does nothing if it is not on the form
@@ -359,28 +354,20 @@ Public Class Form1
         Dim nTurns2 = CDbl(NumericUpDown21.Value)         '[-] turns side 2
 
         Dim w = 2 * Math.PI * f1                          '[rad/s]
-
         If w <= 0 Then Return
 
-        ' Side 1
-        If L1 > 0 AndAlso c1 > 0 AndAlso R1 > 0 Then
-            TextBox28.Text = ZSeriesRLC(R1, L1, c1, w).ToString("F1")      '[ohm]
-        End If
+        Dim zs1 = ZSeriesRLC(R1, L1, c1, w)             '[ohm]Primairy Side 
+        Dim zs2 = ZSeriesRLC(R2, L2, c2, w)             '[ohm]Secondary Side 
 
-        ' Side 2
-        If L2 > 0 AndAlso c2 > 0 AndAlso R2 > 0 Then
-            Dim zs2 = ZSeriesRLC(R2, L2, c2, w)
-            Dim zp2 = ZParallelRLC(R2, L2, c2, w)
-            TextBox31.Text = zs2.ToString("F1")                            '[ohm]
+        TextBox28.Text = zs1.ToString("F1")
+        TextBox31.Text = zs2.ToString("F1")
 
-            ' Transformer: impedance of side 2 referred to side 1 = Z2 * (n1/n2)^2
-            If nTurns1 > 0 AndAlso nTurns2 > 0 Then
-                Dim ratio = nTurns1 / nTurns2                              'n1/n2 [-]
-                Dim k = ratio * ratio                                      'impedance ratio [-]
-                SetOptionalText("TextBoxTurnsRatio", ratio.ToString("F3"))
-                SetOptionalText("TextBoxZ2SerieRef", (zs2 * k).ToString("F1"))     '[ohm]
-                SetOptionalText("TextBoxZ2ParallelRef", (zp2 * k).ToString("F1"))  '[ohm]
-            End If
+        ' Transformer: impedance of side 2 referred to side 1 = Z2 * (n1/n2)^2
+        If nTurns1 > 0 AndAlso nTurns2 > 0 Then
+            Dim ratio = nTurns1 / nTurns2                        'n1/n2 [-]
+            Dim k = ratio * ratio                                'impedance ratio [-]
+            TextBoxTurnsRatio.Text = ratio.ToString("F3")
+            TextBoxZ2SerieRef.Text = (zs2 * k).ToString("F1")     '[ohm]
         End If
     End Sub
     Private Sub Button11_Click(sender As Object, e As EventArgs) Handles Button11.Click, NumericUpDown29.ValueChanged, NumericUpDown26.ValueChanged, NumericUpDown25.ValueChanged
@@ -539,9 +526,9 @@ Public Class Form1
         TextBox57.Text = (fr_paral / 1000).ToString("F1")   '[kHz] Parallel leg
 
         'Effect of the drive circuit (optional boxes, filled only if they exist on the form)
-        SetBox("TextBox60", res.Ztotal.Magnitude.ToString("F1"))   '[ohm] drive circuit + transducer
-        SetBox("TextBox61", res.Itot.Magnitude.ToString("F2"))     '[A rms] source current
-        SetBox("TextBox62", res.Vpiezo.Magnitude.ToString("F1"))   '[V rms] across the transducer
+        TextBox60.Text = res.Ztotal.Magnitude.ToString("F1")   '[ohm] drive circuit + transducer
+        TextBox61.Text = res.Itot.Magnitude.ToString("F2")     '[A rms] source current
+        TextBox62.Text = res.Vpiezo.Magnitude.ToString("F1")   '[V rms] across the transducer
 
         '==== ZVS indicator: phase of the total load seen by the source (+ = inductive = current lags voltage) ====
         Dim phaseTot = res.Ztotal.Phase * 180 / Math.PI            '[degree]
@@ -556,11 +543,6 @@ Public Class Form1
             Label96.Text = "Near resonance: ZVS marginal"
             Label96.ForeColor = Color.DarkOrange
         End If
-    End Sub
-
-    Private Sub SetBox(name As String, text As String)
-        Dim found = Me.Controls.Find(name, True)
-        If found.Length > 0 Then found(0).Text = text
     End Sub
     Private Sub Button15_Click(sender As Object, e As EventArgs) Handles Button15.Click
         SweepPiezo()
