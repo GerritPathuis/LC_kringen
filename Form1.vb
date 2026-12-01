@@ -1,5 +1,4 @@
 ﻿Imports System.IO
-Imports System.Linq
 Imports System.Numerics
 Imports System.Text
 
@@ -8,19 +7,19 @@ Public Class Form1
     Private Sub Form1_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         Dim sb As New StringBuilder
         sb.AppendLine("Common @ 22MHz")
-        sb.AppendLine("R= 3.3/4.7 Ohm")
-        sb.AppendLine("C= 220/470 p")
+        sb.AppendLine("R= 3.3/47 Ohm")
+        sb.AppendLine("C= 10/100 pF")
         TextBox27.Text = sb.ToString
 
         sb.Clear()
-        sb.AppendLine("Series C= C1+C2+...+Cx")
-        sb.AppendLine("Parallel 1/C= 1/C1+1/C2+...+1/Cx")
+        sb.AppendLine("Parallel C= C1+C2+...+Cx")
+        sb.AppendLine("Series 1/C= 1/C1+1/C2+...+1/Cx")
         TextBox15.Text = sb.ToString
 
         sb.Clear()
         sb.AppendLine("Z serie, Z parallel")
         sb.AppendLine("One is L and one is C")
-        sb.AppendLine("The paralles sits at Rmax")
+        sb.AppendLine("The parallel sits at Rmax")
         sb.AppendLine("Impedance Piezo Cleaning element is 20-40 ohm at resonance upto 200 when mounted and loaded")
         sb.AppendLine("")
         TextBox44.Text = sb.ToString
@@ -29,7 +28,7 @@ Public Class Form1
         sb.AppendLine("Use 2 caps for DC isolation of the coil")
         sb.AppendLine("If you split it into two capacitors, each capacitor must have twice the capacitance of the single calculated value ")
         sb.AppendLine("")
-        sb.AppendLine("(since capacitors in series halve their total capacitance: \(\frac{1}{C_{total}} = \frac{1}{C_1} + \frac{1}{C_2}\))")
+        sb.AppendLine("(since capacitors in series halve their total capacitance: 1/Ctotal = 1/C1 + 1/C2)")
         sb.AppendLine("")
         TextBox48.Text = sb.ToString
 
@@ -100,6 +99,7 @@ Public Class Form1
         With NumericUpDown35                'Rm
             .DecimalPlaces = 2
             .Minimum = 0.001D
+            .Maximum = 300D
         End With
         Label11.Text = "Ringing Frequency [MHz]"
         Label4.Text = "tr; Voltage rise [ns]"
@@ -161,6 +161,7 @@ Public Class Form1
         sb.AppendLine("   Z2 referred to side 1 = Z2 . (n1/n2)^2")
         sb.AppendLine("")
         sb.AppendLine("Matched when Z1 = Z2 . (n1/n2)^2, so n1/n2 = sqrt(Z1/Z2)")
+        sb.AppendLine("The turns ratio needed to match is shown in the 'Turns ratio n1/n2 to match' box")
         sb.AppendLine("Only the magnitudes are used, the phase is ignored")
         sb.AppendLine("Leakage inductance, magnetizing current and winding losses are not included")
         TextBox29.Text = sb.ToString
@@ -171,10 +172,19 @@ Public Class Form1
         Dim tr = NumericUpDown4.Value / 10 ^ 9      '[ns]->[s]
         Dim f = NumericUpDown1.Value * 10 ^ 6       '[MHz]->[Hz]
 
-        Dim C = I * tr / V
-        Dim R = 1 / (2 * Math.PI * f * C)
+        'Guard against divide by zero (V, I, tr or f = 0 gives Infinity/NaN in the boxes)
+        If V <= 0 OrElse I <= 0 OrElse tr <= 0 OrElse f <= 0 Then
+            TextBox1.Text = ""
+            TextBox2.Text = ""
+            Return
+        End If
 
-        TextBox1.Text = (C * 10 ^ 9).ToString("F2")        '[nF]
+        Dim C = I * tr / V                                 '[F] snubber capacitor: C = I.tr/V
+        'Standard RC snubber method: Cs = 3.Cp (halves the ringing frequency), R = Z0 = sqrt(L/Cp) = 1/(2.pi.f.Cp)
+        Dim Cp = C / 3                                     '[F] parasitic capacitance that causes the ringing
+        Dim R = 1 / (2 * Math.PI * f * Cp)                 '[ohm] = 3/(2.pi.f.Cs)
+
+        TextBox1.Text = (C * 10 ^ 12).ToString("F0")       '[pF]
         TextBox2.Text = R.ToString("F1")                   '[ohm]
         Label6.Text = "1u= 1000n= 1000000p"
     End Sub
@@ -247,7 +257,8 @@ Public Class Form1
             Dim zAct = Math.Sqrt(R ^ 2 + (xlAct - xcAct) ^ 2)   '[ohm]
             Dim phaseAct = Math.Atan((xlAct - xcAct) / R) * 180 / Math.PI '[degree] 
             '====== Power, Current ======
-            Dim iResonant = Pow / vac                      '[A] I = P/Vrms (vac is RMS, e.g. 220 Vac)
+            Dim iResonant As Decimal = 0                   '[A] I = P/Vrms (vac is RMS, e.g. 220 Vac)
+            If vac > 0 Then iResonant = Pow / vac          'Decimal / 0 throws DivideByZeroException
 
             TextBox17.Text = omega.ToString("F0")           '[rad/s]
             TextBox9.Text = f.ToString("F0")                '[Hz]
@@ -335,12 +346,17 @@ Public Class Form1
         NumericUpDown8.Value = 2.2        'uF
         NumericUpDown5.Value = 14.7       'L[uH]->[H]
         NumericUpDown6.Value = 0.5        'R [ohm]
-        NumericUpDown12.Value = 27955     'f [Hz]
+        NumericUpDown12.Value = 27987     'f [Hz] (resonance of 2.2 uF / 14.7 uH)
     End Sub
 
     Private Sub Button10_Click(sender As Object, e As EventArgs) Handles Button10.Click, NumericUpDown20.ValueChanged, NumericUpDown19.ValueChanged, NumericUpDown17.ValueChanged, NumericUpDown18.ValueChanged, NumericUpDown21.ValueChanged, NumericUpDown22.ValueChanged, NumericUpDown23.ValueChanged, NumericUpDown24.ValueChanged, NumericUpDown44.ValueChanged
         ImpedanceMatching()
     End Sub
+
+    'Output box for the turns ratio that matches side 1 to side 2.
+    'Uses a TextBox named TextBoxTurnsMatch if the designer has one; otherwise it is created under TextBoxZ2SerieRef.
+    Private TurnsMatchBox As TextBox
+
 
     ' Magnitude of a series R-L-C branch [ohm]
     Private Shared Function ZSeriesRLC(R As Double, L As Double, C As Double, w As Double) As Double
@@ -349,12 +365,6 @@ Public Class Form1
         Dim x = w * L - 1 / (w * C)
         Return Math.Sqrt(R * R + x * x)
     End Function
-
-    ' Write to an optional TextBox by name; does nothing if it is not on the form
-    Private Sub SetOptionalText(name As String, text As String)
-        Dim found = Me.Controls.Find(name, True)
-        If found.Length > 0 Then found(0).Text = text
-    End Sub
 
     Private Sub ImpedanceMatching()
         Dim c1 = CDbl(NumericUpDown18.Value) / 10 ^ 9     '[nF]->[F]
@@ -376,12 +386,25 @@ Public Class Form1
         TextBox28.Text = zs1.ToString("F1")
         TextBox31.Text = zs2.ToString("F1")
 
+        'Turns ratio that matches the two sides: Z1 = Z2.(n1/n2)^2  ->  n1/n2 = sqrt(Z1/Z2)
+        Dim ww = Math.Sqrt(zs1 / zs2)
+
+        If ww > 0 Then
+            TextBox30.Text = ww.ToString("F3")
+        Else
+            TextBox30.Text = ""
+        End If
+
+
         ' Transformer: impedance of side 2 referred to side 1 = Z2 * (n1/n2)^2
         If nTurns1 > 0 AndAlso nTurns2 > 0 Then
             Dim ratio = nTurns1 / nTurns2                        'n1/n2 [-]
             Dim k = ratio * ratio                                'impedance ratio [-]
             TextBoxTurnsRatio.Text = ratio.ToString("F3")
             TextBoxZ2SerieRef.Text = (zs2 * k).ToString("F1")     '[ohm]
+        Else
+            TextBoxTurnsRatio.Text = ""
+            TextBoxZ2SerieRef.Text = ""
         End If
     End Sub
     Private Sub Button11_Click(sender As Object, e As EventArgs) Handles Button11.Click, NumericUpDown29.ValueChanged, NumericUpDown26.ValueChanged, NumericUpDown25.ValueChanged
@@ -400,17 +423,6 @@ Public Class Form1
         If f > 0 AndAlso R1 > 0 AndAlso R2 > 0 AndAlso R1 <> R2 Then   'equal R: no matching network needed
             Dim R_low As Double = Math.Min(R1, R2)
             Dim R_high As Double = Math.Max(R1, R2)
-
-            'Dim omg = 2 * Math.PI * f                   '[rad/s]
-            'Dim QEL = Math.Sqrt(Rmax / Rmin - 1)
-            'Dim Q = QEL / 2                             'Network
-            ''L-Parallel and C-series
-            'Dim Lp = (Rmax / omg) * QEL * 10 ^ 6        '[uH]
-            'Dim Cs = 1 / (omg * QEL * Rmin) * 10 ^ 6    '[uF]
-            '' C-series and L-Parallel
-            'Dim Cp = QEL / (omg * Rmax) * 10 ^ 6        '[uF]
-            'Dim Ls = (QEL * Rmin) / omg * 10 ^ 6        '[uH]
-
 
             Dim omg = 2 * Math.PI * f                   '[rad/s]
             Dim Q = Math.Sqrt(R_high / R_low - 1)       '[-]
@@ -441,6 +453,7 @@ Public Class Form1
         Dim f = NumericUpDown30.Value * 10 ^ 3        '[Hz]
         Dim L = NumericUpDown28.Value / 10 ^ 6        '[uH]->[H]
 
+        If f <= 0 OrElse L <= 0 Then Return
         Dim c = 1 / (4 * Math.PI ^ 2 * f ^ 2 * L)           '[F]
         TextBox45.Text = (c * 10 ^ 12).ToString("F0")       '[pF] series
         TextBox46.Text = (c * 10 ^ 9).ToString("F1")        '[nF] series
@@ -508,7 +521,7 @@ Public Class Form1
         TextBox56.Text = (fr_series / 1000).ToString("F")   '[kHz] series LCR leg
         TextBox57.Text = (fr_paral / 1000).ToString("F1")   '[kHz] Parallel leg
 
-        'Effect of the drive circuit (optional boxes, filled only if they exist on the form)
+        'Effect of the drive circuit
         TextBox60.Text = res.Ztotal.Magnitude.ToString("F1")   '[ohm] drive circuit + transducer
         TextBox61.Text = res.Itot.Magnitude.ToString("F2")     '[A rms] source current
         TextBox62.Text = res.Vpiezo.Magnitude.ToString("F1")   '[V rms] across the transducer

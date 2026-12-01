@@ -6,11 +6,17 @@
     <StartupObject>Sub Main</StartupObject>
     <UseWindowsForms>true</UseWindowsForms>
     <MyType>WindowsForms</MyType>
-    <ApplicationIcon>LC-kringen.ico</ApplicationIcon>
+    <ApplicationIcon>LC-kringen3.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
-    <Content Include="LC-kringen.ico" />
+    <None Remove="LC-kringen.ico" />
+    <None Remove="LC-kringen2.png" />
+    <None Remove="LC_filter.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="LC-kringen3.ico" />
   </ItemGroup>
 
   <ItemGroup>
