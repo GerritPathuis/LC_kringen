@@ -92,7 +92,7 @@ Public Class Form1
         End With
         '==== PIEZO tab limits (same unit problem) ====
         For Each nud As NumericUpDown In {NumericUpDown33, NumericUpDown36, NumericUpDown34}   'C0, Cm, Lm
-            nud.DecimalPlaces = 3
+            nud.DecimalPlaces = 2
             nud.Maximum = 1000000D
             nud.Minimum = 0.0001D
         Next
@@ -505,6 +505,7 @@ Public Class Form1
         Dim Zc0 = 1 / (w * p.C0)                   '[Ohm] reactance of C0 at freq
         Dim Zc1 = 1 / (w * p.Cm)                   '[Ohm] reactance of Cm at freq
         Dim ZL = w * p.Lm                          '[Ohm] reactance of Lm at freq
+        Dim Quality = ZL / p.Rm                    '[-] Quality factor
         Label79.Text = Zc0.ToString("F0") & " ohm"
         Label80.Text = Zc1.ToString("F0") & " ohm"
         Label81.Text = ZL.ToString("F0") & " ohm"
@@ -515,6 +516,7 @@ Public Class Form1
         Dim fr_series = 1 / (2 * Math.PI * Math.Sqrt(p.Lm * p.Cm))   '[Hz] series resonance fs
         Dim fr_paral = fr_series * Math.Sqrt(1 + p.Cm / p.C0)        '[Hz] parallel resonance fp
 
+        TextBox36.Text = Quality.ToString("F1")   '[-] Quality factor
         TextBox38.Text = res.Zpiezo.Magnitude.ToString("F0")     '[ohm] |Z| transducer at drive frequency
         TextBox51.Text = res.Ppiezo.ToString("F1")      '[W] real power in the transducer
         TextBox55.Text = res.Z1.Magnitude.ToString("F0")        '[ohm] |Z| of motional LCR leg
