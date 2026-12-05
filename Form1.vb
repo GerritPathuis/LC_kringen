@@ -682,11 +682,12 @@ Public Class Form1
     End Function
 
     Private Sub Button14_Click(sender As Object, e As EventArgs) Handles Button14.Click
-        ' Standard values for 28kHz Piezo, 50W
-        NumericUpDown33.Value = 4.87    '4.87nF, C0
-        NumericUpDown36.Value = 715     '715pF, Cm
-        NumericUpDown34.Value = 44.8    '44.8mH, Lm
-        NumericUpDown35.Value = 17.9    '17.9 ohm, Rm
+        ' Standard values for 28.12kHz Piezo, 50W Claude 
+        NumericUpDown33.Value = 4.34    '4.34nF, C0
+        NumericUpDown36.Value = 606     '606pF, Cm
+        NumericUpDown34.Value = 52.8    '52.8mH, Lm
+        NumericUpDown35.Value = 17.5    '17.5 ohm, Rm
+        NumericUpDown27.Value = 209     '209 Vpp
 
         ComboBox1.SelectedIndex = 3 'nF
         ComboBox2.SelectedIndex = 4 'pF
