@@ -34,17 +34,15 @@ Public Class Form1
 
         sb.Clear()
         sb.AppendLine("Measurement on 50W Piezo elements")
-        sb.AppendLine("Resonance= 28.2kHz")
-        sb.AppendLine("Impedance is 30 ohm at resonance")
+        sb.AppendLine("Resonance= 28.14kHz")
+        sb.AppendLine("At resonance Xl=Xc, 17.5 ohm remains")
+        sb.AppendLine("Sinus at 28.14kHz, 86Vpp gives 50W")
         sb.AppendLine("Run near resonance for efficiency")
         sb.AppendLine("Run above resonance for ZVS")
-        sb.AppendLine("Piezo element 4.5 nF and 30 ohm in series")
         sb.AppendLine("Impedance Xc= 1/(2.pi.f.C) and or -jXc ")
         sb.AppendLine("|Z|= sqrt(R^2 + Xc^2)")
         sb.AppendLine("Reactance= Xl-Xc")
-        sb.AppendLine("At resonance Xl=Xc, 30 ohm remains")
-        sb.AppendLine("Smith Chart")
-        sb.AppendLine("At resonance Xl=Xc, 30 ohm remains")
+        sb.AppendLine("See Smith Chart")
         TextBox53.Text = sb.ToString
 
         With ComboBox1
@@ -683,11 +681,12 @@ Public Class Form1
 
     Private Sub Button14_Click(sender As Object, e As EventArgs) Handles Button14.Click
         ' Standard values for 28.12kHz Piezo, 50W Claude 
-        NumericUpDown33.Value = 4.34    '4.34nF, C0
-        NumericUpDown36.Value = 606     '606pF, Cm
-        NumericUpDown34.Value = 52.8    '52.8mH, Lm
-        NumericUpDown35.Value = 17.5    '17.5 ohm, Rm
-        NumericUpDown27.Value = 209     '209 Vpp
+        NumericUpDown33.Value = 4.34        '4.34nF, C0
+        NumericUpDown36.Value = 606         '606pF, Cm
+        NumericUpDown34.Value = 52.8        '52.8mH, Lm
+        NumericUpDown35.Value = 17.5        '17.5 ohm, Rm
+        NumericUpDown27.Value = 86          '86 Vpp
+        NumericUpDown7.Value = 28.14209     '28.14209 kHz
 
         ComboBox1.SelectedIndex = 3 'nF
         ComboBox2.SelectedIndex = 4 'pF

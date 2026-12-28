@@ -232,10 +232,10 @@ Partial Class Form1
         GroupBox21 = New GroupBox()
         GroupBox24 = New GroupBox()
         NumericUpDown40 = New NumericUpDown()
-        NumericUpDown39 = New NumericUpDown()
         NumericUpDown38 = New NumericUpDown()
-        Label85 = New Label()
         Label86 = New Label()
+        NumericUpDown39 = New NumericUpDown()
+        Label85 = New Label()
         Label87 = New Label()
         GroupBox23 = New GroupBox()
         Label95 = New Label()
@@ -258,6 +258,7 @@ Partial Class Form1
         Label74 = New Label()
         GroupBox13 = New GroupBox()
         TextBox36 = New TextBox()
+        Button14 = New Button()
         Label100 = New Label()
         NumericUpDown33 = New NumericUpDown()
         Label48 = New Label()
@@ -276,11 +277,10 @@ Partial Class Form1
         NumericUpDown7 = New NumericUpDown()
         Label49 = New Label()
         SplitContainer2 = New SplitContainer()
-        TextBox53 = New TextBox()
         GroupBox12 = New GroupBox()
         PictureBox10 = New PictureBox()
         Button13 = New Button()
-        Button14 = New Button()
+        TextBox53 = New TextBox()
         TabPage11 = New TabPage()
         SplitContainer3 = New SplitContainer()
         FormsPlot1 = New ScottPlot.WinForms.FormsPlot()
@@ -386,8 +386,8 @@ Partial Class Form1
         GroupBox21.SuspendLayout()
         GroupBox24.SuspendLayout()
         CType(NumericUpDown40, ComponentModel.ISupportInitialize).BeginInit()
-        CType(NumericUpDown39, ComponentModel.ISupportInitialize).BeginInit()
         CType(NumericUpDown38, ComponentModel.ISupportInitialize).BeginInit()
+        CType(NumericUpDown39, ComponentModel.ISupportInitialize).BeginInit()
         GroupBox23.SuspendLayout()
         CType(NumericUpDown27, ComponentModel.ISupportInitialize).BeginInit()
         GroupBox13.SuspendLayout()
@@ -419,9 +419,9 @@ Partial Class Form1
         ' 
         PictureBox1.Dock = DockStyle.Right
         PictureBox1.Image = CType(resources.GetObject("PictureBox1.Image"), Image)
-        PictureBox1.Location = New Point(922, 3)
+        PictureBox1.Location = New Point(930, 3)
         PictureBox1.Name = "PictureBox1"
-        PictureBox1.Size = New Size(754, 1010)
+        PictureBox1.Size = New Size(754, 1027)
         PictureBox1.SizeMode = PictureBoxSizeMode.Zoom
         PictureBox1.TabIndex = 0
         PictureBox1.TabStop = False
@@ -432,7 +432,7 @@ Partial Class Form1
         Label1.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label1.Location = New Point(32, 213)
         Label1.Name = "Label1"
-        Label1.Size = New Size(257, 37)
+        Label1.Size = New Size(188, 28)
         Label1.TabIndex = 1
         Label1.Text = "CS, Capacitance [pF]"
         ' 
@@ -443,7 +443,7 @@ Partial Class Form1
         NumericUpDown2.Location = New Point(381, 83)
         NumericUpDown2.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         NumericUpDown2.Name = "NumericUpDown2"
-        NumericUpDown2.Size = New Size(142, 42)
+        NumericUpDown2.Size = New Size(142, 34)
         NumericUpDown2.TabIndex = 4
         NumericUpDown2.TextAlign = HorizontalAlignment.Center
         NumericUpDown2.Value = New Decimal(New Integer() {8, 0, 0, 0})
@@ -454,7 +454,7 @@ Partial Class Form1
         Label2.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label2.Location = New Point(32, 80)
         Label2.Name = "Label2"
-        Label2.Size = New Size(227, 37)
+        Label2.Size = New Size(166, 28)
         Label2.TabIndex = 3
         Label2.Text = "I; Current Peak [A]"
         ' 
@@ -486,10 +486,10 @@ Partial Class Form1
         TabPage1.Controls.Add(Button1)
         TabPage1.Controls.Add(Label6)
         TabPage1.Controls.Add(PictureBox1)
-        TabPage1.Location = New Point(8, 50)
+        TabPage1.Location = New Point(4, 37)
         TabPage1.Name = "TabPage1"
         TabPage1.Padding = New Padding(3)
-        TabPage1.Size = New Size(1679, 1016)
+        TabPage1.Size = New Size(1687, 1033)
         TabPage1.TabIndex = 0
         TabPage1.Text = "Snubber"
         TabPage1.UseVisualStyleBackColor = True
@@ -539,7 +539,7 @@ Partial Class Form1
         NumericUpDown1.Location = New Point(381, 37)
         NumericUpDown1.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         NumericUpDown1.Name = "NumericUpDown1"
-        NumericUpDown1.Size = New Size(142, 42)
+        NumericUpDown1.Size = New Size(142, 34)
         NumericUpDown1.TabIndex = 16
         NumericUpDown1.TextAlign = HorizontalAlignment.Center
         NumericUpDown1.Value = New Decimal(New Integer() {220, 0, 0, 65536})
@@ -548,7 +548,7 @@ Partial Class Form1
         ' 
         TextBox2.Location = New Point(381, 264)
         TextBox2.Name = "TextBox2"
-        TextBox2.Size = New Size(142, 42)
+        TextBox2.Size = New Size(142, 34)
         TextBox2.TabIndex = 14
         TextBox2.TextAlign = HorizontalAlignment.Center
         ' 
@@ -558,7 +558,7 @@ Partial Class Form1
         Label10.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label10.Location = New Point(32, 257)
         Label10.Name = "Label10"
-        Label10.Size = New Size(263, 37)
+        Label10.Size = New Size(193, 28)
         Label10.TabIndex = 13
         Label10.Text = "RS, Resistance [Ohm]"
         ' 
@@ -568,7 +568,7 @@ Partial Class Form1
         Label11.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label11.Location = New Point(32, 35)
         Label11.Name = "Label11"
-        Label11.Size = New Size(342, 37)
+        Label11.Size = New Size(251, 28)
         Label11.TabIndex = 15
         Label11.Text = "Ringing Frequency [mHz]"
         ' 
@@ -576,7 +576,7 @@ Partial Class Form1
         ' 
         TextBox1.Location = New Point(381, 219)
         TextBox1.Name = "TextBox1"
-        TextBox1.Size = New Size(142, 42)
+        TextBox1.Size = New Size(142, 34)
         TextBox1.TabIndex = 12
         TextBox1.TextAlign = HorizontalAlignment.Center
         ' 
@@ -586,7 +586,7 @@ Partial Class Form1
         Label3.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label3.Location = New Point(32, 124)
         Label3.Name = "Label3"
-        Label3.Size = New Size(179, 37)
+        Label3.Size = New Size(130, 28)
         Label3.TabIndex = 5
         Label3.Text = "V; Ring  [Vpp]"
         ' 
@@ -598,7 +598,7 @@ Partial Class Form1
         NumericUpDown3.Location = New Point(381, 128)
         NumericUpDown3.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         NumericUpDown3.Name = "NumericUpDown3"
-        NumericUpDown3.Size = New Size(142, 42)
+        NumericUpDown3.Size = New Size(142, 34)
         NumericUpDown3.TabIndex = 6
         NumericUpDown3.TextAlign = HorizontalAlignment.Center
         NumericUpDown3.Value = New Decimal(New Integer() {3, 0, 0, 0})
@@ -611,7 +611,7 @@ Partial Class Form1
         NumericUpDown4.Location = New Point(381, 174)
         NumericUpDown4.Minimum = New Decimal(New Integer() {1, 0, 0, 131072})
         NumericUpDown4.Name = "NumericUpDown4"
-        NumericUpDown4.Size = New Size(142, 42)
+        NumericUpDown4.Size = New Size(142, 34)
         NumericUpDown4.TabIndex = 8
         NumericUpDown4.TextAlign = HorizontalAlignment.Center
         NumericUpDown4.Value = New Decimal(New Integer() {5, 0, 0, 65536})
@@ -622,7 +622,7 @@ Partial Class Form1
         Label4.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label4.Location = New Point(32, 168)
         Label4.Name = "Label4"
-        Label4.Size = New Size(236, 37)
+        Label4.Size = New Size(173, 28)
         Label4.TabIndex = 7
         Label4.Text = "tr; Voltage rise [ns]"
         ' 
@@ -642,7 +642,7 @@ Partial Class Form1
         Label6.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label6.Location = New Point(27, 585)
         Label6.Name = "Label6"
-        Label6.Size = New Size(289, 37)
+        Label6.Size = New Size(214, 28)
         Label6.TabIndex = 10
         Label6.Text = " 1 u = 10^3 n= 10^6 p"
         ' 
@@ -659,10 +659,10 @@ Partial Class Form1
         TabPage2.Controls.Add(GroupBox5)
         TabPage2.Controls.Add(Button2)
         TabPage2.Controls.Add(PictureBox2)
-        TabPage2.Location = New Point(8, 46)
+        TabPage2.Location = New Point(4, 34)
         TabPage2.Name = "TabPage2"
         TabPage2.Padding = New Padding(3)
-        TabPage2.Size = New Size(1679, 1020)
+        TabPage2.Size = New Size(1687, 1036)
         TabPage2.TabIndex = 1
         TabPage2.Text = "LC Tank"
         TabPage2.UseVisualStyleBackColor = True
@@ -689,7 +689,7 @@ Partial Class Form1
         TextBox26.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         TextBox26.Location = New Point(198, 172)
         TextBox26.Name = "TextBox26"
-        TextBox26.Size = New Size(142, 42)
+        TextBox26.Size = New Size(142, 34)
         TextBox26.TabIndex = 60
         TextBox26.TextAlign = HorizontalAlignment.Center
         ' 
@@ -699,7 +699,7 @@ Partial Class Form1
         Label40.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label40.Location = New Point(14, 176)
         Label40.Name = "Label40"
-        Label40.Size = New Size(146, 37)
+        Label40.Size = New Size(108, 28)
         Label40.TabIndex = 59
         Label40.Text = "Q factor [-]"
         ' 
@@ -708,7 +708,7 @@ Partial Class Form1
         TextBox25.Font = New Font("Segoe UI", 9.857143F)
         TextBox25.Location = New Point(198, 126)
         TextBox25.Name = "TextBox25"
-        TextBox25.Size = New Size(142, 42)
+        TextBox25.Size = New Size(142, 34)
         TextBox25.TabIndex = 58
         TextBox25.TextAlign = HorizontalAlignment.Center
         ' 
@@ -718,7 +718,7 @@ Partial Class Form1
         Label39.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label39.Location = New Point(14, 131)
         Label39.Name = "Label39"
-        Label39.Size = New Size(167, 37)
+        Label39.Size = New Size(122, 28)
         Label39.TabIndex = 57
         Label39.Text = "Resist. [ohm]"
         ' 
@@ -727,7 +727,7 @@ Partial Class Form1
         TextBox24.Font = New Font("Segoe UI", 9.857143F)
         TextBox24.Location = New Point(198, 80)
         TextBox24.Name = "TextBox24"
-        TextBox24.Size = New Size(142, 42)
+        TextBox24.Size = New Size(142, 34)
         TextBox24.TabIndex = 56
         TextBox24.TextAlign = HorizontalAlignment.Center
         ' 
@@ -737,7 +737,7 @@ Partial Class Form1
         Label38.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label38.Location = New Point(14, 86)
         Label38.Name = "Label38"
-        Label38.Size = New Size(165, 37)
+        Label38.Size = New Size(120, 28)
         Label38.TabIndex = 55
         Label38.Text = "L, Induc [uH]"
         ' 
@@ -746,7 +746,7 @@ Partial Class Form1
         TextBox23.Font = New Font("Segoe UI", 9.857143F)
         TextBox23.Location = New Point(198, 34)
         TextBox23.Name = "TextBox23"
-        TextBox23.Size = New Size(142, 42)
+        TextBox23.Size = New Size(142, 34)
         TextBox23.TabIndex = 54
         TextBox23.TextAlign = HorizontalAlignment.Center
         ' 
@@ -756,7 +756,7 @@ Partial Class Form1
         Label17.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label17.Location = New Point(14, 41)
         Label17.Name = "Label17"
-        Label17.Size = New Size(149, 37)
+        Label17.Size = New Size(107, 28)
         Label17.TabIndex = 53
         Label17.Text = "C, Cap [uC]"
         ' 
@@ -782,7 +782,7 @@ Partial Class Form1
         NumericUpDown16.Maximum = New Decimal(New Integer() {3000, 0, 0, 0})
         NumericUpDown16.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         NumericUpDown16.Name = "NumericUpDown16"
-        NumericUpDown16.Size = New Size(144, 42)
+        NumericUpDown16.Size = New Size(144, 34)
         NumericUpDown16.TabIndex = 54
         NumericUpDown16.TextAlign = HorizontalAlignment.Center
         NumericUpDown16.Value = New Decimal(New Integer() {220, 0, 0, 0})
@@ -793,7 +793,7 @@ Partial Class Form1
         Label36.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label36.Location = New Point(19, 84)
         Label36.Name = "Label36"
-        Label36.Size = New Size(154, 37)
+        Label36.Size = New Size(112, 28)
         Label36.TabIndex = 53
         Label36.Text = "Power [Vac]"
         ' 
@@ -802,7 +802,7 @@ Partial Class Form1
         TextBox19.Font = New Font("Segoe UI", 9.857143F)
         TextBox19.Location = New Point(206, 131)
         TextBox19.Name = "TextBox19"
-        TextBox19.Size = New Size(142, 42)
+        TextBox19.Size = New Size(142, 34)
         TextBox19.TabIndex = 52
         TextBox19.TextAlign = HorizontalAlignment.Center
         ' 
@@ -813,7 +813,7 @@ Partial Class Form1
         NumericUpDown15.Maximum = New Decimal(New Integer() {3000, 0, 0, 0})
         NumericUpDown15.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         NumericUpDown15.Name = "NumericUpDown15"
-        NumericUpDown15.Size = New Size(144, 42)
+        NumericUpDown15.Size = New Size(144, 34)
         NumericUpDown15.TabIndex = 50
         NumericUpDown15.TextAlign = HorizontalAlignment.Center
         NumericUpDown15.Value = New Decimal(New Integer() {60, 0, 0, 0})
@@ -824,7 +824,7 @@ Partial Class Form1
         Label31.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label31.Location = New Point(19, 129)
         Label31.Name = "Label31"
-        Label31.Size = New Size(166, 37)
+        Label31.Size = New Size(122, 28)
         Label31.TabIndex = 51
         Label31.Text = "Resonant [A]"
         ' 
@@ -834,7 +834,7 @@ Partial Class Form1
         Label35.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label35.Location = New Point(19, 39)
         Label35.Name = "Label35"
-        Label35.Size = New Size(138, 37)
+        Label35.Size = New Size(101, 28)
         Label35.TabIndex = 49
         Label35.Text = "Power [W]"
         ' 
@@ -862,7 +862,7 @@ Partial Class Form1
         TextBox18.Font = New Font("Segoe UI", 9.857143F)
         TextBox18.Location = New Point(215, 213)
         TextBox18.Name = "TextBox18"
-        TextBox18.Size = New Size(142, 42)
+        TextBox18.Size = New Size(142, 34)
         TextBox18.TabIndex = 48
         TextBox18.TextAlign = HorizontalAlignment.Center
         ' 
@@ -872,7 +872,7 @@ Partial Class Form1
         Label30.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label30.Location = New Point(18, 210)
         Label30.Name = "Label30"
-        Label30.Size = New Size(192, 37)
+        Label30.Size = New Size(140, 28)
         Label30.TabIndex = 47
         Label30.Text = "Phase [degree]"
         ' 
@@ -881,7 +881,7 @@ Partial Class Form1
         TextBox20.Font = New Font("Segoe UI", 9.857143F)
         TextBox20.Location = New Point(215, 169)
         TextBox20.Name = "TextBox20"
-        TextBox20.Size = New Size(142, 42)
+        TextBox20.Size = New Size(142, 34)
         TextBox20.TabIndex = 46
         TextBox20.TextAlign = HorizontalAlignment.Center
         ' 
@@ -891,7 +891,7 @@ Partial Class Form1
         Label32.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label32.Location = New Point(18, 166)
         Label32.Name = "Label32"
-        Label32.Size = New Size(109, 37)
+        Label32.Size = New Size(80, 28)
         Label32.TabIndex = 45
         Label32.Text = "Z [ohm]"
         ' 
@@ -900,7 +900,7 @@ Partial Class Form1
         TextBox21.Font = New Font("Segoe UI", 9.857143F)
         TextBox21.Location = New Point(215, 125)
         TextBox21.Name = "TextBox21"
-        TextBox21.Size = New Size(142, 42)
+        TextBox21.Size = New Size(142, 34)
         TextBox21.TabIndex = 44
         TextBox21.TextAlign = HorizontalAlignment.Center
         ' 
@@ -910,7 +910,7 @@ Partial Class Form1
         Label33.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label33.Location = New Point(18, 122)
         Label33.Name = "Label33"
-        Label33.Size = New Size(123, 37)
+        Label33.Size = New Size(90, 28)
         Label33.TabIndex = 42
         Label33.Text = "XL [ohm]"
         ' 
@@ -919,7 +919,7 @@ Partial Class Form1
         TextBox22.Font = New Font("Segoe UI", 9.857143F)
         TextBox22.Location = New Point(215, 81)
         TextBox22.Name = "TextBox22"
-        TextBox22.Size = New Size(142, 42)
+        TextBox22.Size = New Size(142, 34)
         TextBox22.TabIndex = 40
         TextBox22.TextAlign = HorizontalAlignment.Center
         ' 
@@ -929,7 +929,7 @@ Partial Class Form1
         Label34.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label34.Location = New Point(18, 78)
         Label34.Name = "Label34"
-        Label34.Size = New Size(122, 37)
+        Label34.Size = New Size(90, 28)
         Label34.TabIndex = 39
         Label34.Text = "Xc [ohm]"
         ' 
@@ -941,7 +941,7 @@ Partial Class Form1
         NumericUpDown12.Maximum = New Decimal(New Integer() {1000000, 0, 0, 0})
         NumericUpDown12.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         NumericUpDown12.Name = "NumericUpDown12"
-        NumericUpDown12.Size = New Size(144, 42)
+        NumericUpDown12.Size = New Size(144, 34)
         NumericUpDown12.TabIndex = 38
         NumericUpDown12.TextAlign = HorizontalAlignment.Center
         NumericUpDown12.Value = New Decimal(New Integer() {28000, 0, 0, 0})
@@ -952,7 +952,7 @@ Partial Class Form1
         Label29.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label29.Location = New Point(19, 39)
         Label29.Name = "Label29"
-        Label29.Size = New Size(129, 37)
+        Label29.Size = New Size(95, 28)
         Label29.TabIndex = 37
         Label29.Text = "Freq. [Hz]"
         ' 
@@ -1037,7 +1037,7 @@ Partial Class Form1
         ComboBox4.FormattingEnabled = True
         ComboBox4.Location = New Point(237, 36)
         ComboBox4.Name = "ComboBox4"
-        ComboBox4.Size = New Size(89, 44)
+        ComboBox4.Size = New Size(89, 36)
         ComboBox4.TabIndex = 62
         ' 
         ' ComboBox3
@@ -1045,7 +1045,7 @@ Partial Class Form1
         ComboBox3.FormattingEnabled = True
         ComboBox3.Location = New Point(237, 84)
         ComboBox3.Name = "ComboBox3"
-        ComboBox3.Size = New Size(89, 44)
+        ComboBox3.Size = New Size(89, 36)
         ComboBox3.TabIndex = 60
         ' 
         ' TextBox17
@@ -1053,7 +1053,7 @@ Partial Class Form1
         TextBox17.Font = New Font("Segoe UI", 9.857143F)
         TextBox17.Location = New Point(348, 169)
         TextBox17.Name = "TextBox17"
-        TextBox17.Size = New Size(142, 42)
+        TextBox17.Size = New Size(142, 34)
         TextBox17.TabIndex = 36
         TextBox17.TextAlign = HorizontalAlignment.Center
         ' 
@@ -1063,7 +1063,7 @@ Partial Class Form1
         Label28.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label28.Location = New Point(18, 174)
         Label28.Name = "Label28"
-        Label28.Size = New Size(188, 37)
+        Label28.Size = New Size(138, 28)
         Label28.TabIndex = 35
         Label28.Text = "Omega [rad/s]"
         ' 
@@ -1072,7 +1072,7 @@ Partial Class Form1
         TextBox14.Font = New Font("Segoe UI", 9.857143F)
         TextBox14.Location = New Point(348, 433)
         TextBox14.Name = "TextBox14"
-        TextBox14.Size = New Size(142, 42)
+        TextBox14.Size = New Size(142, 34)
         TextBox14.TabIndex = 34
         TextBox14.TextAlign = HorizontalAlignment.Center
         ' 
@@ -1081,7 +1081,7 @@ Partial Class Form1
         TextBox16.Font = New Font("Segoe UI Black", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         TextBox16.Location = New Point(348, 257)
         TextBox16.Name = "TextBox16"
-        TextBox16.Size = New Size(142, 42)
+        TextBox16.Size = New Size(142, 34)
         TextBox16.TabIndex = 30
         TextBox16.TextAlign = HorizontalAlignment.Center
         ' 
@@ -1091,7 +1091,7 @@ Partial Class Form1
         Label25.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label25.Location = New Point(18, 432)
         Label25.Name = "Label25"
-        Label25.Size = New Size(192, 37)
+        Label25.Size = New Size(140, 28)
         Label25.TabIndex = 33
         Label25.Text = "Phase [degree]"
         ' 
@@ -1101,7 +1101,7 @@ Partial Class Form1
         Label27.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label27.Location = New Point(18, 256)
         Label27.Name = "Label27"
-        Label27.Size = New Size(211, 37)
+        Label27.Size = New Size(156, 28)
         Label27.TabIndex = 29
         Label27.Text = "Quality factor [-]"
         ' 
@@ -1110,7 +1110,7 @@ Partial Class Form1
         TextBox12.Font = New Font("Segoe UI", 9.857143F)
         TextBox12.Location = New Point(348, 389)
         TextBox12.Name = "TextBox12"
-        TextBox12.Size = New Size(142, 42)
+        TextBox12.Size = New Size(142, 34)
         TextBox12.TabIndex = 32
         TextBox12.TextAlign = HorizontalAlignment.Center
         ' 
@@ -1120,7 +1120,7 @@ Partial Class Form1
         Label24.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label24.Location = New Point(18, 388)
         Label24.Name = "Label24"
-        Label24.Size = New Size(109, 37)
+        Label24.Size = New Size(80, 28)
         Label24.TabIndex = 31
         Label24.Text = "Z [ohm]"
         ' 
@@ -1133,7 +1133,7 @@ Partial Class Form1
         NumericUpDown8.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
         NumericUpDown8.Minimum = New Decimal(New Integer() {1, 0, 0, 65536})
         NumericUpDown8.Name = "NumericUpDown8"
-        NumericUpDown8.Size = New Size(142, 42)
+        NumericUpDown8.Size = New Size(142, 34)
         NumericUpDown8.TabIndex = 28
         NumericUpDown8.TextAlign = HorizontalAlignment.Center
         NumericUpDown8.Value = New Decimal(New Integer() {44, 0, 0, 65536})
@@ -1144,7 +1144,7 @@ Partial Class Form1
         Label26.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label26.Location = New Point(18, 43)
         Label26.Name = "Label26"
-        Label26.Size = New Size(170, 37)
+        Label26.Size = New Size(123, 28)
         Label26.TabIndex = 27
         Label26.Text = "C, Series Cap"
         ' 
@@ -1153,7 +1153,7 @@ Partial Class Form1
         TextBox11.Font = New Font("Segoe UI", 9.857143F)
         TextBox11.Location = New Point(348, 345)
         TextBox11.Name = "TextBox11"
-        TextBox11.Size = New Size(142, 42)
+        TextBox11.Size = New Size(142, 34)
         TextBox11.TabIndex = 30
         TextBox11.TextAlign = HorizontalAlignment.Center
         ' 
@@ -1163,7 +1163,7 @@ Partial Class Form1
         Label23.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label23.Location = New Point(18, 344)
         Label23.Name = "Label23"
-        Label23.Size = New Size(123, 37)
+        Label23.Size = New Size(90, 28)
         Label23.TabIndex = 29
         Label23.Text = "XL [ohm]"
         ' 
@@ -1172,7 +1172,7 @@ Partial Class Form1
         TextBox9.Font = New Font("Segoe UI Black", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         TextBox9.Location = New Point(348, 213)
         TextBox9.Name = "TextBox9"
-        TextBox9.Size = New Size(142, 42)
+        TextBox9.Size = New Size(142, 34)
         TextBox9.TabIndex = 26
         TextBox9.TextAlign = HorizontalAlignment.Center
         ' 
@@ -1181,7 +1181,7 @@ Partial Class Form1
         TextBox10.Font = New Font("Segoe UI", 9.857143F)
         TextBox10.Location = New Point(348, 301)
         TextBox10.Name = "TextBox10"
-        TextBox10.Size = New Size(142, 42)
+        TextBox10.Size = New Size(142, 34)
         TextBox10.TabIndex = 28
         TextBox10.TextAlign = HorizontalAlignment.Center
         ' 
@@ -1191,7 +1191,7 @@ Partial Class Form1
         Label16.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label16.Location = New Point(18, 300)
         Label16.Name = "Label16"
-        Label16.Size = New Size(122, 37)
+        Label16.Size = New Size(90, 28)
         Label16.TabIndex = 27
         Label16.Text = "Xc [ohm]"
         ' 
@@ -1201,7 +1201,7 @@ Partial Class Form1
         Label8.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label8.Location = New Point(18, 212)
         Label8.Name = "Label8"
-        Label8.Size = New Size(301, 37)
+        Label8.Size = New Size(223, 28)
         Label8.TabIndex = 9
         Label8.Text = "f, Resonancy Freq [Hz]"
         ' 
@@ -1214,7 +1214,7 @@ Partial Class Form1
         NumericUpDown6.Maximum = New Decimal(New Integer() {100000, 0, 0, 0})
         NumericUpDown6.Minimum = New Decimal(New Integer() {1, 0, 0, 589824})
         NumericUpDown6.Name = "NumericUpDown6"
-        NumericUpDown6.Size = New Size(142, 42)
+        NumericUpDown6.Size = New Size(142, 34)
         NumericUpDown6.TabIndex = 14
         NumericUpDown6.TextAlign = HorizontalAlignment.Center
         NumericUpDown6.Value = New Decimal(New Integer() {8, 0, 0, 131072})
@@ -1225,7 +1225,7 @@ Partial Class Form1
         Label7.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label7.Location = New Point(18, 131)
         Label7.Name = "Label7"
-        Label7.Size = New Size(314, 37)
+        Label7.Size = New Size(230, 28)
         Label7.TabIndex = 13
         Label7.Text = "R, Serie Resistance [Ohm]"
         ' 
@@ -1238,7 +1238,7 @@ Partial Class Form1
         NumericUpDown5.Maximum = New Decimal(New Integer() {35000, 0, 0, 0})
         NumericUpDown5.Minimum = New Decimal(New Integer() {1, 0, 0, 589824})
         NumericUpDown5.Name = "NumericUpDown5"
-        NumericUpDown5.Size = New Size(142, 42)
+        NumericUpDown5.Size = New Size(142, 34)
         NumericUpDown5.TabIndex = 16
         NumericUpDown5.TextAlign = HorizontalAlignment.Center
         NumericUpDown5.Value = New Decimal(New Integer() {69, 0, 0, 65536})
@@ -1249,7 +1249,7 @@ Partial Class Form1
         Label5.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label5.Location = New Point(18, 87)
         Label5.Name = "Label5"
-        Label5.Size = New Size(172, 37)
+        Label5.Size = New Size(125, 28)
         Label5.TabIndex = 15
         Label5.Text = "L, Inductance"
         ' 
@@ -1267,9 +1267,9 @@ Partial Class Form1
         ' 
         PictureBox2.Dock = DockStyle.Right
         PictureBox2.Image = CType(resources.GetObject("PictureBox2.Image"), Image)
-        PictureBox2.Location = New Point(960, 3)
+        PictureBox2.Location = New Point(968, 3)
         PictureBox2.Name = "PictureBox2"
-        PictureBox2.Size = New Size(716, 1014)
+        PictureBox2.Size = New Size(716, 1030)
         PictureBox2.SizeMode = PictureBoxSizeMode.Zoom
         PictureBox2.TabIndex = 17
         PictureBox2.TabStop = False
@@ -1281,10 +1281,10 @@ Partial Class Form1
         TabPage3.Controls.Add(Label15)
         TabPage3.Controls.Add(Button3)
         TabPage3.Controls.Add(GroupBox2)
-        TabPage3.Location = New Point(8, 46)
+        TabPage3.Location = New Point(4, 34)
         TabPage3.Name = "TabPage3"
         TabPage3.Padding = New Padding(3)
-        TabPage3.Size = New Size(1679, 1020)
+        TabPage3.Size = New Size(1687, 1036)
         TabPage3.TabIndex = 2
         TabPage3.Text = "LC filters"
         TabPage3.UseVisualStyleBackColor = True
@@ -1305,7 +1305,7 @@ Partial Class Form1
         ' 
         TextBox32.Location = New Point(343, 133)
         TextBox32.Name = "TextBox32"
-        TextBox32.Size = New Size(131, 42)
+        TextBox32.Size = New Size(131, 34)
         TextBox32.TabIndex = 27
         TextBox32.TextAlign = HorizontalAlignment.Center
         ' 
@@ -1313,9 +1313,9 @@ Partial Class Form1
         ' 
         PictureBox8.Dock = DockStyle.Right
         PictureBox8.Image = CType(resources.GetObject("PictureBox8.Image"), Image)
-        PictureBox8.Location = New Point(504, 38)
+        PictureBox8.Location = New Point(504, 30)
         PictureBox8.Name = "PictureBox8"
-        PictureBox8.Size = New Size(688, 241)
+        PictureBox8.Size = New Size(688, 249)
         PictureBox8.SizeMode = PictureBoxSizeMode.Zoom
         PictureBox8.TabIndex = 19
         PictureBox8.TabStop = False
@@ -1326,7 +1326,7 @@ Partial Class Form1
         Label47.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label47.Location = New Point(6, 136)
         Label47.Name = "Label47"
-        Label47.Size = New Size(312, 37)
+        Label47.Size = New Size(232, 28)
         Label47.TabIndex = 26
         Label47.Text = "Cut off High Pass [kHz]"
         ' 
@@ -1334,7 +1334,7 @@ Partial Class Form1
         ' 
         TextBox5.Location = New Point(8, 711)
         TextBox5.Name = "TextBox5"
-        TextBox5.Size = New Size(582, 42)
+        TextBox5.Size = New Size(582, 34)
         TextBox5.TabIndex = 28
         ' 
         ' Label15
@@ -1342,7 +1342,7 @@ Partial Class Form1
         Label15.AutoSize = True
         Label15.Location = New Point(42, 651)
         Label15.Name = "Label15"
-        Label15.Size = New Size(111, 37)
+        Label15.Size = New Size(80, 28)
         Label15.TabIndex = 27
         Label15.Text = "Label15"
         ' 
@@ -1376,7 +1376,7 @@ Partial Class Form1
         ' 
         TextBox4.Location = New Point(350, 153)
         TextBox4.Name = "TextBox4"
-        TextBox4.Size = New Size(131, 42)
+        TextBox4.Size = New Size(131, 34)
         TextBox4.TabIndex = 25
         TextBox4.TextAlign = HorizontalAlignment.Center
         ' 
@@ -1390,7 +1390,7 @@ Partial Class Form1
         NumericUpDown9.Maximum = New Decimal(New Integer() {10000, 0, 0, 0})
         NumericUpDown9.Minimum = New Decimal(New Integer() {1, 0, 0, 262144})
         NumericUpDown9.Name = "NumericUpDown9"
-        NumericUpDown9.Size = New Size(131, 42)
+        NumericUpDown9.Size = New Size(131, 34)
         NumericUpDown9.TabIndex = 24
         NumericUpDown9.TextAlign = HorizontalAlignment.Center
         NumericUpDown9.Value = New Decimal(New Integer() {33, 0, 0, 0})
@@ -1401,7 +1401,7 @@ Partial Class Form1
         Label14.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label14.Location = New Point(13, 59)
         Label14.Name = "Label14"
-        Label14.Size = New Size(206, 37)
+        Label14.Size = New Size(151, 28)
         Label14.TabIndex = 21
         Label14.Text = "C Capacitor [uF]"
         ' 
@@ -1411,7 +1411,7 @@ Partial Class Form1
         Label12.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label12.Location = New Point(13, 105)
         Label12.Name = "Label12"
-        Label12.Size = New Size(193, 37)
+        Label12.Size = New Size(142, 28)
         Label12.TabIndex = 23
         Label12.Text = "L Inductor [uH]"
         ' 
@@ -1419,9 +1419,9 @@ Partial Class Form1
         ' 
         PictureBox3.Dock = DockStyle.Right
         PictureBox3.Image = CType(resources.GetObject("PictureBox3.Image"), Image)
-        PictureBox3.Location = New Point(504, 38)
+        PictureBox3.Location = New Point(504, 30)
         PictureBox3.Name = "PictureBox3"
-        PictureBox3.Size = New Size(688, 256)
+        PictureBox3.Size = New Size(688, 264)
         PictureBox3.SizeMode = PictureBoxSizeMode.Zoom
         PictureBox3.TabIndex = 18
         PictureBox3.TabStop = False
@@ -1432,7 +1432,7 @@ Partial Class Form1
         Label13.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label13.Location = New Point(13, 156)
         Label13.Name = "Label13"
-        Label13.Size = New Size(304, 37)
+        Label13.Size = New Size(225, 28)
         Label13.TabIndex = 19
         Label13.Text = "Cut off Low pass [kHz]"
         ' 
@@ -1445,7 +1445,7 @@ Partial Class Form1
         NumericUpDown10.Location = New Point(350, 57)
         NumericUpDown10.Minimum = New Decimal(New Integer() {1, 0, 0, 196608})
         NumericUpDown10.Name = "NumericUpDown10"
-        NumericUpDown10.Size = New Size(131, 42)
+        NumericUpDown10.Size = New Size(131, 34)
         NumericUpDown10.TabIndex = 22
         NumericUpDown10.TextAlign = HorizontalAlignment.Center
         NumericUpDown10.Value = New Decimal(New Integer() {15, 0, 0, 65536})
@@ -1456,10 +1456,10 @@ Partial Class Form1
         TabPage4.Controls.Add(GroupBox4)
         TabPage4.Controls.Add(Button4)
         TabPage4.Controls.Add(GroupBox3)
-        TabPage4.Location = New Point(8, 46)
+        TabPage4.Location = New Point(4, 34)
         TabPage4.Name = "TabPage4"
         TabPage4.Padding = New Padding(3)
-        TabPage4.Size = New Size(1679, 1020)
+        TabPage4.Size = New Size(1687, 1036)
         TabPage4.TabIndex = 3
         TabPage4.Text = "Copper Loss"
         TabPage4.UseVisualStyleBackColor = True
@@ -1468,9 +1468,9 @@ Partial Class Form1
         ' 
         PictureBox4.Dock = DockStyle.Right
         PictureBox4.Image = CType(resources.GetObject("PictureBox4.Image"), Image)
-        PictureBox4.Location = New Point(1136, 3)
+        PictureBox4.Location = New Point(1144, 3)
         PictureBox4.Name = "PictureBox4"
-        PictureBox4.Size = New Size(540, 1014)
+        PictureBox4.Size = New Size(540, 1030)
         PictureBox4.SizeMode = PictureBoxSizeMode.Zoom
         PictureBox4.TabIndex = 28
         PictureBox4.TabStop = False
@@ -1500,7 +1500,7 @@ Partial Class Form1
         Label77.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label77.Location = New Point(12, 184)
         Label77.Name = "Label77"
-        Label77.Size = New Size(209, 37)
+        Label77.Size = New Size(154, 28)
         Label77.TabIndex = 30
         Label77.Text = "Copper temp [c]"
         ' 
@@ -1513,7 +1513,7 @@ Partial Class Form1
         NumericUpDown37.Maximum = New Decimal(New Integer() {200, 0, 0, 0})
         NumericUpDown37.Minimum = New Decimal(New Integer() {1, 0, 0, 131072})
         NumericUpDown37.Name = "NumericUpDown37"
-        NumericUpDown37.Size = New Size(142, 42)
+        NumericUpDown37.Size = New Size(142, 34)
         NumericUpDown37.TabIndex = 31
         NumericUpDown37.TextAlign = HorizontalAlignment.Center
         NumericUpDown37.Value = New Decimal(New Integer() {20, 0, 0, 0})
@@ -1523,7 +1523,7 @@ Partial Class Form1
         TextBox8.Font = New Font("Segoe UI", 9.857143F)
         TextBox8.Location = New Point(351, 99)
         TextBox8.Name = "TextBox8"
-        TextBox8.Size = New Size(142, 42)
+        TextBox8.Size = New Size(142, 34)
         TextBox8.TabIndex = 29
         TextBox8.TextAlign = HorizontalAlignment.Center
         ' 
@@ -1533,7 +1533,7 @@ Partial Class Form1
         Label22.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label22.Location = New Point(13, 101)
         Label22.Name = "Label22"
-        Label22.Size = New Size(155, 37)
+        Label22.Size = New Size(114, 28)
         Label22.TabIndex = 28
         Label22.Text = "Area [mm2]"
         ' 
@@ -1543,7 +1543,7 @@ Partial Class Form1
         Label20.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label20.Location = New Point(13, 140)
         Label20.Name = "Label20"
-        Label20.Size = New Size(145, 37)
+        Label20.Size = New Size(106, 28)
         Label20.TabIndex = 26
         Label20.Text = "Length [m]"
         ' 
@@ -1556,7 +1556,7 @@ Partial Class Form1
         NumericUpDown13.Location = New Point(351, 141)
         NumericUpDown13.Minimum = New Decimal(New Integer() {1, 0, 0, 131072})
         NumericUpDown13.Name = "NumericUpDown13"
-        NumericUpDown13.Size = New Size(142, 42)
+        NumericUpDown13.Size = New Size(142, 34)
         NumericUpDown13.TabIndex = 27
         NumericUpDown13.TextAlign = HorizontalAlignment.Center
         NumericUpDown13.Value = New Decimal(New Integer() {2, 0, 0, 65536})
@@ -1566,7 +1566,7 @@ Partial Class Form1
         TextBox7.Font = New Font("Segoe UI", 9.857143F)
         TextBox7.Location = New Point(351, 249)
         TextBox7.Name = "TextBox7"
-        TextBox7.Size = New Size(142, 42)
+        TextBox7.Size = New Size(142, 34)
         TextBox7.TabIndex = 25
         TextBox7.TextAlign = HorizontalAlignment.Center
         ' 
@@ -1576,7 +1576,7 @@ Partial Class Form1
         Label19.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label19.Location = New Point(13, 59)
         Label19.Name = "Label19"
-        Label19.Size = New Size(195, 37)
+        Label19.Size = New Size(143, 28)
         Label19.TabIndex = 21
         Label19.Text = "Diameter [mm]"
         ' 
@@ -1586,7 +1586,7 @@ Partial Class Form1
         Label21.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label21.Location = New Point(13, 253)
         Label21.Name = "Label21"
-        Label21.Size = New Size(216, 37)
+        Label21.Size = New Size(158, 28)
         Label21.TabIndex = 19
         Label21.Text = "Resistance [ohm]"
         ' 
@@ -1599,7 +1599,7 @@ Partial Class Form1
         NumericUpDown14.Location = New Point(351, 57)
         NumericUpDown14.Minimum = New Decimal(New Integer() {1, 0, 0, 131072})
         NumericUpDown14.Name = "NumericUpDown14"
-        NumericUpDown14.Size = New Size(142, 42)
+        NumericUpDown14.Size = New Size(142, 34)
         NumericUpDown14.TabIndex = 22
         NumericUpDown14.TextAlign = HorizontalAlignment.Center
         NumericUpDown14.Value = New Decimal(New Integer() {34, 0, 0, 131072})
@@ -1633,7 +1633,7 @@ Partial Class Form1
         Label37.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label37.Location = New Point(13, 39)
         Label37.Name = "Label37"
-        Label37.Size = New Size(135, 37)
+        Label37.Size = New Size(99, 28)
         Label37.TabIndex = 27
         Label37.Text = "Current [I]"
         ' 
@@ -1642,7 +1642,7 @@ Partial Class Form1
         TextBox6.Font = New Font("Segoe UI", 9.857143F)
         TextBox6.Location = New Point(351, 81)
         TextBox6.Name = "TextBox6"
-        TextBox6.Size = New Size(142, 42)
+        TextBox6.Size = New Size(142, 34)
         TextBox6.TabIndex = 25
         TextBox6.TextAlign = HorizontalAlignment.Center
         ' 
@@ -1655,7 +1655,7 @@ Partial Class Form1
         NumericUpDown11.Location = New Point(350, 37)
         NumericUpDown11.Minimum = New Decimal(New Integer() {1, 0, 0, 65536})
         NumericUpDown11.Name = "NumericUpDown11"
-        NumericUpDown11.Size = New Size(143, 42)
+        NumericUpDown11.Size = New Size(143, 34)
         NumericUpDown11.TabIndex = 24
         NumericUpDown11.TextAlign = HorizontalAlignment.Center
         NumericUpDown11.Value = New Decimal(New Integer() {5, 0, 0, 0})
@@ -1666,7 +1666,7 @@ Partial Class Form1
         Label18.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label18.Location = New Point(13, 89)
         Label18.Name = "Label18"
-        Label18.Size = New Size(190, 37)
+        Label18.Size = New Size(139, 28)
         Label18.TabIndex = 19
         Label18.Text = "Power loss [W]"
         ' 
@@ -1677,10 +1677,10 @@ Partial Class Form1
         TabPage5.Controls.Add(Button5)
         TabPage5.Controls.Add(GroupBox7)
         TabPage5.Controls.Add(PictureBox5)
-        TabPage5.Location = New Point(8, 46)
+        TabPage5.Location = New Point(4, 34)
         TabPage5.Name = "TabPage5"
         TabPage5.Padding = New Padding(3)
-        TabPage5.Size = New Size(1679, 1020)
+        TabPage5.Size = New Size(1687, 1036)
         TabPage5.TabIndex = 4
         TabPage5.Text = "Capacitors"
         TabPage5.UseVisualStyleBackColor = True
@@ -1708,7 +1708,7 @@ Partial Class Form1
         Label73.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label73.Location = New Point(15, 189)
         Label73.Name = "Label73"
-        Label73.Size = New Size(184, 37)
+        Label73.Size = New Size(133, 28)
         Label73.TabIndex = 49
         Label73.Text = "C parallel [uC]"
         ' 
@@ -1716,7 +1716,7 @@ Partial Class Form1
         ' 
         TextBox54.Location = New Point(348, 189)
         TextBox54.Name = "TextBox54"
-        TextBox54.Size = New Size(131, 42)
+        TextBox54.Size = New Size(131, 34)
         TextBox54.TabIndex = 48
         TextBox54.Text = " "
         TextBox54.TextAlign = HorizontalAlignment.Center
@@ -1729,7 +1729,7 @@ Partial Class Form1
         NumericUpDown31.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
         NumericUpDown31.Minimum = New Decimal(New Integer() {1, 0, 0, 262144})
         NumericUpDown31.Name = "NumericUpDown31"
-        NumericUpDown31.Size = New Size(131, 42)
+        NumericUpDown31.Size = New Size(131, 34)
         NumericUpDown31.TabIndex = 47
         NumericUpDown31.TextAlign = HorizontalAlignment.Center
         NumericUpDown31.Value = New Decimal(New Integer() {30, 0, 0, 0})
@@ -1740,7 +1740,7 @@ Partial Class Form1
         Label76.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label76.Location = New Point(17, 85)
         Label76.Name = "Label76"
-        Label76.Size = New Size(186, 37)
+        Label76.Size = New Size(136, 28)
         Label76.TabIndex = 46
         Label76.Text = "Capacitor [uC]"
         ' 
@@ -1750,7 +1750,7 @@ Partial Class Form1
         Label75.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label75.Location = New Point(17, 145)
         Label75.Name = "Label75"
-        Label75.Size = New Size(162, 37)
+        Label75.Size = New Size(117, 28)
         Label75.TabIndex = 45
         Label75.Text = "C series [uC]"
         ' 
@@ -1758,7 +1758,7 @@ Partial Class Form1
         ' 
         TextBox52.Location = New Point(350, 145)
         TextBox52.Name = "TextBox52"
-        TextBox52.Size = New Size(131, 42)
+        TextBox52.Size = New Size(131, 34)
         TextBox52.TabIndex = 44
         TextBox52.Text = " "
         TextBox52.TextAlign = HorizontalAlignment.Center
@@ -1771,7 +1771,7 @@ Partial Class Form1
         NumericUpDown32.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
         NumericUpDown32.Minimum = New Decimal(New Integer() {1, 0, 0, 262144})
         NumericUpDown32.Name = "NumericUpDown32"
-        NumericUpDown32.Size = New Size(131, 42)
+        NumericUpDown32.Size = New Size(131, 34)
         NumericUpDown32.TabIndex = 37
         NumericUpDown32.TextAlign = HorizontalAlignment.Center
         NumericUpDown32.Value = New Decimal(New Integer() {30, 0, 0, 0})
@@ -1782,7 +1782,7 @@ Partial Class Form1
         Label78.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label78.Location = New Point(19, 41)
         Label78.Name = "Label78"
-        Label78.Size = New Size(186, 37)
+        Label78.Size = New Size(136, 28)
         Label78.TabIndex = 26
         Label78.Text = "Capacitor [uC]"
         ' 
@@ -1818,10 +1818,10 @@ Partial Class Form1
         ' TextBox15
         ' 
         TextBox15.Dock = DockStyle.Fill
-        TextBox15.Location = New Point(3, 38)
+        TextBox15.Location = New Point(3, 30)
         TextBox15.Multiline = True
         TextBox15.Name = "TextBox15"
-        TextBox15.Size = New Size(522, 180)
+        TextBox15.Size = New Size(522, 188)
         TextBox15.TabIndex = 0
         ' 
         ' PictureBox5
@@ -1840,10 +1840,10 @@ Partial Class Form1
         TabPage6.Controls.Add(GroupBox26)
         TabPage6.Controls.Add(Label53)
         TabPage6.Controls.Add(Button10)
-        TabPage6.Location = New Point(8, 46)
+        TabPage6.Location = New Point(4, 34)
         TabPage6.Name = "TabPage6"
         TabPage6.Padding = New Padding(3)
-        TabPage6.Size = New Size(1679, 1020)
+        TabPage6.Size = New Size(1687, 1036)
         TabPage6.TabIndex = 5
         TabPage6.Text = "Impedance Matching"
         TabPage6.UseVisualStyleBackColor = True
@@ -1851,10 +1851,10 @@ Partial Class Form1
         ' TextBox29
         ' 
         TextBox29.Dock = DockStyle.Right
-        TextBox29.Location = New Point(863, 3)
+        TextBox29.Location = New Point(871, 3)
         TextBox29.Multiline = True
         TextBox29.Name = "TextBox29"
-        TextBox29.Size = New Size(813, 1014)
+        TextBox29.Size = New Size(813, 1030)
         TextBox29.TabIndex = 41
         ' 
         ' GroupBox26
@@ -1879,7 +1879,7 @@ Partial Class Form1
         ' 
         TextBox30.Location = New Point(510, 562)
         TextBox30.Name = "TextBox30"
-        TextBox30.Size = New Size(204, 50)
+        TextBox30.Size = New Size(204, 39)
         TextBox30.TabIndex = 41
         TextBox30.TextAlign = HorizontalAlignment.Center
         ' 
@@ -1889,7 +1889,7 @@ Partial Class Form1
         Label46.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label46.Location = New Point(31, 562)
         Label46.Name = "Label46"
-        Label46.Size = New Size(333, 37)
+        Label46.Size = New Size(245, 28)
         Label46.TabIndex = 40
         Label46.Text = "Turns ratio n1/n2 to match"
         Label46.TextAlign = ContentAlignment.TopCenter
@@ -1922,7 +1922,7 @@ Partial Class Form1
         NumericUpDown44.Location = New Point(350, 64)
         NumericUpDown44.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
         NumericUpDown44.Name = "NumericUpDown44"
-        NumericUpDown44.Size = New Size(131, 42)
+        NumericUpDown44.Size = New Size(131, 34)
         NumericUpDown44.TabIndex = 33
         NumericUpDown44.TextAlign = HorizontalAlignment.Center
         NumericUpDown44.Value = New Decimal(New Integer() {28, 0, 0, 0})
@@ -1933,7 +1933,7 @@ Partial Class Form1
         Label99.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label99.Location = New Point(15, 111)
         Label99.Name = "Label99"
-        Label99.Size = New Size(178, 37)
+        Label99.Size = New Size(131, 28)
         Label99.TabIndex = 32
         Label99.Text = "Coil turns [-]"
         ' 
@@ -1943,7 +1943,7 @@ Partial Class Form1
         Label45.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label45.Location = New Point(15, 64)
         Label45.Name = "Label45"
-        Label45.Size = New Size(225, 37)
+        Label45.Size = New Size(165, 28)
         Label45.TabIndex = 28
         Label45.Text = "Frequency [kHz]"
         ' 
@@ -1953,7 +1953,7 @@ Partial Class Form1
         NumericUpDown20.Font = New Font("Segoe UI", 9.857143F)
         NumericUpDown20.Location = New Point(350, 112)
         NumericUpDown20.Name = "NumericUpDown20"
-        NumericUpDown20.Size = New Size(131, 42)
+        NumericUpDown20.Size = New Size(131, 34)
         NumericUpDown20.TabIndex = 29
         NumericUpDown20.TextAlign = HorizontalAlignment.Center
         NumericUpDown20.Value = New Decimal(New Integer() {10, 0, 0, 0})
@@ -1967,7 +1967,7 @@ Partial Class Form1
         NumericUpDown19.Location = New Point(350, 247)
         NumericUpDown19.Maximum = New Decimal(New Integer() {10000, 0, 0, 0})
         NumericUpDown19.Name = "NumericUpDown19"
-        NumericUpDown19.Size = New Size(131, 42)
+        NumericUpDown19.Size = New Size(131, 34)
         NumericUpDown19.TabIndex = 27
         NumericUpDown19.TextAlign = HorizontalAlignment.Center
         NumericUpDown19.Value = New Decimal(New Integer() {2, 0, 0, 0})
@@ -1978,7 +1978,7 @@ Partial Class Form1
         Label44.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label44.Location = New Point(13, 251)
         Label44.Name = "Label44"
-        Label44.Size = New Size(219, 37)
+        Label44.Size = New Size(161, 28)
         Label44.TabIndex = 26
         Label44.Text = "R resistanc [ohm]"
         ' 
@@ -1986,7 +1986,7 @@ Partial Class Form1
         ' 
         TextBox28.Location = New Point(350, 292)
         TextBox28.Name = "TextBox28"
-        TextBox28.Size = New Size(131, 50)
+        TextBox28.Size = New Size(131, 39)
         TextBox28.TabIndex = 25
         TextBox28.TextAlign = HorizontalAlignment.Center
         ' 
@@ -1998,7 +1998,7 @@ Partial Class Form1
         NumericUpDown17.Location = New Point(350, 202)
         NumericUpDown17.Maximum = New Decimal(New Integer() {10000, 0, 0, 0})
         NumericUpDown17.Name = "NumericUpDown17"
-        NumericUpDown17.Size = New Size(131, 42)
+        NumericUpDown17.Size = New Size(131, 34)
         NumericUpDown17.TabIndex = 24
         NumericUpDown17.TextAlign = HorizontalAlignment.Center
         NumericUpDown17.Value = New Decimal(New Integer() {1, 0, 0, 0})
@@ -2009,7 +2009,7 @@ Partial Class Form1
         Label41.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label41.Location = New Point(11, 158)
         Label41.Name = "Label41"
-        Label41.Size = New Size(206, 37)
+        Label41.Size = New Size(151, 28)
         Label41.TabIndex = 21
         Label41.Text = "C Capacitor [nF]"
         ' 
@@ -2019,7 +2019,7 @@ Partial Class Form1
         Label42.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label42.Location = New Point(11, 204)
         Label42.Name = "Label42"
-        Label42.Size = New Size(193, 37)
+        Label42.Size = New Size(142, 28)
         Label42.TabIndex = 23
         Label42.Text = "L Inductor [uH]"
         ' 
@@ -2029,7 +2029,7 @@ Partial Class Form1
         Label43.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label43.Location = New Point(11, 300)
         Label43.Name = "Label43"
-        Label43.Size = New Size(182, 37)
+        Label43.Size = New Size(133, 28)
         Label43.TabIndex = 19
         Label43.Text = "Z series [ohm]"
         ' 
@@ -2042,7 +2042,7 @@ Partial Class Form1
         NumericUpDown18.Location = New Point(350, 157)
         NumericUpDown18.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
         NumericUpDown18.Name = "NumericUpDown18"
-        NumericUpDown18.Size = New Size(131, 42)
+        NumericUpDown18.Size = New Size(131, 34)
         NumericUpDown18.TabIndex = 22
         NumericUpDown18.TextAlign = HorizontalAlignment.Center
         NumericUpDown18.Value = New Decimal(New Integer() {1, 0, 0, 65536})
@@ -2053,7 +2053,7 @@ Partial Class Form1
         Label102.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label102.Location = New Point(35, 505)
         Label102.Name = "Label102"
-        Label102.Size = New Size(315, 37)
+        Label102.Size = New Size(230, 28)
         Label102.TabIndex = 36
         Label102.Text = "Side 2 rel to side 1, series"
         Label102.TextAlign = ContentAlignment.TopCenter
@@ -2062,7 +2062,7 @@ Partial Class Form1
         ' 
         TextBoxZ2SerieRef.Location = New Point(510, 505)
         TextBoxZ2SerieRef.Name = "TextBoxZ2SerieRef"
-        TextBoxZ2SerieRef.Size = New Size(204, 50)
+        TextBoxZ2SerieRef.Size = New Size(204, 39)
         TextBoxZ2SerieRef.TabIndex = 39
         TextBoxZ2SerieRef.TextAlign = HorizontalAlignment.Center
         ' 
@@ -2072,7 +2072,7 @@ Partial Class Form1
         Label101.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label101.Location = New Point(35, 457)
         Label101.Name = "Label101"
-        Label101.Size = New Size(132, 37)
+        Label101.Size = New Size(97, 28)
         Label101.TabIndex = 35
         Label101.Text = "Turn ratio"
         ' 
@@ -2097,7 +2097,7 @@ Partial Class Form1
         NumericUpDown21.Location = New Point(6, 109)
         NumericUpDown21.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
         NumericUpDown21.Name = "NumericUpDown21"
-        NumericUpDown21.Size = New Size(131, 42)
+        NumericUpDown21.Size = New Size(131, 34)
         NumericUpDown21.TabIndex = 29
         NumericUpDown21.TextAlign = HorizontalAlignment.Center
         NumericUpDown21.Value = New Decimal(New Integer() {10, 0, 0, 0})
@@ -2111,7 +2111,7 @@ Partial Class Form1
         NumericUpDown22.Location = New Point(6, 244)
         NumericUpDown22.Maximum = New Decimal(New Integer() {10000, 0, 0, 0})
         NumericUpDown22.Name = "NumericUpDown22"
-        NumericUpDown22.Size = New Size(131, 42)
+        NumericUpDown22.Size = New Size(131, 34)
         NumericUpDown22.TabIndex = 27
         NumericUpDown22.TextAlign = HorizontalAlignment.Center
         NumericUpDown22.Value = New Decimal(New Integer() {18, 0, 0, 0})
@@ -2120,7 +2120,7 @@ Partial Class Form1
         ' 
         TextBox31.Location = New Point(6, 289)
         TextBox31.Name = "TextBox31"
-        TextBox31.Size = New Size(131, 50)
+        TextBox31.Size = New Size(131, 39)
         TextBox31.TabIndex = 25
         TextBox31.TextAlign = HorizontalAlignment.Center
         ' 
@@ -2132,7 +2132,7 @@ Partial Class Form1
         NumericUpDown23.Location = New Point(6, 199)
         NumericUpDown23.Maximum = New Decimal(New Integer() {10000, 0, 0, 0})
         NumericUpDown23.Name = "NumericUpDown23"
-        NumericUpDown23.Size = New Size(131, 42)
+        NumericUpDown23.Size = New Size(131, 34)
         NumericUpDown23.TabIndex = 24
         NumericUpDown23.TextAlign = HorizontalAlignment.Center
         NumericUpDown23.Value = New Decimal(New Integer() {1, 0, 0, 0})
@@ -2146,7 +2146,7 @@ Partial Class Form1
         NumericUpDown24.Location = New Point(6, 154)
         NumericUpDown24.Minimum = New Decimal(New Integer() {1, 0, 0, 524288})
         NumericUpDown24.Name = "NumericUpDown24"
-        NumericUpDown24.Size = New Size(131, 42)
+        NumericUpDown24.Size = New Size(131, 34)
         NumericUpDown24.TabIndex = 22
         NumericUpDown24.TextAlign = HorizontalAlignment.Center
         NumericUpDown24.Value = New Decimal(New Integer() {1, 0, 0, 65536})
@@ -2155,7 +2155,7 @@ Partial Class Form1
         ' 
         TextBoxTurnsRatio.Location = New Point(510, 447)
         TextBoxTurnsRatio.Name = "TextBoxTurnsRatio"
-        TextBoxTurnsRatio.Size = New Size(204, 50)
+        TextBoxTurnsRatio.Size = New Size(204, 39)
         TextBoxTurnsRatio.TabIndex = 38
         TextBoxTurnsRatio.TextAlign = HorizontalAlignment.Center
         ' 
@@ -2165,7 +2165,7 @@ Partial Class Form1
         Label53.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label53.Location = New Point(23, 726)
         Label53.Name = "Label53"
-        Label53.Size = New Size(343, 37)
+        Label53.Size = New Size(253, 28)
         Label53.TabIndex = 33
         Label53.Text = " 1 uH = 1000 nH= 10^6 pH"
         ' 
@@ -2187,10 +2187,10 @@ Partial Class Form1
         TabPage7.Controls.Add(GroupBox15)
         TabPage7.Controls.Add(GroupBox17)
         TabPage7.Controls.Add(Button11)
-        TabPage7.Location = New Point(8, 46)
+        TabPage7.Location = New Point(4, 34)
         TabPage7.Name = "TabPage7"
         TabPage7.Padding = New Padding(3)
-        TabPage7.Size = New Size(1679, 1020)
+        TabPage7.Size = New Size(1687, 1036)
         TabPage7.TabIndex = 6
         TabPage7.Text = "Matching 2"
         TabPage7.UseVisualStyleBackColor = True
@@ -2218,7 +2218,7 @@ Partial Class Form1
         ' 
         TextBox39.Location = New Point(352, 37)
         TextBox39.Name = "TextBox39"
-        TextBox39.Size = New Size(131, 42)
+        TextBox39.Size = New Size(131, 34)
         TextBox39.TabIndex = 37
         TextBox39.TextAlign = HorizontalAlignment.Center
         ' 
@@ -2228,7 +2228,7 @@ Partial Class Form1
         Label58.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label58.Location = New Point(35, 38)
         Label58.Name = "Label58"
-        Label58.Size = New Size(276, 37)
+        Label58.Size = New Size(203, 28)
         Label58.TabIndex = 34
         Label58.Text = "Q (peak indication) [-]"
         ' 
@@ -2259,7 +2259,7 @@ Partial Class Form1
         ' 
         TextBox40.Location = New Point(352, 28)
         TextBox40.Name = "TextBox40"
-        TextBox40.Size = New Size(131, 42)
+        TextBox40.Size = New Size(131, 34)
         TextBox40.TabIndex = 43
         TextBox40.Text = " "
         TextBox40.TextAlign = HorizontalAlignment.Center
@@ -2268,7 +2268,7 @@ Partial Class Form1
         ' 
         TextBox41.Location = New Point(352, 72)
         TextBox41.Name = "TextBox41"
-        TextBox41.Size = New Size(131, 42)
+        TextBox41.Size = New Size(131, 34)
         TextBox41.TabIndex = 41
         TextBox41.Text = " "
         TextBox41.TextAlign = HorizontalAlignment.Center
@@ -2279,7 +2279,7 @@ Partial Class Form1
         Label54.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label54.Location = New Point(30, 75)
         Label54.Name = "Label54"
-        Label54.Size = New Size(158, 37)
+        Label54.Size = New Size(115, 28)
         Label54.TabIndex = 38
         Label54.Text = "C series [uF]"
         ' 
@@ -2289,7 +2289,7 @@ Partial Class Form1
         Label55.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label55.Location = New Point(30, 36)
         Label55.Name = "Label55"
-        Label55.Size = New Size(182, 37)
+        Label55.Size = New Size(132, 28)
         Label55.TabIndex = 36
         Label55.Text = "L parallel [uH]"
         ' 
@@ -2310,7 +2310,7 @@ Partial Class Form1
         ' 
         TextBox43.Location = New Point(352, 74)
         TextBox43.Name = "TextBox43"
-        TextBox43.Size = New Size(131, 42)
+        TextBox43.Size = New Size(131, 34)
         TextBox43.TabIndex = 45
         TextBox43.TextAlign = HorizontalAlignment.Center
         ' 
@@ -2318,7 +2318,7 @@ Partial Class Form1
         ' 
         TextBox42.Location = New Point(352, 30)
         TextBox42.Name = "TextBox42"
-        TextBox42.Size = New Size(131, 42)
+        TextBox42.Size = New Size(131, 34)
         TextBox42.TabIndex = 44
         TextBox42.TextAlign = HorizontalAlignment.Center
         ' 
@@ -2328,7 +2328,7 @@ Partial Class Form1
         Label56.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label56.Location = New Point(19, 89)
         Label56.Name = "Label56"
-        Label56.Size = New Size(160, 37)
+        Label56.Size = New Size(116, 28)
         Label56.TabIndex = 42
         Label56.Text = "L series [uH]"
         ' 
@@ -2338,7 +2338,7 @@ Partial Class Form1
         Label57.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label57.Location = New Point(19, 45)
         Label57.Name = "Label57"
-        Label57.Size = New Size(180, 37)
+        Label57.Size = New Size(131, 28)
         Label57.TabIndex = 40
         Label57.Text = "C parallel [uF]"
         ' 
@@ -2365,7 +2365,7 @@ Partial Class Form1
         ' 
         TextBox49.Location = New Point(352, 180)
         TextBox49.Name = "TextBox49"
-        TextBox49.Size = New Size(131, 42)
+        TextBox49.Size = New Size(131, 34)
         TextBox49.TabIndex = 43
         TextBox49.Text = " "
         TextBox49.TextAlign = HorizontalAlignment.Center
@@ -2374,7 +2374,7 @@ Partial Class Form1
         ' 
         TextBox50.Location = New Point(352, 224)
         TextBox50.Name = "TextBox50"
-        TextBox50.Size = New Size(131, 42)
+        TextBox50.Size = New Size(131, 34)
         TextBox50.TabIndex = 42
         TextBox50.TextAlign = HorizontalAlignment.Center
         ' 
@@ -2387,7 +2387,7 @@ Partial Class Form1
         NumericUpDown29.Location = New Point(352, 129)
         NumericUpDown29.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
         NumericUpDown29.Name = "NumericUpDown29"
-        NumericUpDown29.Size = New Size(131, 42)
+        NumericUpDown29.Size = New Size(131, 34)
         NumericUpDown29.TabIndex = 39
         NumericUpDown29.TextAlign = HorizontalAlignment.Center
         NumericUpDown29.Value = New Decimal(New Integer() {208, 0, 0, 0})
@@ -2398,7 +2398,7 @@ Partial Class Form1
         Label70.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label70.Location = New Point(27, 180)
         Label70.Name = "Label70"
-        Label70.Size = New Size(234, 37)
+        Label70.Size = New Size(172, 28)
         Label70.TabIndex = 40
         Label70.Text = "R maximum [ohm]"
         ' 
@@ -2411,7 +2411,7 @@ Partial Class Form1
         NumericUpDown26.Location = New Point(352, 84)
         NumericUpDown26.Maximum = New Decimal(New Integer() {100000000, 0, 0, 0})
         NumericUpDown26.Name = "NumericUpDown26"
-        NumericUpDown26.Size = New Size(131, 42)
+        NumericUpDown26.Size = New Size(131, 34)
         NumericUpDown26.TabIndex = 38
         NumericUpDown26.TextAlign = HorizontalAlignment.Center
         NumericUpDown26.Value = New Decimal(New Integer() {19, 0, 0, 65536})
@@ -2422,7 +2422,7 @@ Partial Class Form1
         Label71.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label71.Location = New Point(27, 224)
         Label71.Name = "Label71"
-        Label71.Size = New Size(230, 37)
+        Label71.Size = New Size(169, 28)
         Label71.TabIndex = 41
         Label71.Text = "R minimum [ohm]"
         ' 
@@ -2434,7 +2434,7 @@ Partial Class Form1
         NumericUpDown25.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
         NumericUpDown25.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         NumericUpDown25.Name = "NumericUpDown25"
-        NumericUpDown25.Size = New Size(131, 42)
+        NumericUpDown25.Size = New Size(131, 34)
         NumericUpDown25.TabIndex = 37
         NumericUpDown25.TextAlign = HorizontalAlignment.Center
         NumericUpDown25.Value = New Decimal(New Integer() {28, 0, 0, 0})
@@ -2445,7 +2445,7 @@ Partial Class Form1
         Label63.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label63.Location = New Point(19, 129)
         Label63.Name = "Label63"
-        Label63.Size = New Size(213, 37)
+        Label63.Size = New Size(157, 28)
         Label63.TabIndex = 36
         Label63.Text = "R2 (piezo) [ohm]"
         ' 
@@ -2455,7 +2455,7 @@ Partial Class Form1
         Label61.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label61.Location = New Point(15, 39)
         Label61.Name = "Label61"
-        Label61.Size = New Size(225, 37)
+        Label61.Size = New Size(165, 28)
         Label61.TabIndex = 28
         Label61.Text = "Frequency [kHz]"
         ' 
@@ -2465,7 +2465,7 @@ Partial Class Form1
         Label62.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label62.Location = New Point(19, 84)
         Label62.Name = "Label62"
-        Label62.Size = New Size(308, 37)
+        Label62.Size = New Size(227, 28)
         Label62.TabIndex = 26
         Label62.Text = "R1 (power supply) [ohm]"
         ' 
@@ -2486,20 +2486,20 @@ Partial Class Form1
         TabPage8.Controls.Add(PictureBox7)
         TabPage8.Controls.Add(Label66)
         TabPage8.Controls.Add(GroupBox18)
-        TabPage8.Location = New Point(8, 46)
+        TabPage8.Location = New Point(4, 37)
         TabPage8.Name = "TabPage8"
         TabPage8.Padding = New Padding(3)
-        TabPage8.Size = New Size(1679, 1020)
+        TabPage8.Size = New Size(1687, 1033)
         TabPage8.TabIndex = 7
-        TabPage8.Text = "Primary Coil Power"
+        TabPage8.Text = "Piezo Trafo"
         TabPage8.UseVisualStyleBackColor = True
         ' 
         ' TextBox48
         ' 
-        TextBox48.Location = New Point(48, 493)
+        TextBox48.Location = New Point(48, 811)
         TextBox48.Multiline = True
         TextBox48.Name = "TextBox48"
-        TextBox48.Size = New Size(675, 231)
+        TextBox48.Size = New Size(980, 214)
         TextBox48.TabIndex = 44
         ' 
         ' Button12
@@ -2525,14 +2525,14 @@ Partial Class Form1
         GroupBox19.Size = New Size(504, 233)
         GroupBox19.TabIndex = 42
         GroupBox19.TabStop = False
-        GroupBox19.Text = "Series resonant capacitor"
+        GroupBox19.Text = "Series resonant capacitor Cres"
         ' 
         ' Label69
         ' 
         Label69.AutoSize = True
         Label69.Location = New Point(19, 177)
         Label69.Name = "Label69"
-        Label69.Size = New Size(469, 37)
+        Label69.Size = New Size(344, 28)
         Label69.TabIndex = 44
         Label69.Text = "Use 2 caps for DC isolattion of the coil"
         ' 
@@ -2540,7 +2540,7 @@ Partial Class Form1
         ' 
         TextBox47.Location = New Point(352, 124)
         TextBox47.Name = "TextBox47"
-        TextBox47.Size = New Size(131, 42)
+        TextBox47.Size = New Size(131, 34)
         TextBox47.TabIndex = 43
         TextBox47.Text = " "
         TextBox47.TextAlign = HorizontalAlignment.Center
@@ -2551,7 +2551,7 @@ Partial Class Form1
         Label68.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label68.Location = New Point(35, 124)
         Label68.Name = "Label68"
-        Label68.Size = New Size(186, 37)
+        Label68.Size = New Size(136, 28)
         Label68.TabIndex = 42
         Label68.Text = "Capacitor [uC]"
         ' 
@@ -2559,7 +2559,7 @@ Partial Class Form1
         ' 
         TextBox46.Location = New Point(352, 80)
         TextBox46.Name = "TextBox46"
-        TextBox46.Size = New Size(131, 42)
+        TextBox46.Size = New Size(131, 34)
         TextBox46.TabIndex = 41
         TextBox46.Text = " "
         TextBox46.TextAlign = HorizontalAlignment.Center
@@ -2570,7 +2570,7 @@ Partial Class Form1
         Label60.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label60.Location = New Point(35, 82)
         Label60.Name = "Label60"
-        Label60.Size = New Size(186, 37)
+        Label60.Size = New Size(136, 28)
         Label60.TabIndex = 40
         Label60.Text = "Capacitor [nC]"
         ' 
@@ -2578,7 +2578,7 @@ Partial Class Form1
         ' 
         TextBox45.Location = New Point(352, 41)
         TextBox45.Name = "TextBox45"
-        TextBox45.Size = New Size(131, 42)
+        TextBox45.Size = New Size(131, 34)
         TextBox45.TabIndex = 39
         TextBox45.Text = " "
         TextBox45.TextAlign = HorizontalAlignment.Center
@@ -2589,16 +2589,16 @@ Partial Class Form1
         Label67.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label67.Location = New Point(35, 41)
         Label67.Name = "Label67"
-        Label67.Size = New Size(187, 37)
+        Label67.Size = New Size(137, 28)
         Label67.TabIndex = 32
         Label67.Text = "Capacitor [pC]"
         ' 
         ' PictureBox7
         ' 
         PictureBox7.Image = CType(resources.GetObject("PictureBox7.Image"), Image)
-        PictureBox7.Location = New Point(873, 30)
+        PictureBox7.Location = New Point(729, 30)
         PictureBox7.Name = "PictureBox7"
-        PictureBox7.Size = New Size(675, 571)
+        PictureBox7.Size = New Size(950, 494)
         PictureBox7.SizeMode = PictureBoxSizeMode.Zoom
         PictureBox7.TabIndex = 41
         PictureBox7.TabStop = False
@@ -2609,7 +2609,7 @@ Partial Class Form1
         Label66.Font = New Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label66.Location = New Point(48, 30)
         Label66.Name = "Label66"
-        Label66.Size = New Size(503, 45)
+        Label66.Size = New Size(372, 32)
         Label66.TabIndex = 38
         Label66.Text = "Current reduction Primary Coil"
         ' 
@@ -2629,11 +2629,13 @@ Partial Class Form1
         ' NumericUpDown28
         ' 
         NumericUpDown28.BackColor = Color.Yellow
+        NumericUpDown28.DecimalPlaces = 1
         NumericUpDown28.Font = New Font("Segoe UI", 9.857143F)
+        NumericUpDown28.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
         NumericUpDown28.Location = New Point(352, 84)
         NumericUpDown28.Maximum = New Decimal(New Integer() {100000000, 0, 0, 0})
         NumericUpDown28.Name = "NumericUpDown28"
-        NumericUpDown28.Size = New Size(131, 42)
+        NumericUpDown28.Size = New Size(131, 34)
         NumericUpDown28.TabIndex = 38
         NumericUpDown28.TextAlign = HorizontalAlignment.Center
         NumericUpDown28.Value = New Decimal(New Integer() {28, 0, 0, 0})
@@ -2641,12 +2643,14 @@ Partial Class Form1
         ' NumericUpDown30
         ' 
         NumericUpDown30.BackColor = Color.Yellow
+        NumericUpDown30.DecimalPlaces = 1
         NumericUpDown30.Font = New Font("Segoe UI", 9.857143F)
+        NumericUpDown30.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
         NumericUpDown30.Location = New Point(352, 39)
         NumericUpDown30.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
         NumericUpDown30.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         NumericUpDown30.Name = "NumericUpDown30"
-        NumericUpDown30.Size = New Size(131, 42)
+        NumericUpDown30.Size = New Size(131, 34)
         NumericUpDown30.TabIndex = 37
         NumericUpDown30.TextAlign = HorizontalAlignment.Center
         NumericUpDown30.Value = New Decimal(New Integer() {28, 0, 0, 0})
@@ -2657,7 +2661,7 @@ Partial Class Form1
         Label64.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label64.Location = New Point(15, 39)
         Label64.Name = "Label64"
-        Label64.Size = New Size(225, 37)
+        Label64.Size = New Size(165, 28)
         Label64.TabIndex = 28
         Label64.Text = "Frequency [kHz]"
         ' 
@@ -2667,17 +2671,17 @@ Partial Class Form1
         Label65.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Label65.Location = New Point(19, 84)
         Label65.Name = "Label65"
-        Label65.Size = New Size(354, 37)
+        Label65.Size = New Size(181, 28)
         Label65.TabIndex = 26
-        Label65.Text = "Inductance Primary Coil [uH]"
+        Label65.Text = "L_pri trafo Coil [uH]"
         ' 
         ' TabPage9
         ' 
         TabPage9.Controls.Add(SplitContainer1)
-        TabPage9.Location = New Point(8, 50)
+        TabPage9.Location = New Point(4, 37)
         TabPage9.Name = "TabPage9"
         TabPage9.Padding = New Padding(3)
-        TabPage9.Size = New Size(1679, 1016)
+        TabPage9.Size = New Size(1687, 1033)
         TabPage9.TabIndex = 8
         TabPage9.Text = "Piezo BVD model"
         TabPage9.UseVisualStyleBackColor = True
@@ -2695,8 +2699,8 @@ Partial Class Form1
         ' SplitContainer1.Panel2
         ' 
         SplitContainer1.Panel2.Controls.Add(SplitContainer2)
-        SplitContainer1.Size = New Size(1673, 1010)
-        SplitContainer1.SplitterDistance = 691
+        SplitContainer1.Size = New Size(1681, 1027)
+        SplitContainer1.SplitterDistance = 694
         SplitContainer1.TabIndex = 47
         ' 
         ' GroupBox21
@@ -2709,7 +2713,7 @@ Partial Class Form1
         GroupBox21.Dock = DockStyle.Fill
         GroupBox21.Location = New Point(0, 0)
         GroupBox21.Name = "GroupBox21"
-        GroupBox21.Size = New Size(691, 1010)
+        GroupBox21.Size = New Size(694, 1027)
         GroupBox21.TabIndex = 39
         GroupBox21.TabStop = False
         GroupBox21.Text = "PIEZO transducer"
@@ -2717,14 +2721,14 @@ Partial Class Form1
         ' GroupBox24
         ' 
         GroupBox24.Controls.Add(NumericUpDown40)
-        GroupBox24.Controls.Add(NumericUpDown39)
         GroupBox24.Controls.Add(NumericUpDown38)
-        GroupBox24.Controls.Add(Label85)
         GroupBox24.Controls.Add(Label86)
+        GroupBox24.Controls.Add(NumericUpDown39)
+        GroupBox24.Controls.Add(Label85)
         GroupBox24.Controls.Add(Label87)
-        GroupBox24.Location = New Point(3, 406)
+        GroupBox24.Location = New Point(3, 415)
         GroupBox24.Name = "GroupBox24"
-        GroupBox24.Size = New Size(680, 186)
+        GroupBox24.Size = New Size(680, 173)
         GroupBox24.TabIndex = 77
         GroupBox24.TabStop = False
         GroupBox24.Text = "fixed capacitors and the inductor in the drive circuit"
@@ -2735,25 +2739,11 @@ Partial Class Form1
         NumericUpDown40.DecimalPlaces = 2
         NumericUpDown40.Font = New Font("Microsoft Sans Serif", 9.857143F)
         NumericUpDown40.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
-        NumericUpDown40.Location = New Point(380, 130)
-        NumericUpDown40.Minimum = New Decimal(New Integer() {1, 0, 0, 131072})
+        NumericUpDown40.Location = New Point(386, 84)
         NumericUpDown40.Name = "NumericUpDown40"
-        NumericUpDown40.Size = New Size(149, 37)
+        NumericUpDown40.Size = New Size(149, 30)
         NumericUpDown40.TabIndex = 73
         NumericUpDown40.TextAlign = HorizontalAlignment.Center
-        NumericUpDown40.Value = New Decimal(New Integer() {1, 0, 0, 65536})
-        ' 
-        ' NumericUpDown39
-        ' 
-        NumericUpDown39.BackColor = Color.Yellow
-        NumericUpDown39.DecimalPlaces = 2
-        NumericUpDown39.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        NumericUpDown39.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
-        NumericUpDown39.Location = New Point(380, 90)
-        NumericUpDown39.Name = "NumericUpDown39"
-        NumericUpDown39.Size = New Size(149, 37)
-        NumericUpDown39.TabIndex = 72
-        NumericUpDown39.TextAlign = HorizontalAlignment.Center
         ' 
         ' NumericUpDown38
         ' 
@@ -2761,41 +2751,53 @@ Partial Class Form1
         NumericUpDown38.DecimalPlaces = 2
         NumericUpDown38.Font = New Font("Microsoft Sans Serif", 9.857143F)
         NumericUpDown38.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
-        NumericUpDown38.Location = New Point(380, 50)
+        NumericUpDown38.Location = New Point(385, 122)
         NumericUpDown38.Name = "NumericUpDown38"
-        NumericUpDown38.Size = New Size(149, 37)
+        NumericUpDown38.Size = New Size(149, 30)
         NumericUpDown38.TabIndex = 69
         NumericUpDown38.TextAlign = HorizontalAlignment.Center
-        ' 
-        ' Label85
-        ' 
-        Label85.AutoSize = True
-        Label85.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label85.Location = New Point(20, 90)
-        Label85.Name = "Label85"
-        Label85.Size = New Size(279, 31)
-        Label85.TabIndex = 69
-        Label85.Text = "Inductance drive [mH]"
         ' 
         ' Label86
         ' 
         Label86.AutoSize = True
         Label86.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label86.Location = New Point(20, 50)
+        Label86.Location = New Point(25, 122)
         Label86.Name = "Label86"
-        Label86.Size = New Size(242, 31)
+        Label86.Size = New Size(176, 25)
         Label86.TabIndex = 70
         Label86.Text = "Capacity drive [uF]"
+        ' 
+        ' NumericUpDown39
+        ' 
+        NumericUpDown39.BackColor = Color.Yellow
+        NumericUpDown39.DecimalPlaces = 2
+        NumericUpDown39.Font = New Font("Microsoft Sans Serif", 9.857143F)
+        NumericUpDown39.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
+        NumericUpDown39.Location = New Point(386, 46)
+        NumericUpDown39.Name = "NumericUpDown39"
+        NumericUpDown39.Size = New Size(149, 30)
+        NumericUpDown39.TabIndex = 72
+        NumericUpDown39.TextAlign = HorizontalAlignment.Center
+        ' 
+        ' Label85
+        ' 
+        Label85.AutoSize = True
+        Label85.Font = New Font("Microsoft Sans Serif", 9.857143F)
+        Label85.Location = New Point(26, 46)
+        Label85.Name = "Label85"
+        Label85.Size = New Size(119, 25)
+        Label85.TabIndex = 69
+        Label85.Text = "L_trafo [mH]"
         ' 
         ' Label87
         ' 
         Label87.AutoSize = True
         Label87.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label87.Location = New Point(20, 130)
+        Label87.Location = New Point(26, 84)
         Label87.Name = "Label87"
-        Label87.Size = New Size(291, 31)
+        Label87.Size = New Size(137, 25)
         Label87.TabIndex = 71
-        Label87.Text = "Resistance drive [ohm]"
+        Label87.Text = "R_Trafo [ohm]"
         ' 
         ' GroupBox23
         ' 
@@ -2817,7 +2819,7 @@ Partial Class Form1
         GroupBox23.Controls.Add(Label93)
         GroupBox23.Controls.Add(Label82)
         GroupBox23.Controls.Add(Label74)
-        GroupBox23.Location = New Point(9, 606)
+        GroupBox23.Location = New Point(9, 602)
         GroupBox23.Name = "GroupBox23"
         GroupBox23.Size = New Size(674, 412)
         GroupBox23.TabIndex = 76
@@ -2828,18 +2830,18 @@ Partial Class Form1
         ' 
         Label95.AutoSize = True
         Label95.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label95.Location = New Point(14, 365)
+        Label95.Location = New Point(20, 229)
         Label95.Name = "Label95"
-        Label95.Size = New Size(266, 31)
+        Label95.Size = New Size(195, 25)
         Label95.TabIndex = 83
         Label95.Text = "V transduces [V rms]"
         ' 
         ' TextBox62
         ' 
         TextBox62.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        TextBox62.Location = New Point(383, 355)
+        TextBox62.Location = New Point(383, 235)
         TextBox62.Name = "TextBox62"
-        TextBox62.Size = New Size(153, 37)
+        TextBox62.Size = New Size(153, 30)
         TextBox62.TabIndex = 82
         TextBox62.Text = " "
         TextBox62.TextAlign = HorizontalAlignment.Center
@@ -2849,7 +2851,7 @@ Partial Class Form1
         TextBox55.Font = New Font("Microsoft Sans Serif", 9.857143F)
         TextBox55.Location = New Point(383, 37)
         TextBox55.Name = "TextBox55"
-        TextBox55.Size = New Size(149, 37)
+        TextBox55.Size = New Size(149, 30)
         TextBox55.TabIndex = 70
         TextBox55.Text = " "
         TextBox55.TextAlign = HorizontalAlignment.Center
@@ -2858,18 +2860,18 @@ Partial Class Form1
         ' 
         Label72.AutoSize = True
         Label72.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label72.Location = New Point(14, 74)
+        Label72.Location = New Point(20, 73)
         Label72.Name = "Label72"
-        Label72.Size = New Size(265, 31)
+        Label72.Size = New Size(194, 25)
         Label72.TabIndex = 26
         Label72.Text = "Z, Transducer [Ohm]"
         ' 
         ' TextBox61
         ' 
         TextBox61.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        TextBox61.Location = New Point(383, 315)
+        TextBox61.Location = New Point(383, 352)
         TextBox61.Name = "TextBox61"
-        TextBox61.Size = New Size(153, 37)
+        TextBox61.Size = New Size(153, 30)
         TextBox61.TabIndex = 80
         TextBox61.Text = " "
         TextBox61.TextAlign = HorizontalAlignment.Center
@@ -2877,9 +2879,9 @@ Partial Class Form1
         ' TextBox57
         ' 
         TextBox57.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        TextBox57.Location = New Point(383, 154)
+        TextBox57.Location = New Point(383, 157)
         TextBox57.Name = "TextBox57"
-        TextBox57.Size = New Size(149, 37)
+        TextBox57.Size = New Size(149, 30)
         TextBox57.TabIndex = 74
         TextBox57.Text = " "
         TextBox57.TextAlign = HorizontalAlignment.Center
@@ -2888,12 +2890,11 @@ Partial Class Form1
         ' 
         NumericUpDown27.BackColor = Color.Yellow
         NumericUpDown27.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        NumericUpDown27.Increment = New Decimal(New Integer() {10, 0, 0, 0})
-        NumericUpDown27.Location = New Point(383, 195)
+        NumericUpDown27.Location = New Point(383, 196)
         NumericUpDown27.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
         NumericUpDown27.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         NumericUpDown27.Name = "NumericUpDown27"
-        NumericUpDown27.Size = New Size(153, 37)
+        NumericUpDown27.Size = New Size(153, 30)
         NumericUpDown27.TabIndex = 37
         NumericUpDown27.TextAlign = HorizontalAlignment.Center
         NumericUpDown27.Value = New Decimal(New Integer() {300, 0, 0, 0})
@@ -2901,9 +2902,9 @@ Partial Class Form1
         ' TextBox51
         ' 
         TextBox51.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        TextBox51.Location = New Point(383, 235)
+        TextBox51.Location = New Point(383, 274)
         TextBox51.Name = "TextBox51"
-        TextBox51.Size = New Size(153, 37)
+        TextBox51.Size = New Size(153, 30)
         TextBox51.TabIndex = 44
         TextBox51.Text = " "
         TextBox51.TextAlign = HorizontalAlignment.Center
@@ -2911,9 +2912,9 @@ Partial Class Form1
         ' TextBox38
         ' 
         TextBox38.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        TextBox38.Location = New Point(383, 74)
+        TextBox38.Location = New Point(383, 76)
         TextBox38.Name = "TextBox38"
-        TextBox38.Size = New Size(149, 37)
+        TextBox38.Size = New Size(149, 30)
         TextBox38.TabIndex = 42
         TextBox38.Text = " "
         TextBox38.TextAlign = HorizontalAlignment.Center
@@ -2921,9 +2922,9 @@ Partial Class Form1
         ' TextBox60
         ' 
         TextBox60.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        TextBox60.Location = New Point(383, 275)
+        TextBox60.Location = New Point(383, 313)
         TextBox60.Name = "TextBox60"
-        TextBox60.Size = New Size(153, 37)
+        TextBox60.Size = New Size(153, 30)
         TextBox60.TabIndex = 78
         TextBox60.Text = " "
         TextBox60.TextAlign = HorizontalAlignment.Center
@@ -2932,9 +2933,9 @@ Partial Class Form1
         ' 
         Label94.AutoSize = True
         Label94.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label94.Location = New Point(14, 325)
+        Label94.Location = New Point(20, 346)
         Label94.Name = "Label94"
-        Label94.Size = New Size(285, 31)
+        Label94.Size = New Size(208, 25)
         Label94.TabIndex = 81
         Label94.Text = "Source current [A rms]"
         ' 
@@ -2942,9 +2943,9 @@ Partial Class Form1
         ' 
         Label83.AutoSize = True
         Label83.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label83.Location = New Point(14, 152)
+        Label83.Location = New Point(20, 151)
         Label83.Name = "Label83"
-        Label83.Size = New Size(349, 31)
+        Label83.Size = New Size(251, 25)
         Label83.TabIndex = 73
         Label83.Text = "Nat frequency parallel [kHz]"
         ' 
@@ -2952,9 +2953,9 @@ Partial Class Form1
         ' 
         Label59.AutoSize = True
         Label59.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label59.Location = New Point(14, 200)
+        Label59.Location = New Point(20, 190)
         Label59.Name = "Label59"
-        Label59.Size = New Size(272, 31)
+        Label59.Size = New Size(201, 25)
         Label59.TabIndex = 28
         Label59.Text = "Peak-Peak Volt [Vpp]"
         ' 
@@ -2962,18 +2963,18 @@ Partial Class Form1
         ' 
         Label9.AutoSize = True
         Label9.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label9.Location = New Point(15, 34)
+        Label9.Location = New Point(20, 34)
         Label9.Name = "Label9"
-        Label9.Size = New Size(295, 31)
+        Label9.Size = New Size(216, 25)
         Label9.TabIndex = 69
         Label9.Text = "Z,  L1-C1-R1 leg [Ohm]"
         ' 
         ' TextBox56
         ' 
         TextBox56.Font = New Font("Microsoft Sans Serif", 11.1428576F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        TextBox56.Location = New Point(383, 114)
+        TextBox56.Location = New Point(383, 115)
         TextBox56.Name = "TextBox56"
-        TextBox56.Size = New Size(149, 41)
+        TextBox56.Size = New Size(149, 33)
         TextBox56.TabIndex = 72
         TextBox56.Text = " "
         TextBox56.TextAlign = HorizontalAlignment.Center
@@ -2982,9 +2983,9 @@ Partial Class Form1
         ' 
         Label93.AutoSize = True
         Label93.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label93.Location = New Point(14, 285)
+        Label93.Location = New Point(20, 307)
         Label93.Name = "Label93"
-        Label93.Size = New Size(278, 31)
+        Label93.Size = New Size(202, 25)
         Label93.TabIndex = 79
         Label93.Text = "Z drive + transd [ohm]"
         ' 
@@ -2992,9 +2993,9 @@ Partial Class Form1
         ' 
         Label82.AutoSize = True
         Label82.Font = New Font("Microsoft Sans Serif", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label82.Location = New Point(14, 112)
+        Label82.Location = New Point(20, 112)
         Label82.Name = "Label82"
-        Label82.Size = New Size(361, 31)
+        Label82.Size = New Size(267, 25)
         Label82.TabIndex = 71
         Label82.Text = "Nat frequency series [kHz]"
         ' 
@@ -3002,15 +3003,16 @@ Partial Class Form1
         ' 
         Label74.AutoSize = True
         Label74.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        Label74.Location = New Point(14, 245)
+        Label74.Location = New Point(20, 268)
         Label74.Name = "Label74"
-        Label74.Size = New Size(331, 31)
+        Label74.Size = New Size(241, 25)
         Label74.TabIndex = 45
         Label74.Text = "Power consumption [VAR]"
         ' 
         ' GroupBox13
         ' 
         GroupBox13.Controls.Add(TextBox36)
+        GroupBox13.Controls.Add(Button14)
         GroupBox13.Controls.Add(Label100)
         GroupBox13.Controls.Add(NumericUpDown33)
         GroupBox13.Controls.Add(Label48)
@@ -3026,9 +3028,9 @@ Partial Class Form1
         GroupBox13.Controls.Add(Label79)
         GroupBox13.Controls.Add(NumericUpDown35)
         GroupBox13.Controls.Add(ComboBox2)
-        GroupBox13.Location = New Point(6, 97)
+        GroupBox13.Location = New Point(6, 80)
         GroupBox13.Name = "GroupBox13"
-        GroupBox13.Size = New Size(683, 253)
+        GroupBox13.Size = New Size(677, 329)
         GroupBox13.TabIndex = 75
         GroupBox13.TabStop = False
         GroupBox13.Text = "Piezo transducer"
@@ -3038,10 +3040,20 @@ Partial Class Form1
         TextBox36.Font = New Font("Microsoft Sans Serif", 9.857143F)
         TextBox36.Location = New Point(383, 194)
         TextBox36.Name = "TextBox36"
-        TextBox36.Size = New Size(149, 37)
+        TextBox36.Size = New Size(149, 30)
         TextBox36.TabIndex = 84
         TextBox36.Text = " "
         TextBox36.TextAlign = HorizontalAlignment.Center
+        ' 
+        ' Button14
+        ' 
+        Button14.BackColor = Color.YellowGreen
+        Button14.Location = New Point(23, 240)
+        Button14.Name = "Button14"
+        Button14.Size = New Size(194, 83)
+        Button14.TabIndex = 45
+        Button14.Text = "Standard PIEZO 28.14 kHz 50W"
+        Button14.UseVisualStyleBackColor = False
         ' 
         ' Label100
         ' 
@@ -3049,7 +3061,7 @@ Partial Class Form1
         Label100.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label100.Location = New Point(27, 199)
         Label100.Name = "Label100"
-        Label100.Size = New Size(229, 31)
+        Label100.Size = New Size(166, 25)
         Label100.TabIndex = 69
         Label100.Text = "Q quality factor [-]"
         ' 
@@ -3062,7 +3074,7 @@ Partial Class Form1
         NumericUpDown33.Location = New Point(383, 35)
         NumericUpDown33.Minimum = New Decimal(New Integer() {1, 0, 0, 131072})
         NumericUpDown33.Name = "NumericUpDown33"
-        NumericUpDown33.Size = New Size(149, 37)
+        NumericUpDown33.Size = New Size(149, 30)
         NumericUpDown33.TabIndex = 60
         NumericUpDown33.TextAlign = HorizontalAlignment.Center
         NumericUpDown33.Value = New Decimal(New Integer() {487, 0, 0, 131072})
@@ -3073,7 +3085,7 @@ Partial Class Form1
         Label48.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label48.Location = New Point(23, 117)
         Label48.Name = "Label48"
-        Label48.Size = New Size(185, 31)
+        Label48.Size = New Size(134, 25)
         Label48.TabIndex = 48
         Label48.Text = "Lm, Piezo ind."
         ' 
@@ -3086,7 +3098,7 @@ Partial Class Form1
         NumericUpDown34.Location = New Point(383, 115)
         NumericUpDown34.Minimum = New Decimal(New Integer() {1, 0, 0, 65536})
         NumericUpDown34.Name = "NumericUpDown34"
-        NumericUpDown34.Size = New Size(149, 37)
+        NumericUpDown34.Size = New Size(149, 30)
         NumericUpDown34.TabIndex = 49
         NumericUpDown34.TextAlign = HorizontalAlignment.Center
         NumericUpDown34.Value = New Decimal(New Integer() {30, 0, 0, 0})
@@ -3097,7 +3109,7 @@ Partial Class Form1
         Label51.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label51.Location = New Point(23, 77)
         Label51.Name = "Label51"
-        Label51.Size = New Size(196, 31)
+        Label51.Size = New Size(144, 25)
         Label51.TabIndex = 54
         Label51.Text = "Cm, Piezo Cap"
         ' 
@@ -3111,7 +3123,7 @@ Partial Class Form1
         NumericUpDown36.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
         NumericUpDown36.Minimum = New Decimal(New Integer() {1, 0, 0, 65536})
         NumericUpDown36.Name = "NumericUpDown36"
-        NumericUpDown36.Size = New Size(149, 37)
+        NumericUpDown36.Size = New Size(149, 30)
         NumericUpDown36.TabIndex = 55
         NumericUpDown36.TextAlign = HorizontalAlignment.Center
         NumericUpDown36.Value = New Decimal(New Integer() {715, 0, 0, 0})
@@ -3122,7 +3134,7 @@ Partial Class Form1
         ComboBox1.FormattingEnabled = True
         ComboBox1.Location = New Point(305, 35)
         ComboBox1.Name = "ComboBox1"
-        ComboBox1.Size = New Size(72, 38)
+        ComboBox1.Size = New Size(72, 29)
         ComboBox1.TabIndex = 58
         ' 
         ' Label50
@@ -3131,7 +3143,7 @@ Partial Class Form1
         Label50.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label50.Location = New Point(23, 37)
         Label50.Name = "Label50"
-        Label50.Size = New Size(133, 31)
+        Label50.Size = New Size(97, 25)
         Label50.TabIndex = 59
         Label50.Text = "C0, Static"
         ' 
@@ -3141,7 +3153,7 @@ Partial Class Form1
         Label81.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label81.Location = New Point(554, 119)
         Label81.Name = "Label81"
-        Label81.Size = New Size(72, 31)
+        Label81.Size = New Size(55, 25)
         Label81.TabIndex = 68
         Label81.Text = "Ohm"
         ' 
@@ -3151,7 +3163,7 @@ Partial Class Form1
         ComboBox5.FormattingEnabled = True
         ComboBox5.Location = New Point(305, 114)
         ComboBox5.Name = "ComboBox5"
-        ComboBox5.Size = New Size(72, 38)
+        ComboBox5.Size = New Size(72, 29)
         ComboBox5.TabIndex = 62
         ' 
         ' Label80
@@ -3160,7 +3172,7 @@ Partial Class Form1
         Label80.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label80.Location = New Point(554, 79)
         Label80.Name = "Label80"
-        Label80.Size = New Size(72, 31)
+        Label80.Size = New Size(55, 25)
         Label80.TabIndex = 67
         Label80.Text = "Ohm"
         ' 
@@ -3170,7 +3182,7 @@ Partial Class Form1
         Label52.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label52.Location = New Point(23, 157)
         Label52.Name = "Label52"
-        Label52.Size = New Size(279, 31)
+        Label52.Size = New Size(201, 25)
         Label52.TabIndex = 63
         Label52.Text = "Rm, Piezo resis [ohm]"
         ' 
@@ -3180,7 +3192,7 @@ Partial Class Form1
         Label79.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label79.Location = New Point(554, 39)
         Label79.Name = "Label79"
-        Label79.Size = New Size(72, 31)
+        Label79.Size = New Size(55, 25)
         Label79.TabIndex = 66
         Label79.Text = "Ohm"
         ' 
@@ -3194,7 +3206,7 @@ Partial Class Form1
         NumericUpDown35.Maximum = New Decimal(New Integer() {300, 0, 0, 0})
         NumericUpDown35.Minimum = New Decimal(New Integer() {1, 0, 0, 65536})
         NumericUpDown35.Name = "NumericUpDown35"
-        NumericUpDown35.Size = New Size(149, 37)
+        NumericUpDown35.Size = New Size(149, 30)
         NumericUpDown35.TabIndex = 64
         NumericUpDown35.TextAlign = HorizontalAlignment.Center
         NumericUpDown35.Value = New Decimal(New Integer() {179, 0, 0, 65536})
@@ -3205,20 +3217,20 @@ Partial Class Form1
         ComboBox2.FormattingEnabled = True
         ComboBox2.Location = New Point(305, 75)
         ComboBox2.Name = "ComboBox2"
-        ComboBox2.Size = New Size(72, 38)
+        ComboBox2.Size = New Size(72, 29)
         ComboBox2.TabIndex = 65
         ' 
         ' NumericUpDown7
         ' 
         NumericUpDown7.BackColor = Color.Yellow
-        NumericUpDown7.DecimalPlaces = 1
+        NumericUpDown7.DecimalPlaces = 2
         NumericUpDown7.Font = New Font("Microsoft Sans Serif", 9.857143F)
-        NumericUpDown7.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
+        NumericUpDown7.Increment = New Decimal(New Integer() {1, 0, 0, 131072})
         NumericUpDown7.Location = New Point(389, 44)
         NumericUpDown7.Maximum = New Decimal(New Integer() {50, 0, 0, 0})
         NumericUpDown7.Minimum = New Decimal(New Integer() {10, 0, 0, 0})
         NumericUpDown7.Name = "NumericUpDown7"
-        NumericUpDown7.Size = New Size(149, 37)
+        NumericUpDown7.Size = New Size(149, 30)
         NumericUpDown7.TabIndex = 51
         NumericUpDown7.TextAlign = HorizontalAlignment.Center
         NumericUpDown7.Value = New Decimal(New Integer() {282, 0, 0, 65536})
@@ -3229,7 +3241,7 @@ Partial Class Form1
         Label49.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label49.Location = New Point(17, 46)
         Label49.Name = "Label49"
-        Label49.Size = New Size(374, 31)
+        Label49.Size = New Size(272, 25)
         Label49.TabIndex = 50
         Label49.Text = "Frequency Power Supply [Hz]"
         ' 
@@ -3242,25 +3254,15 @@ Partial Class Form1
         ' 
         ' SplitContainer2.Panel1
         ' 
-        SplitContainer2.Panel1.Controls.Add(TextBox53)
         SplitContainer2.Panel1.Controls.Add(GroupBox12)
+        SplitContainer2.Panel1.Controls.Add(Button13)
         ' 
         ' SplitContainer2.Panel2
         ' 
-        SplitContainer2.Panel2.Controls.Add(Button13)
-        SplitContainer2.Panel2.Controls.Add(Button14)
-        SplitContainer2.Size = New Size(978, 1010)
-        SplitContainer2.SplitterDistance = 368
+        SplitContainer2.Panel2.Controls.Add(TextBox53)
+        SplitContainer2.Size = New Size(983, 1027)
+        SplitContainer2.SplitterDistance = 374
         SplitContainer2.TabIndex = 47
-        ' 
-        ' TextBox53
-        ' 
-        TextBox53.Dock = DockStyle.Right
-        TextBox53.Location = New Point(400, 0)
-        TextBox53.Multiline = True
-        TextBox53.Name = "TextBox53"
-        TextBox53.Size = New Size(578, 368)
-        TextBox53.TabIndex = 42
         ' 
         ' GroupBox12
         ' 
@@ -3268,7 +3270,7 @@ Partial Class Form1
         GroupBox12.Dock = DockStyle.Left
         GroupBox12.Location = New Point(0, 0)
         GroupBox12.Name = "GroupBox12"
-        GroupBox12.Size = New Size(399, 368)
+        GroupBox12.Size = New Size(399, 374)
         GroupBox12.TabIndex = 44
         GroupBox12.TabStop = False
         GroupBox12.Text = "Piezo transducer BvD model"
@@ -3277,16 +3279,16 @@ Partial Class Form1
         ' 
         PictureBox10.Dock = DockStyle.Fill
         PictureBox10.Image = CType(resources.GetObject("PictureBox10.Image"), Image)
-        PictureBox10.Location = New Point(3, 38)
+        PictureBox10.Location = New Point(3, 30)
         PictureBox10.Name = "PictureBox10"
-        PictureBox10.Size = New Size(393, 327)
+        PictureBox10.Size = New Size(393, 341)
         PictureBox10.SizeMode = PictureBoxSizeMode.Zoom
         PictureBox10.TabIndex = 43
         PictureBox10.TabStop = False
         ' 
         ' Button13
         ' 
-        Button13.Location = New Point(751, 46)
+        Button13.Location = New Point(740, 194)
         Button13.Name = "Button13"
         Button13.Size = New Size(132, 58)
         Button13.TabIndex = 41
@@ -3294,23 +3296,22 @@ Partial Class Form1
         Button13.UseVisualStyleBackColor = True
         Button13.Visible = False
         ' 
-        ' Button14
+        ' TextBox53
         ' 
-        Button14.BackColor = Color.YellowGreen
-        Button14.Location = New Point(27, 28)
-        Button14.Name = "Button14"
-        Button14.Size = New Size(369, 58)
-        Button14.TabIndex = 45
-        Button14.Text = "set to Standard PIEZO 28 kHz"
-        Button14.UseVisualStyleBackColor = False
+        TextBox53.Dock = DockStyle.Top
+        TextBox53.Location = New Point(0, 0)
+        TextBox53.Multiline = True
+        TextBox53.Name = "TextBox53"
+        TextBox53.Size = New Size(983, 374)
+        TextBox53.TabIndex = 42
         ' 
         ' TabPage11
         ' 
         TabPage11.Controls.Add(SplitContainer3)
-        TabPage11.Location = New Point(8, 46)
+        TabPage11.Location = New Point(4, 34)
         TabPage11.Name = "TabPage11"
         TabPage11.Padding = New Padding(3)
-        TabPage11.Size = New Size(1679, 1020)
+        TabPage11.Size = New Size(1687, 1036)
         TabPage11.TabIndex = 10
         TabPage11.Text = "PIEZO chart"
         TabPage11.UseVisualStyleBackColor = True
@@ -3329,8 +3330,8 @@ Partial Class Form1
         ' 
         SplitContainer3.Panel2.Controls.Add(GroupBox27)
         SplitContainer3.Panel2.Controls.Add(Button15)
-        SplitContainer3.Size = New Size(1673, 1014)
-        SplitContainer3.SplitterDistance = 1284
+        SplitContainer3.Size = New Size(1681, 1030)
+        SplitContainer3.SplitterDistance = 1290
         SplitContainer3.TabIndex = 0
         ' 
         ' FormsPlot1
@@ -3338,7 +3339,7 @@ Partial Class Form1
         FormsPlot1.Dock = DockStyle.Fill
         FormsPlot1.Location = New Point(0, 0)
         FormsPlot1.Name = "FormsPlot1"
-        FormsPlot1.Size = New Size(1284, 1014)
+        FormsPlot1.Size = New Size(1290, 1030)
         FormsPlot1.TabIndex = 85
         ' 
         ' GroupBox27
@@ -3370,7 +3371,7 @@ Partial Class Form1
         NumericUpDown41.Location = New Point(219, 46)
         NumericUpDown41.Minimum = New Decimal(New Integer() {1, 0, 0, 0})
         NumericUpDown41.Name = "NumericUpDown41"
-        NumericUpDown41.Size = New Size(106, 37)
+        NumericUpDown41.Size = New Size(106, 30)
         NumericUpDown41.TabIndex = 85
         NumericUpDown41.TextAlign = HorizontalAlignment.Center
         NumericUpDown41.Value = New Decimal(New Integer() {20, 0, 0, 0})
@@ -3381,7 +3382,7 @@ Partial Class Form1
         Label88.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label88.Location = New Point(16, 86)
         Label88.Name = "Label88"
-        Label88.Size = New Size(141, 31)
+        Label88.Size = New Size(104, 25)
         Label88.TabIndex = 81
         Label88.Text = "Stop [kHz]"
         ' 
@@ -3391,7 +3392,7 @@ Partial Class Form1
         Label96.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label96.Location = New Point(16, 303)
         Label96.Name = "Label96"
-        Label96.Size = New Size(150, 31)
+        Label96.Size = New Size(109, 25)
         Label96.TabIndex = 93
         Label96.Text = "Zvs remark"
         ' 
@@ -3401,7 +3402,7 @@ Partial Class Form1
         Label97.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label97.Location = New Point(16, 246)
         Label97.Name = "Label97"
-        Label97.Size = New Size(217, 31)
+        Label97.Size = New Size(160, 25)
         Label97.TabIndex = 94
         Label97.Text = "Phase load [deg]"
         ' 
@@ -3411,7 +3412,7 @@ Partial Class Form1
         Label89.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label89.Location = New Point(16, 46)
         Label89.Name = "Label89"
-        Label89.Size = New Size(143, 31)
+        Label89.Size = New Size(104, 25)
         Label89.TabIndex = 82
         Label89.Text = "Start [kHz]"
         ' 
@@ -3421,7 +3422,7 @@ Partial Class Form1
         Label90.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label90.Location = New Point(16, 126)
         Label90.Name = "Label90"
-        Label90.Size = New Size(122, 31)
+        Label90.Size = New Size(90, 25)
         Label90.TabIndex = 83
         Label90.Text = "Points [-]"
         ' 
@@ -3430,7 +3431,7 @@ Partial Class Form1
         TextBox33.Font = New Font("Microsoft Sans Serif", 9.857143F)
         TextBox33.Location = New Point(219, 246)
         TextBox33.Name = "TextBox33"
-        TextBox33.Size = New Size(106, 37)
+        TextBox33.Size = New Size(106, 30)
         TextBox33.TabIndex = 92
         TextBox33.Text = " "
         TextBox33.TextAlign = HorizontalAlignment.Center
@@ -3442,7 +3443,7 @@ Partial Class Form1
         NumericUpDown42.Location = New Point(219, 86)
         NumericUpDown42.Minimum = New Decimal(New Integer() {20, 0, 0, 0})
         NumericUpDown42.Name = "NumericUpDown42"
-        NumericUpDown42.Size = New Size(106, 37)
+        NumericUpDown42.Size = New Size(106, 30)
         NumericUpDown42.TabIndex = 84
         NumericUpDown42.TextAlign = HorizontalAlignment.Center
         NumericUpDown42.Value = New Decimal(New Integer() {45, 0, 0, 0})
@@ -3453,7 +3454,7 @@ Partial Class Form1
         Label92.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label92.Location = New Point(16, 206)
         Label92.Name = "Label92"
-        Label92.Size = New Size(212, 31)
+        Label92.Size = New Size(155, 25)
         Label92.TabIndex = 91
         Label92.Text = "Min Power [kHz]"
         ' 
@@ -3464,7 +3465,7 @@ Partial Class Form1
         NumericUpDown43.Location = New Point(219, 126)
         NumericUpDown43.Maximum = New Decimal(New Integer() {300, 0, 0, 0})
         NumericUpDown43.Name = "NumericUpDown43"
-        NumericUpDown43.Size = New Size(106, 37)
+        NumericUpDown43.Size = New Size(106, 30)
         NumericUpDown43.TabIndex = 80
         NumericUpDown43.TextAlign = HorizontalAlignment.Center
         NumericUpDown43.Value = New Decimal(New Integer() {200, 0, 0, 0})
@@ -3475,7 +3476,7 @@ Partial Class Form1
         Label91.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label91.Location = New Point(16, 166)
         Label91.Name = "Label91"
-        Label91.Size = New Size(219, 31)
+        Label91.Size = New Size(161, 25)
         Label91.TabIndex = 90
         Label91.Text = "Max Power [kHz]"
         ' 
@@ -3484,7 +3485,7 @@ Partial Class Form1
         TextBox58.Font = New Font("Microsoft Sans Serif", 9.857143F)
         TextBox58.Location = New Point(219, 166)
         TextBox58.Name = "TextBox58"
-        TextBox58.Size = New Size(106, 37)
+        TextBox58.Size = New Size(106, 30)
         TextBox58.TabIndex = 88
         TextBox58.Text = " "
         TextBox58.TextAlign = HorizontalAlignment.Center
@@ -3494,7 +3495,7 @@ Partial Class Form1
         TextBox59.Font = New Font("Microsoft Sans Serif", 9.857143F)
         TextBox59.Location = New Point(219, 206)
         TextBox59.Name = "TextBox59"
-        TextBox59.Size = New Size(106, 37)
+        TextBox59.Size = New Size(106, 30)
         TextBox59.TabIndex = 89
         TextBox59.Text = " "
         TextBox59.TextAlign = HorizontalAlignment.Center
@@ -3511,10 +3512,10 @@ Partial Class Form1
         ' TabPage10
         ' 
         TabPage10.Controls.Add(GroupBox25)
-        TabPage10.Location = New Point(8, 46)
+        TabPage10.Location = New Point(4, 34)
         TabPage10.Name = "TabPage10"
         TabPage10.Padding = New Padding(3)
-        TabPage10.Size = New Size(1679, 1020)
+        TabPage10.Size = New Size(1687, 1036)
         TabPage10.TabIndex = 9
         TabPage10.Text = "JSON"
         TabPage10.UseVisualStyleBackColor = True
@@ -3540,7 +3541,7 @@ Partial Class Form1
         Label98.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label98.Location = New Point(16, 95)
         Label98.Name = "Label98"
-        Label98.Size = New Size(61, 31)
+        Label98.Size = New Size(47, 25)
         Label98.TabIndex = 93
         Label98.Text = "Tag"
         ' 
@@ -3549,7 +3550,7 @@ Partial Class Form1
         TextBox35.Font = New Font("Microsoft Sans Serif", 9.857143F)
         TextBox35.Location = New Point(192, 92)
         TextBox35.Name = "TextBox35"
-        TextBox35.Size = New Size(299, 37)
+        TextBox35.Size = New Size(299, 30)
         TextBox35.TabIndex = 92
         TextBox35.Text = " "
         TextBox35.TextAlign = HorizontalAlignment.Center
@@ -3578,7 +3579,7 @@ Partial Class Form1
         Label84.Font = New Font("Microsoft Sans Serif", 9.857143F)
         Label84.Location = New Point(16, 55)
         Label84.Name = "Label84"
-        Label84.Size = New Size(173, 31)
+        Label84.Size = New Size(126, 25)
         Label84.TabIndex = 89
         Label84.Text = "Project name"
         ' 
@@ -3587,14 +3588,14 @@ Partial Class Form1
         TextBox34.Font = New Font("Microsoft Sans Serif", 9.857143F)
         TextBox34.Location = New Point(192, 52)
         TextBox34.Name = "TextBox34"
-        TextBox34.Size = New Size(299, 37)
+        TextBox34.Size = New Size(299, 30)
         TextBox34.TabIndex = 88
         TextBox34.Text = " "
         TextBox34.TextAlign = HorizontalAlignment.Center
         ' 
         ' Form1
         ' 
-        AutoScaleDimensions = New SizeF(14F, 36F)
+        AutoScaleDimensions = New SizeF(11F, 28F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(1695, 1074)
         Controls.Add(TabControl1)
@@ -3708,8 +3709,8 @@ Partial Class Form1
         GroupBox24.ResumeLayout(False)
         GroupBox24.PerformLayout()
         CType(NumericUpDown40, ComponentModel.ISupportInitialize).EndInit()
-        CType(NumericUpDown39, ComponentModel.ISupportInitialize).EndInit()
         CType(NumericUpDown38, ComponentModel.ISupportInitialize).EndInit()
+        CType(NumericUpDown39, ComponentModel.ISupportInitialize).EndInit()
         GroupBox23.ResumeLayout(False)
         GroupBox23.PerformLayout()
         CType(NumericUpDown27, ComponentModel.ISupportInitialize).EndInit()
@@ -3721,8 +3722,8 @@ Partial Class Form1
         CType(NumericUpDown35, ComponentModel.ISupportInitialize).EndInit()
         CType(NumericUpDown7, ComponentModel.ISupportInitialize).EndInit()
         SplitContainer2.Panel1.ResumeLayout(False)
-        SplitContainer2.Panel1.PerformLayout()
         SplitContainer2.Panel2.ResumeLayout(False)
+        SplitContainer2.Panel2.PerformLayout()
         CType(SplitContainer2, ComponentModel.ISupportInitialize).EndInit()
         SplitContainer2.ResumeLayout(False)
         GroupBox12.ResumeLayout(False)
