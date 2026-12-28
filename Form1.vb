@@ -446,19 +446,23 @@ Public Class Form1
         End If
     End Sub
 
-    Private Sub Button12_Click(sender As Object, e As EventArgs) Handles Button12.Click, NumericUpDown28.ValueChanged, NumericUpDown30.ValueChanged, NumericUpDown45.ValueChanged, NumericUpDown46.ValueChanged, TabPage8.Enter
+    Private Sub Button12_Click(sender As Object, e As EventArgs) Handles Button12.Click, NumericUpDown28.ValueChanged, NumericUpDown30.ValueChanged, NumericUpDown45.ValueChanged, NumericUpDown46.ValueChanged, TabPage8.Enter, NumericUpDown47.ValueChanged
         Dim f_pri = NumericUpDown30.Value * 10 ^ 3    '[kHz]->[Hz]
         Dim L_pri = NumericUpDown28.Value / 10 ^ 6    '[uH]->[H]
         Dim L_sec = NumericUpDown45.Value / 10 ^ 6    '[nH]->[H]
         Dim C_sec = NumericUpDown46.Value / 10 ^ 9    '[nF]->[F]
+        Dim C_option = NumericUpDown47.Value / 10 ^ 9    '[nF]->[F]
+
+        'capacance of the secondary side is in parallel to C_sec    
+        Dim C_sec_total = C_sec + C_option
 
         If f_pri <= 0 OrElse L_pri <= 0 Then Return
-        Dim c_pri = 1 / (4 * Math.PI ^ 2 * f_pri ^ 2 * L_pri)       '[F]
-        TextBox46.Text = (c_pri * 10 ^ 9).ToString("F1")            '[nF] series
-        TextBox47.Text = (c_pri * 10 ^ 6).ToString("F3")            '[uF] series
+        Dim c_pri = 1 / (4 * Math.PI ^ 2 * f_pri ^ 2 * L_pri)           '[F]
+        TextBox46.Text = (c_pri * 10 ^ 9).ToString("F1")                '[nF] series
+        TextBox47.Text = (c_pri * 10 ^ 6).ToString("F3")                '[uF] series
 
-        Dim f_sec = 1 / (2 * Math.PI * Math.Sqrt(L_sec * C_sec))    '[Hz]
-        TextBox37.Text = (f_sec / 1000).ToString("F2")              '[kHz] series   
+        Dim f_sec = 1 / (2 * Math.PI * Math.Sqrt(L_sec * C_sec_total))  '[Hz]
+        TextBox37.Text = (f_sec / 1000).ToString("F2")                  '[kHz] series   
     End Sub
     Public Shared Function ConvertCapacitance(value As Double, unit As String) As Double
         Select Case unit

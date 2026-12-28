@@ -213,6 +213,8 @@ Partial Class Form1
         TextBox48 = New TextBox()
         Button12 = New Button()
         GroupBox19 = New GroupBox()
+        NumericUpDown47 = New NumericUpDown()
+        Label106 = New Label()
         Label105 = New Label()
         TextBox37 = New TextBox()
         Label104 = New Label()
@@ -379,6 +381,7 @@ Partial Class Form1
         CType(NumericUpDown25, ComponentModel.ISupportInitialize).BeginInit()
         TabPage8.SuspendLayout()
         GroupBox19.SuspendLayout()
+        CType(NumericUpDown47, ComponentModel.ISupportInitialize).BeginInit()
         CType(NumericUpDown46, ComponentModel.ISupportInitialize).BeginInit()
         CType(NumericUpDown45, ComponentModel.ISupportInitialize).BeginInit()
         CType(PictureBox7, ComponentModel.ISupportInitialize).BeginInit()
@@ -2520,6 +2523,8 @@ Partial Class Form1
         ' 
         ' GroupBox19
         ' 
+        GroupBox19.Controls.Add(NumericUpDown47)
+        GroupBox19.Controls.Add(Label106)
         GroupBox19.Controls.Add(Label105)
         GroupBox19.Controls.Add(TextBox37)
         GroupBox19.Controls.Add(Label104)
@@ -2529,15 +2534,38 @@ Partial Class Form1
         GroupBox19.Controls.Add(Label67)
         GroupBox19.Location = New Point(48, 409)
         GroupBox19.Name = "GroupBox19"
-        GroupBox19.Size = New Size(504, 212)
+        GroupBox19.Size = New Size(504, 263)
         GroupBox19.TabIndex = 42
         GroupBox19.TabStop = False
         GroupBox19.Text = "Secondary Resonance"
         ' 
+        ' NumericUpDown47
+        ' 
+        NumericUpDown47.BackColor = Color.Yellow
+        NumericUpDown47.DecimalPlaces = 2
+        NumericUpDown47.Font = New Font("Segoe UI", 9.857143F)
+        NumericUpDown47.Increment = New Decimal(New Integer() {1, 0, 0, 131072})
+        NumericUpDown47.Location = New Point(352, 113)
+        NumericUpDown47.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
+        NumericUpDown47.Name = "NumericUpDown47"
+        NumericUpDown47.Size = New Size(131, 34)
+        NumericUpDown47.TabIndex = 51
+        NumericUpDown47.TextAlign = HorizontalAlignment.Center
+        ' 
+        ' Label106
+        ' 
+        Label106.AutoSize = True
+        Label106.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label106.Location = New Point(35, 115)
+        Label106.Name = "Label106"
+        Label106.Size = New Size(252, 28)
+        Label106.TabIndex = 50
+        Label106.Text = "Option Parallel to C0 [nF]"
+        ' 
         ' Label105
         ' 
         Label105.AutoSize = True
-        Label105.Location = New Point(46, 166)
+        Label105.Location = New Point(35, 225)
         Label105.Name = "Label105"
         Label105.Size = New Size(315, 28)
         Label105.TabIndex = 49
@@ -2545,7 +2573,7 @@ Partial Class Form1
         ' 
         ' TextBox37
         ' 
-        TextBox37.Location = New Point(352, 113)
+        TextBox37.Location = New Point(352, 157)
         TextBox37.Name = "TextBox37"
         TextBox37.Size = New Size(131, 34)
         TextBox37.TabIndex = 46
@@ -2556,7 +2584,7 @@ Partial Class Form1
         ' 
         Label104.AutoSize = True
         Label104.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label104.Location = New Point(35, 116)
+        Label104.Location = New Point(35, 160)
         Label104.Name = "Label104"
         Label104.Size = New Size(144, 28)
         Label104.TabIndex = 45
@@ -3328,7 +3356,7 @@ Partial Class Form1
         ' 
         SplitContainer2.Panel2.Controls.Add(TextBox53)
         SplitContainer2.Size = New Size(983, 1030)
-        SplitContainer2.SplitterDistance = 374
+        SplitContainer2.SplitterDistance = 373
         SplitContainer2.TabIndex = 47
         ' 
         ' GroupBox12
@@ -3337,7 +3365,7 @@ Partial Class Form1
         GroupBox12.Dock = DockStyle.Left
         GroupBox12.Location = New Point(0, 0)
         GroupBox12.Name = "GroupBox12"
-        GroupBox12.Size = New Size(399, 374)
+        GroupBox12.Size = New Size(399, 373)
         GroupBox12.TabIndex = 44
         GroupBox12.TabStop = False
         GroupBox12.Text = "Piezo transducer BvD model"
@@ -3348,7 +3376,7 @@ Partial Class Form1
         PictureBox10.Image = CType(resources.GetObject("PictureBox10.Image"), Image)
         PictureBox10.Location = New Point(3, 30)
         PictureBox10.Name = "PictureBox10"
-        PictureBox10.Size = New Size(393, 341)
+        PictureBox10.Size = New Size(393, 340)
         PictureBox10.SizeMode = PictureBoxSizeMode.Zoom
         PictureBox10.TabIndex = 43
         PictureBox10.TabStop = False
@@ -3761,6 +3789,7 @@ Partial Class Form1
         TabPage8.PerformLayout()
         GroupBox19.ResumeLayout(False)
         GroupBox19.PerformLayout()
+        CType(NumericUpDown47, ComponentModel.ISupportInitialize).EndInit()
         CType(NumericUpDown46, ComponentModel.ISupportInitialize).EndInit()
         CType(NumericUpDown45, ComponentModel.ISupportInitialize).EndInit()
         CType(PictureBox7, ComponentModel.ISupportInitialize).EndInit()
@@ -4103,5 +4132,7 @@ Partial Class Form1
     Friend WithEvents Label67 As Label
     Friend WithEvents Label104 As Label
     Friend WithEvents Label105 As Label
+    Friend WithEvents NumericUpDown47 As NumericUpDown
+    Friend WithEvents Label106 As Label
 
 End Class
