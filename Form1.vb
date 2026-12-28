@@ -110,7 +110,6 @@ Public Class Form1
         Label78.Text = "Capacitor [uF]"
         Label68.Text = "Capacitor [uF]"
         Label60.Text = "Capacitor [nF]"
-        Label67.Text = "Capacitor [pF]"
 
         '==== sweep controls (PIEZO tab) ====
         With NumericUpDown41                'start [kHz]
@@ -447,15 +446,19 @@ Public Class Form1
         End If
     End Sub
 
-    Private Sub Button12_Click(sender As Object, e As EventArgs) Handles Button12.Click, NumericUpDown28.ValueChanged, NumericUpDown30.ValueChanged
-        Dim f = NumericUpDown30.Value * 10 ^ 3        '[Hz]
-        Dim L = NumericUpDown28.Value / 10 ^ 6        '[uH]->[H]
+    Private Sub Button12_Click(sender As Object, e As EventArgs) Handles Button12.Click, NumericUpDown28.ValueChanged, NumericUpDown30.ValueChanged, NumericUpDown45.ValueChanged, NumericUpDown46.ValueChanged, TabPage8.Enter
+        Dim f_pri = NumericUpDown30.Value * 10 ^ 3    '[kHz]->[Hz]
+        Dim L_pri = NumericUpDown28.Value / 10 ^ 6    '[uH]->[H]
+        Dim L_sec = NumericUpDown45.Value / 10 ^ 6    '[nH]->[H]
+        Dim C_sec = NumericUpDown46.Value / 10 ^ 9    '[nF]->[F]
 
-        If f <= 0 OrElse L <= 0 Then Return
-        Dim c = 1 / (4 * Math.PI ^ 2 * f ^ 2 * L)           '[F]
-        TextBox45.Text = (c * 10 ^ 12).ToString("F0")       '[pF] series
-        TextBox46.Text = (c * 10 ^ 9).ToString("F1")        '[nF] series
-        TextBox47.Text = (c * 10 ^ 6).ToString("F2")        '[uF] series
+        If f_pri <= 0 OrElse L_pri <= 0 Then Return
+        Dim c_pri = 1 / (4 * Math.PI ^ 2 * f_pri ^ 2 * L_pri)       '[F]
+        TextBox46.Text = (c_pri * 10 ^ 9).ToString("F1")            '[nF] series
+        TextBox47.Text = (c_pri * 10 ^ 6).ToString("F3")            '[uF] series
+
+        Dim f_sec = 1 / (2 * Math.PI * Math.Sqrt(L_sec * C_sec))    '[Hz]
+        TextBox37.Text = (f_sec / 1000).ToString("F2")              '[kHz] series   
     End Sub
     Public Shared Function ConvertCapacitance(value As Double, unit As String) As Double
         Select Case unit

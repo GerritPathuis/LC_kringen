@@ -213,19 +213,24 @@ Partial Class Form1
         TextBox48 = New TextBox()
         Button12 = New Button()
         GroupBox19 = New GroupBox()
-        Label69 = New Label()
-        TextBox47 = New TextBox()
-        Label68 = New Label()
-        TextBox46 = New TextBox()
-        Label60 = New Label()
-        TextBox45 = New TextBox()
+        Label105 = New Label()
+        TextBox37 = New TextBox()
+        Label104 = New Label()
+        NumericUpDown46 = New NumericUpDown()
+        Label103 = New Label()
+        NumericUpDown45 = New NumericUpDown()
         Label67 = New Label()
         PictureBox7 = New PictureBox()
         Label66 = New Label()
         GroupBox18 = New GroupBox()
+        Label69 = New Label()
         NumericUpDown28 = New NumericUpDown()
+        TextBox47 = New TextBox()
         NumericUpDown30 = New NumericUpDown()
+        Label68 = New Label()
         Label64 = New Label()
+        TextBox46 = New TextBox()
+        Label60 = New Label()
         Label65 = New Label()
         TabPage9 = New TabPage()
         SplitContainer1 = New SplitContainer()
@@ -374,6 +379,8 @@ Partial Class Form1
         CType(NumericUpDown25, ComponentModel.ISupportInitialize).BeginInit()
         TabPage8.SuspendLayout()
         GroupBox19.SuspendLayout()
+        CType(NumericUpDown46, ComponentModel.ISupportInitialize).BeginInit()
+        CType(NumericUpDown45, ComponentModel.ISupportInitialize).BeginInit()
         CType(PictureBox7, ComponentModel.ISupportInitialize).BeginInit()
         GroupBox18.SuspendLayout()
         CType(NumericUpDown28, ComponentModel.ISupportInitialize).BeginInit()
@@ -2513,85 +2520,94 @@ Partial Class Form1
         ' 
         ' GroupBox19
         ' 
-        GroupBox19.Controls.Add(Label69)
-        GroupBox19.Controls.Add(TextBox47)
-        GroupBox19.Controls.Add(Label68)
-        GroupBox19.Controls.Add(TextBox46)
-        GroupBox19.Controls.Add(Label60)
-        GroupBox19.Controls.Add(TextBox45)
+        GroupBox19.Controls.Add(Label105)
+        GroupBox19.Controls.Add(TextBox37)
+        GroupBox19.Controls.Add(Label104)
+        GroupBox19.Controls.Add(NumericUpDown46)
+        GroupBox19.Controls.Add(Label103)
+        GroupBox19.Controls.Add(NumericUpDown45)
         GroupBox19.Controls.Add(Label67)
-        GroupBox19.Location = New Point(48, 254)
+        GroupBox19.Location = New Point(48, 409)
         GroupBox19.Name = "GroupBox19"
-        GroupBox19.Size = New Size(504, 233)
+        GroupBox19.Size = New Size(504, 212)
         GroupBox19.TabIndex = 42
         GroupBox19.TabStop = False
-        GroupBox19.Text = "Series resonant capacitor Cres"
+        GroupBox19.Text = "Secondary Resonance"
         ' 
-        ' Label69
+        ' Label105
         ' 
-        Label69.AutoSize = True
-        Label69.Location = New Point(19, 177)
-        Label69.Name = "Label69"
-        Label69.Size = New Size(344, 28)
-        Label69.TabIndex = 44
-        Label69.Text = "Use 2 caps for DC isolattion of the coil"
+        Label105.AutoSize = True
+        Label105.Location = New Point(46, 166)
+        Label105.Name = "Label105"
+        Label105.Size = New Size(315, 28)
+        Label105.TabIndex = 49
+        Label105.Text = "Note Lm, Cm are zero at resonance"
         ' 
-        ' TextBox47
+        ' TextBox37
         ' 
-        TextBox47.Location = New Point(352, 124)
-        TextBox47.Name = "TextBox47"
-        TextBox47.Size = New Size(131, 34)
-        TextBox47.TabIndex = 43
-        TextBox47.Text = " "
-        TextBox47.TextAlign = HorizontalAlignment.Center
+        TextBox37.Location = New Point(352, 113)
+        TextBox37.Name = "TextBox37"
+        TextBox37.Size = New Size(131, 34)
+        TextBox37.TabIndex = 46
+        TextBox37.Text = " "
+        TextBox37.TextAlign = HorizontalAlignment.Center
         ' 
-        ' Label68
+        ' Label104
         ' 
-        Label68.AutoSize = True
-        Label68.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label68.Location = New Point(35, 124)
-        Label68.Name = "Label68"
-        Label68.Size = New Size(136, 28)
-        Label68.TabIndex = 42
-        Label68.Text = "Capacitor [uC]"
+        Label104.AutoSize = True
+        Label104.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label104.Location = New Point(35, 116)
+        Label104.Name = "Label104"
+        Label104.Size = New Size(144, 28)
+        Label104.TabIndex = 45
+        Label104.Text = "Resonance [Hz]"
         ' 
-        ' TextBox46
+        ' NumericUpDown46
         ' 
-        TextBox46.Location = New Point(352, 80)
-        TextBox46.Name = "TextBox46"
-        TextBox46.Size = New Size(131, 34)
-        TextBox46.TabIndex = 41
-        TextBox46.Text = " "
-        TextBox46.TextAlign = HorizontalAlignment.Center
+        NumericUpDown46.BackColor = Color.Yellow
+        NumericUpDown46.DecimalPlaces = 2
+        NumericUpDown46.Font = New Font("Segoe UI", 9.857143F)
+        NumericUpDown46.Increment = New Decimal(New Integer() {1, 0, 0, 131072})
+        NumericUpDown46.Location = New Point(352, 73)
+        NumericUpDown46.Maximum = New Decimal(New Integer() {1000, 0, 0, 0})
+        NumericUpDown46.Name = "NumericUpDown46"
+        NumericUpDown46.Size = New Size(131, 34)
+        NumericUpDown46.TabIndex = 48
+        NumericUpDown46.TextAlign = HorizontalAlignment.Center
+        NumericUpDown46.Value = New Decimal(New Integer() {434, 0, 0, 131072})
         ' 
-        ' Label60
+        ' Label103
         ' 
-        Label60.AutoSize = True
-        Label60.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label60.Location = New Point(35, 82)
-        Label60.Name = "Label60"
-        Label60.Size = New Size(136, 28)
-        Label60.TabIndex = 40
-        Label60.Text = "Capacitor [nC]"
+        Label103.AutoSize = True
+        Label103.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label103.Location = New Point(35, 75)
+        Label103.Name = "Label103"
+        Label103.Size = New Size(135, 28)
+        Label103.TabIndex = 47
+        Label103.Text = "Piezo C0 [nF]"
         ' 
-        ' TextBox45
+        ' NumericUpDown45
         ' 
-        TextBox45.Location = New Point(352, 41)
-        TextBox45.Name = "TextBox45"
-        TextBox45.Size = New Size(131, 34)
-        TextBox45.TabIndex = 39
-        TextBox45.Text = " "
-        TextBox45.TextAlign = HorizontalAlignment.Center
+        NumericUpDown45.BackColor = Color.Yellow
+        NumericUpDown45.Font = New Font("Segoe UI", 9.857143F)
+        NumericUpDown45.Increment = New Decimal(New Integer() {10, 0, 0, 0})
+        NumericUpDown45.Location = New Point(352, 33)
+        NumericUpDown45.Maximum = New Decimal(New Integer() {100000000, 0, 0, 0})
+        NumericUpDown45.Name = "NumericUpDown45"
+        NumericUpDown45.Size = New Size(131, 34)
+        NumericUpDown45.TabIndex = 46
+        NumericUpDown45.TextAlign = HorizontalAlignment.Center
+        NumericUpDown45.Value = New Decimal(New Integer() {3000, 0, 0, 0})
         ' 
         ' Label67
         ' 
         Label67.AutoSize = True
-        Label67.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label67.Location = New Point(35, 41)
+        Label67.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label67.Location = New Point(35, 35)
         Label67.Name = "Label67"
-        Label67.Size = New Size(137, 28)
-        Label67.TabIndex = 32
-        Label67.Text = "Capacitor [pC]"
+        Label67.Size = New Size(238, 28)
+        Label67.TabIndex = 45
+        Label67.Text = "L_second trafo Coil [uH]"
         ' 
         ' PictureBox7
         ' 
@@ -2609,36 +2625,58 @@ Partial Class Form1
         Label66.Font = New Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
         Label66.Location = New Point(48, 30)
         Label66.Name = "Label66"
-        Label66.Size = New Size(372, 32)
+        Label66.Size = New Size(503, 32)
         Label66.TabIndex = 38
-        Label66.Text = "Current reduction Primary Coil"
+        Label66.Text = "TRAFO Primary and Secondary Resonance"
         ' 
         ' GroupBox18
         ' 
+        GroupBox18.Controls.Add(Label69)
         GroupBox18.Controls.Add(NumericUpDown28)
+        GroupBox18.Controls.Add(TextBox47)
         GroupBox18.Controls.Add(NumericUpDown30)
+        GroupBox18.Controls.Add(Label68)
         GroupBox18.Controls.Add(Label64)
+        GroupBox18.Controls.Add(TextBox46)
+        GroupBox18.Controls.Add(Label60)
         GroupBox18.Controls.Add(Label65)
         GroupBox18.Location = New Point(48, 87)
         GroupBox18.Name = "GroupBox18"
-        GroupBox18.Size = New Size(504, 151)
+        GroupBox18.Size = New Size(504, 277)
         GroupBox18.TabIndex = 37
         GroupBox18.TabStop = False
         GroupBox18.Text = "Transformer Primary side"
         ' 
+        ' Label69
+        ' 
+        Label69.AutoSize = True
+        Label69.Location = New Point(35, 224)
+        Label69.Name = "Label69"
+        Label69.Size = New Size(337, 28)
+        Label69.TabIndex = 44
+        Label69.Text = "Use 2 caps for DC isolation of the coil"
+        ' 
         ' NumericUpDown28
         ' 
         NumericUpDown28.BackColor = Color.Yellow
-        NumericUpDown28.DecimalPlaces = 1
         NumericUpDown28.Font = New Font("Segoe UI", 9.857143F)
-        NumericUpDown28.Increment = New Decimal(New Integer() {1, 0, 0, 65536})
-        NumericUpDown28.Location = New Point(352, 84)
+        NumericUpDown28.Increment = New Decimal(New Integer() {10, 0, 0, 0})
+        NumericUpDown28.Location = New Point(352, 83)
         NumericUpDown28.Maximum = New Decimal(New Integer() {100000000, 0, 0, 0})
         NumericUpDown28.Name = "NumericUpDown28"
         NumericUpDown28.Size = New Size(131, 34)
         NumericUpDown28.TabIndex = 38
         NumericUpDown28.TextAlign = HorizontalAlignment.Center
-        NumericUpDown28.Value = New Decimal(New Integer() {28, 0, 0, 0})
+        NumericUpDown28.Value = New Decimal(New Integer() {760, 0, 0, 0})
+        ' 
+        ' TextBox47
+        ' 
+        TextBox47.Location = New Point(352, 171)
+        TextBox47.Name = "TextBox47"
+        TextBox47.Size = New Size(131, 34)
+        TextBox47.TabIndex = 43
+        TextBox47.Text = " "
+        TextBox47.TextAlign = HorizontalAlignment.Center
         ' 
         ' NumericUpDown30
         ' 
@@ -2655,33 +2693,62 @@ Partial Class Form1
         NumericUpDown30.TextAlign = HorizontalAlignment.Center
         NumericUpDown30.Value = New Decimal(New Integer() {28, 0, 0, 0})
         ' 
+        ' Label68
+        ' 
+        Label68.AutoSize = True
+        Label68.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label68.Location = New Point(35, 177)
+        Label68.Name = "Label68"
+        Label68.Size = New Size(186, 28)
+        Label68.TabIndex = 42
+        Label68.Text = "C_res Capacitor [uC]"
+        ' 
         ' Label64
         ' 
         Label64.AutoSize = True
         Label64.Font = New Font("Segoe UI", 9.857143F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
-        Label64.Location = New Point(15, 39)
+        Label64.Location = New Point(35, 39)
         Label64.Name = "Label64"
         Label64.Size = New Size(165, 28)
         Label64.TabIndex = 28
         Label64.Text = "Frequency [kHz]"
         ' 
+        ' TextBox46
+        ' 
+        TextBox46.Location = New Point(352, 127)
+        TextBox46.Name = "TextBox46"
+        TextBox46.Size = New Size(131, 34)
+        TextBox46.TabIndex = 41
+        TextBox46.Text = " "
+        TextBox46.TextAlign = HorizontalAlignment.Center
+        ' 
+        ' Label60
+        ' 
+        Label60.AutoSize = True
+        Label60.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
+        Label60.Location = New Point(35, 131)
+        Label60.Name = "Label60"
+        Label60.Size = New Size(183, 28)
+        Label60.TabIndex = 40
+        Label60.Text = "C_res capacitor [nC]"
+        ' 
         ' Label65
         ' 
         Label65.AutoSize = True
-        Label65.Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
-        Label65.Location = New Point(19, 84)
+        Label65.Font = New Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, CByte(0))
+        Label65.Location = New Point(35, 85)
         Label65.Name = "Label65"
-        Label65.Size = New Size(181, 28)
+        Label65.Size = New Size(198, 28)
         Label65.TabIndex = 26
         Label65.Text = "L_pri trafo Coil [uH]"
         ' 
         ' TabPage9
         ' 
         TabPage9.Controls.Add(SplitContainer1)
-        TabPage9.Location = New Point(4, 37)
+        TabPage9.Location = New Point(4, 34)
         TabPage9.Name = "TabPage9"
         TabPage9.Padding = New Padding(3)
-        TabPage9.Size = New Size(1687, 1033)
+        TabPage9.Size = New Size(1687, 1036)
         TabPage9.TabIndex = 8
         TabPage9.Text = "Piezo BVD model"
         TabPage9.UseVisualStyleBackColor = True
@@ -2699,7 +2766,7 @@ Partial Class Form1
         ' SplitContainer1.Panel2
         ' 
         SplitContainer1.Panel2.Controls.Add(SplitContainer2)
-        SplitContainer1.Size = New Size(1681, 1027)
+        SplitContainer1.Size = New Size(1681, 1030)
         SplitContainer1.SplitterDistance = 694
         SplitContainer1.TabIndex = 47
         ' 
@@ -2713,7 +2780,7 @@ Partial Class Form1
         GroupBox21.Dock = DockStyle.Fill
         GroupBox21.Location = New Point(0, 0)
         GroupBox21.Name = "GroupBox21"
-        GroupBox21.Size = New Size(694, 1027)
+        GroupBox21.Size = New Size(694, 1030)
         GroupBox21.TabIndex = 39
         GroupBox21.TabStop = False
         GroupBox21.Text = "PIEZO transducer"
@@ -3260,7 +3327,7 @@ Partial Class Form1
         ' SplitContainer2.Panel2
         ' 
         SplitContainer2.Panel2.Controls.Add(TextBox53)
-        SplitContainer2.Size = New Size(983, 1027)
+        SplitContainer2.Size = New Size(983, 1030)
         SplitContainer2.SplitterDistance = 374
         SplitContainer2.TabIndex = 47
         ' 
@@ -3602,7 +3669,7 @@ Partial Class Form1
         Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Icon = CType(resources.GetObject("$this.Icon"), Icon)
         Name = "Form1"
-        Text = "LC kringen (Tank circuit) 29/11/2026"
+        Text = "LC kringen (Tank circuit) 28/12/2026"
         CType(PictureBox1, ComponentModel.ISupportInitialize).EndInit()
         CType(NumericUpDown2, ComponentModel.ISupportInitialize).EndInit()
         TabControl1.ResumeLayout(False)
@@ -3694,6 +3761,8 @@ Partial Class Form1
         TabPage8.PerformLayout()
         GroupBox19.ResumeLayout(False)
         GroupBox19.PerformLayout()
+        CType(NumericUpDown46, ComponentModel.ISupportInitialize).EndInit()
+        CType(NumericUpDown45, ComponentModel.ISupportInitialize).EndInit()
         CType(PictureBox7, ComponentModel.ISupportInitialize).EndInit()
         GroupBox18.ResumeLayout(False)
         GroupBox18.PerformLayout()
@@ -3910,8 +3979,6 @@ Partial Class Form1
     Friend WithEvents TabPage8 As TabPage
     Friend WithEvents Button12 As Button
     Friend WithEvents GroupBox19 As GroupBox
-    Friend WithEvents TextBox45 As TextBox
-    Friend WithEvents Label67 As Label
     Friend WithEvents PictureBox7 As PictureBox
     Friend WithEvents Label66 As Label
     Friend WithEvents GroupBox18 As GroupBox
@@ -4030,5 +4097,11 @@ Partial Class Form1
     Friend WithEvents Label46 As Label
     Friend WithEvents TextBox30 As TextBox
     Friend WithEvents Label100 As Label
+    Friend WithEvents NumericUpDown46 As NumericUpDown
+    Friend WithEvents Label103 As Label
+    Friend WithEvents NumericUpDown45 As NumericUpDown
+    Friend WithEvents Label67 As Label
+    Friend WithEvents Label104 As Label
+    Friend WithEvents Label105 As Label
 
 End Class
