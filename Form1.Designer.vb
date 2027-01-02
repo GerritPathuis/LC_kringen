@@ -210,6 +210,9 @@ Partial Class Form1
         Label62 = New Label()
         Button11 = New Button()
         TabPage8 = New TabPage()
+        Button20 = New Button()
+        Button19 = New Button()
+        Button18 = New Button()
         TextBox48 = New TextBox()
         Button12 = New Button()
         GroupBox19 = New GroupBox()
@@ -286,8 +289,8 @@ Partial Class Form1
         SplitContainer2 = New SplitContainer()
         GroupBox12 = New GroupBox()
         PictureBox10 = New PictureBox()
-        Button13 = New Button()
         TextBox53 = New TextBox()
+        Button13 = New Button()
         TabPage11 = New TabPage()
         SplitContainer3 = New SplitContainer()
         FormsPlot1 = New ScottPlot.WinForms.FormsPlot()
@@ -315,6 +318,7 @@ Partial Class Form1
         Label84 = New Label()
         TextBox34 = New TextBox()
         BackgroundWorker1 = New ComponentModel.BackgroundWorker()
+        GroupBox28 = New GroupBox()
         CType(PictureBox1, ComponentModel.ISupportInitialize).BeginInit()
         CType(NumericUpDown2, ComponentModel.ISupportInitialize).BeginInit()
         TabControl1.SuspendLayout()
@@ -423,6 +427,7 @@ Partial Class Form1
         CType(NumericUpDown43, ComponentModel.ISupportInitialize).BeginInit()
         TabPage10.SuspendLayout()
         GroupBox25.SuspendLayout()
+        GroupBox28.SuspendLayout()
         SuspendLayout()
         ' 
         ' PictureBox1
@@ -2490,6 +2495,7 @@ Partial Class Form1
         ' 
         ' TabPage8
         ' 
+        TabPage8.Controls.Add(GroupBox28)
         TabPage8.Controls.Add(TextBox48)
         TabPage8.Controls.Add(Button12)
         TabPage8.Controls.Add(GroupBox19)
@@ -2504,6 +2510,36 @@ Partial Class Form1
         TabPage8.Text = "Piezo Trafo"
         TabPage8.UseVisualStyleBackColor = True
         ' 
+        ' Button20
+        ' 
+        Button20.BackColor = Color.YellowGreen
+        Button20.Location = New Point(16, 81)
+        Button20.Name = "Button20"
+        Button20.Size = New Size(217, 45)
+        Button20.TabIndex = 49
+        Button20.Text = "Trafo 1:1.5 (400uH)"
+        Button20.UseVisualStyleBackColor = False
+        ' 
+        ' Button19
+        ' 
+        Button19.BackColor = Color.YellowGreen
+        Button19.Location = New Point(16, 132)
+        Button19.Name = "Button19"
+        Button19.Size = New Size(217, 45)
+        Button19.TabIndex = 48
+        Button19.Text = "Trafo 1:2 (400uH)"
+        Button19.UseVisualStyleBackColor = False
+        ' 
+        ' Button18
+        ' 
+        Button18.BackColor = Color.YellowGreen
+        Button18.Location = New Point(16, 33)
+        Button18.Name = "Button18"
+        Button18.Size = New Size(217, 45)
+        Button18.TabIndex = 47
+        Button18.Text = "Trafo 1:1 (400uH)"
+        Button18.UseVisualStyleBackColor = False
+        ' 
         ' TextBox48
         ' 
         TextBox48.Location = New Point(48, 811)
@@ -2514,7 +2550,7 @@ Partial Class Form1
         ' 
         ' Button12
         ' 
-        Button12.Location = New Point(1110, 647)
+        Button12.Location = New Point(1264, 910)
         Button12.Name = "Button12"
         Button12.Size = New Size(226, 65)
         Button12.TabIndex = 43
@@ -2532,7 +2568,7 @@ Partial Class Form1
         GroupBox19.Controls.Add(Label103)
         GroupBox19.Controls.Add(NumericUpDown45)
         GroupBox19.Controls.Add(Label67)
-        GroupBox19.Location = New Point(48, 409)
+        GroupBox19.Location = New Point(48, 370)
         GroupBox19.Name = "GroupBox19"
         GroupBox19.Size = New Size(504, 263)
         GroupBox19.TabIndex = 42
@@ -2640,9 +2676,9 @@ Partial Class Form1
         ' PictureBox7
         ' 
         PictureBox7.Image = CType(resources.GetObject("PictureBox7.Image"), Image)
-        PictureBox7.Location = New Point(729, 30)
+        PictureBox7.Location = New Point(907, 30)
         PictureBox7.Name = "PictureBox7"
-        PictureBox7.Size = New Size(950, 494)
+        PictureBox7.Size = New Size(772, 429)
         PictureBox7.SizeMode = PictureBoxSizeMode.Zoom
         PictureBox7.TabIndex = 41
         PictureBox7.TabStop = False
@@ -3350,13 +3386,13 @@ Partial Class Form1
         ' SplitContainer2.Panel1
         ' 
         SplitContainer2.Panel1.Controls.Add(GroupBox12)
-        SplitContainer2.Panel1.Controls.Add(Button13)
         ' 
         ' SplitContainer2.Panel2
         ' 
         SplitContainer2.Panel2.Controls.Add(TextBox53)
+        SplitContainer2.Panel2.Controls.Add(Button13)
         SplitContainer2.Size = New Size(983, 1030)
-        SplitContainer2.SplitterDistance = 373
+        SplitContainer2.SplitterDistance = 372
         SplitContainer2.TabIndex = 47
         ' 
         ' GroupBox12
@@ -3365,7 +3401,7 @@ Partial Class Form1
         GroupBox12.Dock = DockStyle.Left
         GroupBox12.Location = New Point(0, 0)
         GroupBox12.Name = "GroupBox12"
-        GroupBox12.Size = New Size(399, 373)
+        GroupBox12.Size = New Size(399, 372)
         GroupBox12.TabIndex = 44
         GroupBox12.TabStop = False
         GroupBox12.Text = "Piezo transducer BvD model"
@@ -3376,20 +3412,10 @@ Partial Class Form1
         PictureBox10.Image = CType(resources.GetObject("PictureBox10.Image"), Image)
         PictureBox10.Location = New Point(3, 30)
         PictureBox10.Name = "PictureBox10"
-        PictureBox10.Size = New Size(393, 340)
+        PictureBox10.Size = New Size(393, 339)
         PictureBox10.SizeMode = PictureBoxSizeMode.Zoom
         PictureBox10.TabIndex = 43
         PictureBox10.TabStop = False
-        ' 
-        ' Button13
-        ' 
-        Button13.Location = New Point(740, 194)
-        Button13.Name = "Button13"
-        Button13.Size = New Size(132, 58)
-        Button13.TabIndex = 41
-        Button13.Text = "Button13"
-        Button13.UseVisualStyleBackColor = True
-        Button13.Visible = False
         ' 
         ' TextBox53
         ' 
@@ -3399,6 +3425,16 @@ Partial Class Form1
         TextBox53.Name = "TextBox53"
         TextBox53.Size = New Size(983, 374)
         TextBox53.TabIndex = 42
+        ' 
+        ' Button13
+        ' 
+        Button13.Location = New Point(638, 501)
+        Button13.Name = "Button13"
+        Button13.Size = New Size(132, 58)
+        Button13.TabIndex = 41
+        Button13.Text = "Button13"
+        Button13.UseVisualStyleBackColor = True
+        Button13.Visible = False
         ' 
         ' TabPage11
         ' 
@@ -3688,6 +3724,18 @@ Partial Class Form1
         TextBox34.Text = " "
         TextBox34.TextAlign = HorizontalAlignment.Center
         ' 
+        ' GroupBox28
+        ' 
+        GroupBox28.Controls.Add(Button18)
+        GroupBox28.Controls.Add(Button20)
+        GroupBox28.Controls.Add(Button19)
+        GroupBox28.Location = New Point(587, 106)
+        GroupBox28.Name = "GroupBox28"
+        GroupBox28.Size = New Size(264, 186)
+        GroupBox28.TabIndex = 50
+        GroupBox28.TabStop = False
+        GroupBox28.Text = "Trafo selection"
+        ' 
         ' Form1
         ' 
         AutoScaleDimensions = New SizeF(11F, 28F)
@@ -3697,7 +3745,7 @@ Partial Class Form1
         Font = New Font("Segoe UI", 9.857143F, FontStyle.Regular, GraphicsUnit.Point, CByte(0))
         Icon = CType(resources.GetObject("$this.Icon"), Icon)
         Name = "Form1"
-        Text = "LC kringen (Tank circuit) 28/12/2026"
+        Text = "LC kringen (Tank circuit) 02/01/2027"
         CType(PictureBox1, ComponentModel.ISupportInitialize).EndInit()
         CType(NumericUpDown2, ComponentModel.ISupportInitialize).EndInit()
         TabControl1.ResumeLayout(False)
@@ -3839,6 +3887,7 @@ Partial Class Form1
         TabPage10.ResumeLayout(False)
         GroupBox25.ResumeLayout(False)
         GroupBox25.PerformLayout()
+        GroupBox28.ResumeLayout(False)
         ResumeLayout(False)
     End Sub
 
@@ -4134,5 +4183,9 @@ Partial Class Form1
     Friend WithEvents Label105 As Label
     Friend WithEvents NumericUpDown47 As NumericUpDown
     Friend WithEvents Label106 As Label
+    Friend WithEvents Button18 As Button
+    Friend WithEvents Button19 As Button
+    Friend WithEvents Button20 As Button
+    Friend WithEvents GroupBox28 As GroupBox
 
 End Class

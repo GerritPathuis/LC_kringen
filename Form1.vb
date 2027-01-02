@@ -911,5 +911,24 @@ Public Class Form1
         End Select
     End Sub
 
+    Private Sub Button18_Click(sender As Object, e As EventArgs) Handles Button18.Click
+        'Trafo 1:1
+        NumericUpDown28.Value = 400     '[uH]
+        NumericUpDown45.Value = 400     '[uH]
 
+        CalcTransducer()
+    End Sub
+    Private Sub Button20_Click(sender As Object, e As EventArgs) Handles Button20.Click
+        'Trafo 1:1.5
+        NumericUpDown28.Value = 400     '[uH]
+        NumericUpDown45.Value = 2.25 * 400     '[uH]
+        CalcTransducer()
+    End Sub
+
+    Private Sub Button19_Click(sender As Object, e As EventArgs) Handles Button19.Click
+        'Trafo 1:2
+        NumericUpDown28.Value = 400     '[uH]
+        NumericUpDown45.Value = 4 * 400     '[uH]
+        CalcTransducer()
+    End Sub
 End Class
